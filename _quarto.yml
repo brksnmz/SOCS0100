@@ -14,6 +14,7 @@ project:
     - "2026/weeks/week07/*.qmd"
     - "2026/weeks/week08/*.qmd"
     - "2026/weeks/week09/*.qmd"
+    - "2026/weeks/week10/*.qmd"
     - "2026/workshop/rworkshop/*.qmd"
     - "2026/syllabus/rsyllabus/*.qmd"
 
@@ -95,6 +96,13 @@ website:
            contents:
              - href: 2026/weeks/week09/page9.qmd
                text: 👨‍🏫 Lecture Material       
+         - href: 2026/weeks/week10/page10.qmd
+           text: Week 10
+           contents:
+             - href: 2026/weeks/week10/page10.qmd
+               text: 👨‍🏫 Lecture Material
+             - href: 2026/weeks/week10/lab10.qmd
+               text: 💻 Lab Materials
             #  - href: 2026/weeks/week01/lab.qmd
             #    text: 💻 Lab Roadmap
             #  - href: 2026/weeks/week01/appendix.qmd

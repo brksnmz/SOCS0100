@@ -1,0 +1,442 @@
+---
+title: "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent"
+resources:
+  - scripts/*.R
+  - scripts/README.md
+  - data/*.csv
+  - data/README.md
+  - data/llm_cache.jsonl
+  - data/agent_transcript.json
+---
+
+In this practical you will reproduce, step by step, the pipeline from the lecture: **How do British MPs frame the housing crisis in parliamentary debates?** You will collect speeches from the Hansard API, annotate them with a free, open-weight large language model (LLM), compare parties, evaluate the LLM against human reference labels, and inspect (and try to break) a small AI agent.
+
+::: callout-note
+## 🎯 By the end of this lab you should be able to
+
+-   send requests to an open-weight LLM from R (`httr2`, and optionally `ellmer`) and obtain **structured JSON output**;
+-   design zero-shot and few-shot prompts from a **codebook**;
+-   automate and **validate** LLM annotation with functions and `purrr`;
+-   evaluate an LLM as a measurement instrument (accuracy, precision, recall, F1, confusion matrices, agreement across runs);
+-   explain how a tool-calling **agent** works and why it needs restricted tools, validated arguments, step limits and an audit log.
+:::
+
+# 🧰 Part 0: Set-up (15 minutes)
+
+## 0.1 Get the materials
+
+Create a new RStudio project (e.g. `week10`) and run the following code **inside the project** to download the scripts and the data. Alternatively, clone the [course repository](https://github.com/brksnmz/SOCS0100) and open the `2026/weeks/week10` folder.
+
+``` r
+base <- "https://raw.githubusercontent.com/brksnmz/SOCS0100/main/2026/weeks/week10/"
+files <- c(
+  paste0("scripts/", c("functions.R", "01_collect_hansard.R", "02_classify_one.R",
+                       "03_annotate.R", "04_compare_parties.R", "05_evaluate.R",
+                       "06_agent.R")),
+  paste0("data/", c("codebook.csv", "speeches.csv", "member_affiliations.csv",
+                    "corpus_counts.csv", "benchmark.csv", "fewshot_examples.csv",
+                    "llm_cache.jsonl", "annotations.csv")),
+  "data/api_cache/lab_files.txt"
+)
+get_file <- function(f) {
+  dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)
+  download.file(paste0(base, f), f, mode = "wb", quiet = TRUE)
+}
+for (f in files) get_file(f)
+
+# cached Hansard responses used in Parts 1 and 7, so they also work offline
+for (f in readLines("data/api_cache/lab_files.txt")) get_file(paste0("data/api_cache/", f))
+
+dir.create("outputs", showWarnings = FALSE)
+```
+
+Your project folder should now look like this:
+
+``` text
+week10/
+├── scripts/   functions.R, 01_collect_hansard.R ... 06_agent.R
+├── data/      codebook.csv, speeches.csv, benchmark.csv, llm_cache.jsonl, ...
+└── outputs/   (figures and tables will be written here)
+```
+
+## 0.2 Packages
+
+``` r
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(httr2, jsonlite, tidyverse, openssl, knitr)
+
+# optional: the high-level LLM interface used in the lecture
+# install.packages("ellmer")
+
+source("scripts/functions.R")
+```
+
+## 0.3 Choose how you will run the LLM
+
+::: panel-tabset
+## Option A: offline (cached responses)
+
+Every model response used in this lab has been stored in `data/llm_cache.jsonl`. With the cache you can run **every script** without Ollama, without internet access and without any API key:
+
+``` r
+options(w10.mode = "cache")   # never call an API; replay stored answers
+```
+
+If you change a prompt, the request is new and is not in the cache: you will get an informative error. That is the moment to switch to Option B.
+
+## Option B: live, with Ollama (recommended)
+
+1.  Install [Ollama](https://ollama.com) (free) and start it.
+2.  In the **terminal** (not the R console), download the model once (about 2 GB):
+
+``` bash
+ollama pull qwen2.5:3b
+```
+
+3.  In R:
+
+``` r
+options(w10.mode = "auto")    # use the cache when possible, otherwise call Ollama
+ollama_chat(list(list(role = "user", content = "Say hello in five words.")))$message$content
+```
+
+Optional models for Part 6: `ollama pull qwen2.5:1.5b` and `ollama pull gemma3:4b`.
+
+## Option C: hosted open-weight model (optional)
+
+Some providers serve open-weight models over an API with a free tier (e.g. [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers), [Groq](https://console.groq.com), [OpenRouter](https://openrouter.ai)). Free tiers change often and require an account. Keep the key **out of your code**:
+
+``` r
+usethis::edit_r_environ()     # add a line such as: HUGGINGFACE_API_KEY=hf_xxxxx
+# restart R, then:
+library(ellmer)
+chat <- chat_huggingface(model = "<an open-weight model listed by the provider>")
+```
+
+Never commit `.Renviron` or paste a key into a script, an issue or a chat. Remember that hosted APIs send your data to a third party.
+:::
+
+::: {.callout-warning collapse="true"}
+## Troubleshooting Ollama
+
+-   **"model runner has unexpectedly stopped"**: the model does not fit into memory (common on 8 GB laptops). Close other programs, use a smaller model (`options(w10.model = "qwen2.5:1.5b")`), or run on the CPU only with `options(w10.ollama_hw = list(num_gpu = 0))`.
+-   **Very slow**: a 3B model on a laptop CPU needs roughly 5--20 seconds per speech. Use the cache for long runs.
+-   **Connection refused**: Ollama is not running. Start the app, or run `ollama serve` in a terminal.
+:::
+
+# 🏛️ Part 1: Collect speeches from the Hansard API (20 minutes)
+
+This is Week 9 with the modern `httr2` package. The Hansard API is free and needs no key, and the responses for the examples below are in your `data/api_cache/` folder, so they also work offline. To send *new* requests (Exercise 1), set `options(w10.mode = "auto")` and make sure you are online. A first request:
+
+``` r
+req <- hansard_contributions_request(
+  term = "\"affordable homes\"",      # quotation marks = exact phrase
+  start_date = "2025-01-01",
+  end_date = "2025-06-30",
+  take = 20
+)
+req                                   # inspect the request before sending it
+page <- cached_get_json(req)          # sends it (or reads it from the cache)
+page$TotalResultCount
+contributions <- parse_contributions(page)
+glimpse(contributions)
+```
+
+Then add each MP's party **on the day of the speech** (Members API):
+
+``` r
+affiliations <- map(unique(contributions$member_id), get_member_affiliations) |>
+  list_rbind()
+
+contributions |>
+  mutate(party = map2_chr(member_id, sitting_date,
+                          \(id, d) party_on_date(affiliations, id, d))) |>
+  count(party)
+```
+
+The full collection is in `scripts/01_collect_hansard.R`. It downloads 8,640 contributions (87 requests) and the party histories of about 380 MPs, so we give you the result in `data/speeches.csv`. Read the script and its **sampling decisions**, then look at the data:
+
+``` r
+speeches <- read_csv("data/speeches.csv")
+speeches |> count(party)
+speeches |> slice_sample(n = 3) |> pull(text) |> str_wrap(80) |> cat(sep = "\n\n")
+```
+
+![Share of contributions in housing debates that use the phrase "housing crisis"](outputs/fig_phrase_by_party.png){fig-align="center" width="85%"}
+
+::: callout-tip
+## ✏️ Exercise 1
+
+1.  Change the search term in the first request. How does `TotalResultCount` change between `affordable homes`, `"affordable homes"` and `affordable`?
+2.  Why did we not simply collect all speeches that contain the phrase "housing crisis"? Use the figure above in your answer.
+3.  `01_collect_hansard.R` removes contributions that contain *other speakers' words*. Find one example in a committee debate and explain why it would bias the measurement.
+:::
+
+# 📘 Part 2: The codebook, and you as a coder (25 minutes)
+
+Our codebook follows Halterman and Keith (2026): each frame has a label, a definition, a clarification, a negative clarification, and a positive and a negative example.
+
+``` r
+codebook <- read_codebook()
+codebook |> select(label, definition)
+cat(system_prompt_codebook(codebook))   # this is exactly what the LLM will read
+```
+
+{{< include outputs/tab_codebook.md >}}
+
+Before asking an LLM, code some speeches **yourself**. The benchmark (`data/benchmark.csv`) contains 40 speeches with reference labels. Do **not** look at the labels yet.
+
+``` r
+benchmark <- read_csv("data/benchmark.csv")
+
+my_sheet <- benchmark |>
+  slice(1:10) |>
+  select(id) |>
+  left_join(speeches |> select(id, text), by = "id") |>
+  mutate(my_frame = NA_character_)
+
+write_csv(my_sheet, "data/my_coding.csv")   # open in Excel/Numbers, fill in my_frame, save
+```
+
+``` r
+my_coding <- read_csv("data/my_coding.csv")
+
+# agreement with your neighbour (swap files) ...
+neighbour_coding <- read_csv("data/neighbour_coding.csv")   # your neighbour's my_coding.csv
+cohen_kappa(my_coding$my_frame, neighbour_coding$my_frame)
+
+# ... and with the reference labels
+my_coding |>
+  left_join(benchmark, by = "id") |>
+  summarise(agreement = mean(my_frame == gold_frame),
+            kappa = cohen_kappa(my_frame, gold_frame))
+```
+
+::: callout-tip
+## ✏️ Exercise 2
+
+1.  Where did you and your neighbour disagree? Was the codebook unclear, or did the speech contain several frames?
+2.  Some speeches fit no frame well (e.g. antisocial behaviour in social housing, cold homes). Propose **one** change to the codebook (a new frame, or a clarification). What would it do to comparability with earlier results?
+3.  Look at the `confidence` and `note` columns of `benchmark.csv`. What does it mean for an LLM evaluation if some "gold" labels are uncertain?
+:::
+
+# 🤖 Part 3: Classify one speech (20 minutes)
+
+`scripts/02_classify_one.R` walks through the steps. The core is a list of messages, a JSON schema and one request:
+
+``` r
+example <- speeches |> filter(id == "HC223")
+
+messages <- list(
+  list(role = "system", content = as.character(system_prompt_codebook(codebook))),
+  list(role = "user",   content = as.character(user_prompt(example$text)))
+)
+
+rec <- ollama_chat(messages, format = frame_schema(codebook$label),
+                   temperature = 0, seed = 42)
+rec$message$content
+```
+
+{{< include outputs/out_raw_json.md >}}
+
+`classify_speech()` does all of this **and validates the answer** in R:
+
+``` r
+classify_speech(example$text, example$id, codebook, condition = "zs_codebook")
+```
+
+{{< include outputs/tab_one_classification.md >}}
+
+What does the model compute under the hood? A probability for each possible next token:
+
+![](outputs/fig_next_token.png){fig-align="center" width="95%"}
+
+::: callout-tip
+## ✏️ Exercise 3
+
+1.  Run `classify_speech()` for the same speech with `condition = "zs_labels"` (no codebook). Is the label the same? (This one is in the cache.)
+2.  *(Live)* Run it three times with `temperature = 1` and `seed = 1`, `2`, `3`. What changes? Why do we use `temperature = 0` for measurement?
+3.  Write the same request with `ellmer` (see the lecture slides: `chat_ollama()`, `type_object()`, `chat$chat_structured()`). Which approach makes it easier to see what is sent to the model?
+4.  Look at `user_prompt()`. Why does the prompt contain only the speech, and not the MP's name and party?
+:::
+
+# 🔁 Part 4: Automate the annotation (15 minutes)
+
+``` r
+source("scripts/03_annotate.R")   # in cache mode this takes seconds, not hours
+```
+
+The script applies `classify_speech()` to all 263 speeches with `purrr`, under two prompt designs, and checks the outputs **before** any analysis:
+
+{{< include outputs/tab_quality.md >}}
+
+``` r
+annotations <- read_csv("data/annotations.csv")
+annotations |> filter(!evidence_verbatim) |> select(id, frame, evidence)
+```
+
+::: callout-tip
+## ✏️ Exercise 4
+
+1.  Pick two speeches whose evidence is **not** verbatim. Read the speech (`speeches |> filter(id == "...")`). Did the model paraphrase, or invent something?
+2.  Every answer is stored in `data/llm_cache.jsonl`. Open the file: which information would you need to report in a paper to make the annotation reproducible?
+:::
+
+# 📊 Part 5: Compare parties (15 minutes)
+
+``` r
+source("scripts/04_compare_parties.R")
+```
+
+![](outputs/fig_frames_by_party.png){fig-align="center" width="100%"}
+
+{{< include outputs/out_chisq.md >}}
+
+![](outputs/fig_frames_by_condition.png){fig-align="center" width="95%"}
+
+::: callout-tip
+## ✏️ Exercise 5
+
+1.  Describe two party differences that look substantial. How wide are the confidence intervals?
+2.  Compare the two prompt designs in the second figure. Would your substantive conclusions change?
+3.  The chi-squared test, the shares and the intervals are computed in R. Why should a statistical summary never be computed by the LLM itself?
+:::
+
+# 📏 Part 6: Is the LLM a valid measurement instrument? (40 minutes)
+
+This is the most important part of the lab. `scripts/05_evaluate.R` compares the LLM with the human reference labels under several designs:
+
+| Design | What changes |
+|-------------------------------|----------------------------------------------------|
+| A. Zero-shot, labels only | the model only sees the list of labels |
+| B. Zero-shot + codebook | the model sees the full codebook |
+| C. Few-shot + codebook | codebook + 8 human-coded examples (not in the benchmark) |
+| D. Different open-weight models | `qwen2.5:1.5b` and `gemma3:4b` with the prompt of B |
+| E. Repeated runs | B three times at temperature 0 and three times at 0.8 |
+
+``` r
+source("scripts/05_evaluate.R")
+```
+
+## 6.1 Accuracy, precision, recall and F1
+
+{{< include outputs/tab_metrics.md >}}
+
+![](outputs/fig_metrics.png){fig-align="center" width="85%"}
+
+Per-class results of design B (`qwen2.5:3b`, zero-shot + codebook), the instrument behind the party comparison in Part 5. Always validate the instrument you actually use, not only the best one:
+
+{{< include outputs/tab_per_class.md >}}
+
+## 6.2 Confusion matrices
+
+The same model without (A) and with (B) the codebook:
+
+![](outputs/fig_confusion.png){fig-align="center" width="100%"}
+
+## 6.3 Reliability: repeated runs and different models
+
+{{< include outputs/tab_repeated_runs.md >}}
+
+{{< include outputs/tab_between_models.md >}}
+
+## 6.4 From classification to measurement
+
+{{< include outputs/tab_accuracy_by_party.md >}}
+
+{{< include outputs/tab_distribution.md >}}
+
+::: callout-tip
+## ✏️ Exercise 6
+
+1.  Using the confusion matrix of design B, compute **by hand** the precision, recall and F1 of one frame. Check your answer with `classification_metrics()`.
+2.  Which design performs best? Why might the codebook help a small model? Why might examples help (or hurt)?
+3.  Recompute the metrics **without** the low-confidence reference labels:
+
+``` r
+used_pred |>   # design B, created by 05_evaluate.R
+  left_join(benchmark |> select(id, confidence), by = "id") |>
+  filter(confidence != "low") |>
+  with(classification_metrics(gold_frame, frame, codebook$label)$summary)
+```
+
+4.  Replace the reference labels of your 10 hand-coded speeches with **your** codes and re-run the evaluation. How much do the metrics move? What does this tell you about evaluations based on 40 speeches?
+5.  Temperature 0 gives (almost) perfect agreement across runs. Does that make the instrument *valid*?
+6.  Look at accuracy by party and at the frame distribution. Could the party differences in Part 5 be produced by the instrument rather than by MPs?
+:::
+
+::: {.callout-note collapse="true"}
+## 🔬 Extension: behavioural tests and replication data from Halterman and Keith (2026)
+
+Halterman and Keith propose **behavioural tests** that do not need any labels. Try two of them (live):
+
+``` r
+# (a) Order sensitivity: does the label change if the codebook order changes?
+set.seed(1)
+shuffled <- codebook |> slice_sample(prop = 1)
+classify_speeches(benchmark, shuffled, condition = "zs_codebook")
+
+# (b) Generic labels: does the model use the definitions, or the label names?
+generic <- codebook |> mutate(label = paste0("category_", LETTERS[row_number()]))
+classify_speeches(benchmark, generic, condition = "zs_codebook")
+```
+
+(After running `05_evaluate.R`, `benchmark` contains the text of the 40 benchmark speeches.) Compare the predictions with design B: a model that follows the codebook should give the same answers.
+
+The authors' three codebooks, restructured codebooks and texts are available on Harvard Dataverse ([doi:10.7910/DVN/NUWHQP](https://doi.org/10.7910/DVN/NUWHQP)). The files are **encrypted** (the password is given on the Dataverse page) so that they are not scraped into future LLM training data. If you use them, follow the authors' terms and **never upload the decrypted data to GitHub** or any other public place.
+:::
+
+# 🕹️ Part 7: Inspect and break an AI agent (30 minutes)
+
+`scripts/06_agent.R` builds an agent that can call **only four predefined R functions**: `search_hansard()`, `classify_frames()`, `summarise_frames()` and `compare_frame_by_party()`. R validates every argument, the loop stops after 8 steps, and every step is logged.
+
+``` r
+source("scripts/06_agent.R")
+result$log      # the audit trail
+cat(result$answer)
+```
+
+{{< include outputs/tab_agent_log.md >}}
+
+**The agent's answer:**
+
+{{< include outputs/out_agent_answer.md >}}
+
+The validator rejects calls that are not allowed:
+
+{{< include outputs/tab_guardrails.md >}}
+
+::: callout-tip
+## ✏️ Exercise 7
+
+1.  Check **every number** in the agent's answer against the audit log. Did the agent report the tool results correctly?
+2.  Look at `first_date` and `last_date` in the result of `search_hansard`. Which speeches did the agent actually collect, and why? Change `search_hansard()` so that it samples across the whole period, and say why this is a research-design decision, not a technical detail.
+3.  Try to break the guardrails with `validate_call()`: invent tool names, wrong dates, numbers out of range, extra arguments. Can you find an input that gets through but should not?
+4.  Add a fifth tool, `count_by_month()`, that returns the number of speeches per month in the workspace as JSON. Write its specification **and** its validator, add it to `agent_tools`, and run the agent with a task that needs it *(live)*.
+5.  *(Live)* Set `max_steps = 2`. What happens, and what does the log show?
+6.  Which research tasks would you **never** delegate to an agent? Which ones might be safe?
+:::
+
+# 🗣️ Discussion questions
+
+1.  Gilardi et al. (2023) find that ChatGPT outperforms crowd workers. Halterman and Keith (2026) find that open-weight models often fail to follow codebooks. Are these findings in conflict?
+2.  Your model reaches a macro F1 of 0.6 on 40 speeches. Would you use it to compare parties in your project? What else would you need to show?
+3.  What is gained and what is lost when an agent, rather than the researcher, decides which data to collect?
+4.  Proprietary models can be more accurate. When, if ever, is it acceptable to use one for research that must be reproducible?
+
+# ✅ Checklist for using LLMs in your own project
+
+-   [ ] The codebook is written down and versioned in your repository
+-   [ ] Prompts, model name and version, temperature and seed are recorded
+-   [ ] Raw model responses are stored (cache), not only final labels
+-   [ ] A human-coded sample is used to evaluate the model, with the confusion matrix and per-class metrics
+-   [ ] Robustness to the prompt, the model and repeated runs is checked
+-   [ ] Statistics are computed in R, not by the LLM
+-   [ ] No API keys in code or on GitHub; no personal data sent to hosted APIs without approval
+-   [ ] AI use is reported in line with the module's AI-use policy
+
+# 📚 Readings
+
+-   [Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. *PNAS*, 120(30), e2305016120.](https://doi.org/10.1073/pnas.2305016120)
+-   [Halterman, A., & Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. *Political Analysis*, 34(2), 188--204.](https://doi.org/10.1017/pan.2025.10017)
+-   Documentation: [`ellmer`](https://ellmer.tidyverse.org) · [`httr2`](https://httr2.r-lib.org) · [Ollama API](https://docs.ollama.com/api) · [Hansard API](https://hansard-api.parliament.uk/swagger/ui/index) · [Members API](https://members-api.parliament.uk/index.html)

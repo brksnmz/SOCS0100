@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../../../figures/icons/course_favicon.png" rel="icon" type="image/png">
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.3.450">
+
+  <meta name="author" content="Dr Burak Sonmez">
+  <meta name="dcterms.date" content="18 December 2026">
+  <title>Computational Social Science 2026/27 - 🗓️ Week 10Generative AI and AI Agents</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto.css">
+  <link rel="stylesheet" href="../../../css/styles_slides.css">
+  <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+
+  .callout {
+    margin-top: 1em;
+    margin-bottom: 1em;  
+    border-radius: .25rem;
+  }
+
+  .callout.callout-style-simple { 
+    padding: 0em 0.5em;
+    border-left: solid #acacac .3rem;
+    border-right: solid 1px silver;
+    border-top: solid 1px silver;
+    border-bottom: solid 1px silver;
+    display: flex;
+  }
+
+  .callout.callout-style-default {
+    border-left: solid #acacac .3rem;
+    border-right: solid 1px silver;
+    border-top: solid 1px silver;
+    border-bottom: solid 1px silver;
+  }
+
+  .callout .callout-body-container {
+    flex-grow: 1;
+  }
+
+  .callout.callout-style-simple .callout-body {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .callout.callout-style-default .callout-body {
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .callout.callout-titled.callout-style-simple .callout-body {
+    margin-top: 0.2em;
+  }
+
+  .callout:not(.callout-titled) .callout-body {
+      display: flex;
+  }
+
+  .callout:not(.no-icon).callout-titled.callout-style-simple .callout-content {
+    padding-left: 1.6em;
+  }
+
+  .callout.callout-titled .callout-header {
+    padding-top: 0.2em;
+    margin-bottom: -0.2em;
+  }
+
+  .callout.callout-titled .callout-title  p {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+    
+  .callout.callout-titled.callout-style-simple .callout-content  p {
+    margin-top: 0;
+  }
+
+  .callout.callout-titled.callout-style-default .callout-content  p {
+    margin-top: 0.7em;
+  }
+
+  .callout.callout-style-simple div.callout-title {
+    border-bottom: none;
+    font-size: .9rem;
+    font-weight: 600;
+    opacity: 75%;
+  }
+
+  .callout.callout-style-default  div.callout-title {
+    border-bottom: none;
+    font-weight: 600;
+    opacity: 85%;
+    font-size: 0.9rem;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+  }
+
+  .callout.callout-style-default div.callout-content {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+  }
+
+  .callout.callout-style-simple .callout-icon::before {
+    height: 1rem;
+    width: 1rem;
+    display: inline-block;
+    content: "";
+    background-repeat: no-repeat;
+    background-size: 1rem 1rem;
+  }
+
+  .callout.callout-style-default .callout-icon::before {
+    height: 0.9rem;
+    width: 0.9rem;
+    display: inline-block;
+    content: "";
+    background-repeat: no-repeat;
+    background-size: 0.9rem 0.9rem;
+  }
+
+  .callout-title {
+    display: flex
+  }
+    
+  .callout-icon::before {
+    margin-top: 1rem;
+    padding-right: .5rem;
+  }
+
+  .callout.no-icon::before {
+    display: none !important;
+  }
+
+  .callout.callout-titled .callout-body > .callout-content > :last-child {
+    margin-bottom: 0.5rem;
+  }
+
+  .callout.callout-titled .callout-icon::before {
+    margin-top: .5rem;
+    padding-right: .5rem;
+  }
+
+  .callout:not(.callout-titled) .callout-icon::before {
+    margin-top: 1rem;
+    padding-right: .5rem;
+  }
+
+  /* Callout Types */
+
+  div.callout-note {
+    border-left-color: #4582ec !important;
+  }
+
+  div.callout-note .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAEU0lEQVRYCcVXTWhcVRQ+586kSUMMxkyaElstCto2SIhitS5Ek8xUKV2poatCcVHtUlFQk8mbaaziwpWgglJwVaquitBOfhQXFlqlzSJpFSpIYyXNjBNiTCck7x2/8/LeNDOZxDuEkgOXe++553zfefee+/OYLOXFk3+1LLrRdiO81yNqZ6K9cG0P3MeFaMIQjXssE8Z1JzLO9ls20MBZX7oG8w9GxB0goaPrW5aNMp1yOZIa7Wv6o2ykpLtmAPs/vrG14Z+6d4jpbSKuhdcSyq9wGMPXjonwmESXrriLzFGOdDBLB8Y6MNYBu0dRokSygMA/mrun8MGFN3behm6VVAwg4WR3i6FvYK1T7MHo9BK7ydH+1uurECoouk5MPRyVSBrBHMYwVobG2aOXM07sWrn5qgB60rc6mcwIDJtQrnrEr44kmy+UO9r0u9O5/YbkS9juQckLed3DyW2XV/qWBBB3ptvI8EUY3I9p/67OW+g967TNr3Sotn3IuVlfMLVnsBwH4fsnebJvyGm5GeIUA3jljERmrv49SizPYuq+z7c2H/jlGC+Ghhupn/hcapqmcudB9jwJ/3jvnvu6vu5lVzF1fXyZuZZ7U8nRmVzytvT+H3kilYvH09mLWrQdwFSsFEsxFVs5fK7A0g8gMZjbif4ACpKbjv7gNGaD8bUrlk8x+KRflttr22JEMRUbTUwwDQScyzPgedQHZT0xnx7ujw2jfVfExwYHwOsDTjLdJ2ebmeQIlJ7neo41s/DrsL3kl+W2lWvAga0tR3zueGr6GL78M3ifH0rGXrBC2aAR8uYcIA5gwV8zIE8onoh8u0Fca/ciF7j1uOzEnqcIm59sEXoGc0+z6+H45V1CvAvHcD7THztu669cnp+L0okAeIc6zjbM/24LgGM1gZk7jnRu1aQWoU9sfUOuhrmtaPIO3YY1KLLWZaEO5TKUbMY5zx8W9UJ6elpLwKXbsaZ4EFl7B4bMtDv0iRipKoDQT2sNQI9b1utXFdYisi+wzZ/ri/1m7QfDgEuvgUUEIJPq3DhX/5DWNqIXDOweC2wvIR90Oq3lDpdMIgD2r0dXvGdsEW5H6x6HLRJYU7C69VefO1x8Gde1ZFSJLfWS1jbCnhtOPxmpfv2LXOA2Xk2tvnwKKPFuZ/oRmwBwqRQDcKNeVQkYcOjtWVBuM/JuYw5b6isojIkYxyYAFn5K7ZBF10fea52y8QltAg6jnMqNHFBmGkQ1j+U43HMi2xMar1Nv0zGsf1s8nUsmUtPOOrbFIR8bHFDMB5zL13Gmr/kGlCkUzedTzzmzsaJXhYawnA3UmARpiYj5ooJZiUoxFRtK3X6pgNPv+IZVPcnwbOl6f+aBaO1CNvPW9n9LmCp01nuSaTRF2YxHqZ8DYQT6WsXT+RD6eUztwYLZ8rM+rcPxamv1VQzFUkzFXvkiVrySGQgJNvXHJAxiU3/NwiC03rSf05VBaPtu/Z7/B8Yn/w7eguloAAAAAElFTkSuQmCC');
+  }
+
+  div.callout-note.callout-style-default .callout-title {
+    background-color: #dae6fb
+  }
+
+  div.callout-important {
+    border-left-color: #d9534f !important;
+  }
+
+  div.callout-important .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAEKklEQVRYCcVXTWhcVRS+575MJym48A+hSRFr00ySRQhURRfd2HYjk2SSTokuBCkU2o0LoSKKraKIBTcuFCoidGFD08nkBzdREbpQ1EDNIv8qSGMFUboImMSZd4/f9zJv8ibJMC8xJQfO3HPPPef7zrvvvnvviIkpC9nsw0UttFunbUhpFzFtarSd6WJkStVMw5xyVqYTvkwfzuf/5FgtkVoB0729j1rjXwThS7Vio+Mo6DNnvLfahoZ+i/o32lULuJ3NNiz7q6+pyAUkJaFF6JwaM2lUJlV0MlnQn5aTRbEu0SEqHUa0A4AdiGuB1kFXRfVyg5d87+Dg4DL6m2TLAub60ilj7A1Ec4odSAc8X95sHh7+ZRPCFo6Fnp7HfU/fBng/hi10CjCnWnJjsxvDNxWw0NfV6Rv5GgP3I3jGWXumdTD/3cbEOP2ZbOZp69yniG3FQ9z1jD7bnBu9Fc2tKGC2q+uAJOQHBDRiZX1x36o7fWBs7J9ownbtO+n0/qWkvW7UPIfc37WgT6ZGR++EOJyeQDSb9UB+DZ1G6DdLDzyS+b/kBCYGsYgJbSQHuThGKRcw5xdeQf8YdNHsc6ePXrlSYMBuSIAFTGAtQo+VuALo4BX83N190NWZWbynBjhOHsmNfFWLeL6v+ynsA58zDvvAC8j5PkbOcXCMg2PZFk3q8MjI7WAG/Dp9AwP7jdGBOOQkAvlFUB+irtm16I1Zw9YBcpGTGXYmk3kQIC/Cds55l+iMI3jqhjAuaoe+am2Jw5GT3Nbz3CkE12NavmzN5+erJW7046n/CH1RO/RVa8lBLozXk9uqykkGAyRXLWlLv5jyp4RFsG5vGVzpDLnIjTWgnRy2Rr+tDKvRc7Y8AyZq10jj8DqXdnIRNtFZb+t/ZRtXcDiVnzpqx8mPcDWxgARUqx0W1QB9MeUZiNrV4qP+Ehc+BpNgATsTX8ozYKL2NtFYAHc84fG7ndxUPr+AR/iQSns7uSUufAymwDOb2+NjK27lEFocm/EE2WpyIy/Hi66MWuMKJn8RvxIcj87IM5Vh9663ziW36kR0HNenXuxmfaD8JC7tfKbrhFr7LiZCrMjrzTeGx+PmkosrkNzW94ObzwocJ7A1HokLolY+AvkTiD/q1H0cN48c5EL8Crkttsa/AXQVDmutfyku0E7jShx49XqV3MFK8IryDhYVbj7Sj2P2eBxwcXoe8T8idsKKPRcnZw1b+slFTubwUwhktrfnAt7J++jwQtLZcm3sr9LQrjRzz6cfMv9aLvgmnAGvpoaGLxM4mAEaLV7iAzQ3oU0IvD5x9ix3yF2RAAuYAOO2f7PEFWCXZ4C9Pb2UsgDeVnFSpbFK7/IWu7TPTvBqzbGdCHOJQSxiEjt6IyZmxQyEJHv6xyQsYk//moVFsN2zP6fRImjfq7/n/wFDguUQFNEwugAAAABJRU5ErkJggg==');
+  }
+
+  div.callout-important.callout-style-default .callout-title {
+    background-color: #f7dddc
+  }
+
+  div.callout-warning {
+    border-left-color: #f0ad4e !important;
+  }
+
+  div.callout-warning .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAETklEQVRYCeVWW2gcVRg+58yaTUnizqbipZeX4uWhBEniBaoUX1Ioze52t7sRq6APio9V9MEaoWlVsFasRq0gltaAPuxms8lu0gcviE/FFOstVbSIxgcv6SU7EZqmdc7v9+9mJtNks51NTUH84ed889/PP+cmxP+d5FIbMJmNbpREu4WUkiTtCicKny0l1pIKmBzovF2S+hIJHX8iEu3hZJ5lNZGqyRrGSIQpq15AzF28jgpeY6yk6GVdrfFqdrD6Iw+QlB8g0YS2g7dyQmXM/IDhBhT0UCiRf59lfqmmDvzRt6kByV/m4JjtzuaujMUM2c5Z2d6JdKrRb3K2q6mA+oYVz8JnDdKPmmNthzkAk/lN63sYPgevrguc72aZX/L9C6x09GYyxBgCX4NlvyGUHOKELlm5rXeR1kchuChJt4SSwyddZRXgvwMGvYo4QSlk3/zkHD8UHxwVJA6zjZZqP8v8kK8OWLnIZtLyCAJagYC4rTGW/9Pqj92N/c+LUaAj27movwbi19tk/whRCIE7Q9vyI6yvRpftAKVTdUjOW40X3h5OXsKCdmFcx0xlLJoSuQngnrJe7Kcjm4OMq9FlC7CMmScQANuNvjfP3PjGXDBaUQmbp296S5L4DrpbrHN1T87ZVEZVCzg1FF0Ft+dKrlLukI+/c9ENo+TvlTDbYFvuKPtQ9+l052rXrgKoWkDAFnvh0wTOmYn8R5f4k/jN/fZiCM1tQx9jQQ4ANhqG4hiL0qIFTGViG9DKB7GYzgubnpofgYRwO+DFjh0Zin2m4b/97EDkXkc+f6xYAPX0KK2I/7fUQuwzuwo/L3AkcjugPNixC8cHf0FyPjWlItmLxWw4Ou9YsQCr5fijMGoD/zpdRy95HRysyXA74MWOnscpO4j2y3HAVisw85hX5+AFBRSHt4ShfLFkIMXTqyKFc46xdzQM6XbAi702a7sy04J0+feReMFKp5q9esYLCqAZYw/k14E/xcLLsFElaornTuJB0svMuJINy8xkIYuL+xPAlWRceH6+HX7THJ0djLUom46zREu7tTkxwmf/FdOZ/sh6Q8qvEAiHpm4PJ4a/doJe0gH1t+aHRgCzOvBvJedEK5OFE5jpm4AGP2a8Dxe3gGJ/pAutug9Gp6he92CsSsWBaEcxGx0FHytmIpuqGkOpldqNYQK8cSoXvd+xLxXADw0kf6UkJNFtdo5MOgaLjiQOQHcn+A6h5NuL2s0qsC2LOM75PcF3yr5STuBSAcGG+meA14K/CI21HcS4LBT6tv0QAh8Dr5l93AhZzG5ZJ4VxAqdZUEl9z7WJ4aN+svMvwHHL21UKTd1mqvChH7/Za5xzXBBKrUcB0TQ+Ulgkfbi/H/YT5EptrGzsEK7tR1B7ln9BBwckYfMiuSqklSznIuoIIOM42MQO+QnduCoFCI0bpkzjCjddHPN/F+2Yu+sd9bKNpVwHhbS3LluK/0zgfwD0xYI5dXuzlQAAAABJRU5ErkJggg==');
+  }
+
+  div.callout-warning.callout-style-default .callout-title {
+    background-color: #fcefdc
+  }
+
+  div.callout-tip {
+    border-left-color: #02b875 !important;
+  }
+
+  div.callout-tip .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAADr0lEQVRYCe1XTWgTQRj9ZjZV8a9SPIkKgj8I1bMHsUWrqYLVg4Ue6v9BwZOxSYsIerFao7UiUryIqJcqgtpimhbBXoSCVxUFe9CTiogUrUp2Pt+3aUI2u5vdNh4dmMzOzHvvezuz8xNFM0mjnbXaNu1MvFWRXkXEyE6aYOYJpdW4IXuA4r0fo8qqSMDBU0v1HJUgVieAXxzCsdE/YJTdFcVIZQNMyhruOMJKXYFoLfIfIvVIMWdsrd+Rpd86ZmyzzjJmLStqRn0v8lzkb4rVIXvnpScOJuAn2ACC65FkPzEdEy4TPWRLJ2h7z4cArXzzaOdKlbOvKKX25Wl00jSnrwVxAg3o4dRxhO13RBSdNvH0xSARv3adTXbBdTf64IWO2vH0LT+cv4GR1DJt+DUItaQogeBX/chhbTBxEiZ6gftlDNXTrvT7co4ub5A6gp9HIcHvzTa46OS5fBeP87Qm0fQkr4FsYgVQ7Qg+ZayaDg9jhg1GkWj8RG6lkeSacrrHgDaxdoBiZPg+NXV/KifMuB6//JmYH4CntVEHy/keA6x4h4CU5oFy8GzrBS18cLJMXcljAKB6INjWsRcuZBWVaS3GDrqB7rdapVIeA+isQ57Eev9eCqzqOa81CY05VLd6SamW2wA2H3SiTbnbSxmzfp7WtKZkqy4mdyAlGx7ennghYf8voqp9cLSgKdqNfa6RdRsAAkPwRuJZNbpByn+RrJi1RXTwdi8RQF6ymDwGMAtZ6TVE+4uoKh+MYkcLsT0Hk8eAienbiGdjJHZTpmNjlbFJNKDVAp2fJlYju6IreQxQ08UJDNYdoLSl6AadO+fFuCQqVMB1NJwPm69T04Wv5WhfcWyfXQB+wXRs1pt+nCknRa0LVzSA/2B+a9+zQJadb7IyyV24YAxKp2Jqs3emZTuNnKxsah+uabKbMk7CbTgJx/zIgQYErIeTKRQ9yD9wxVof5YolPHqaWo7TD6tJlh7jQnK5z2n3+fGdggIOx2kaa2YI9QWarc5Ce1ipNWMKeSG4DysFF52KBmTNMmn5HqCFkwy34rDg05gDwgH3bBi+sgFhN/e8QvRn8kbamCOhgrZ9GJhFDgfcMHzFb6BAtjKpFhzTjwv1KCVuxHvCbsSiEz4CANnj84cwHdFXAbAOJ4LTSAawGWFn5tDhLMYz6nWeU2wJfIhmIJBefcd/A5FWQWGgrWzyORZ3Q6HuV+Jf0Bj+BTX69fm1zWgK7By1YTXchFDORywnfQ7GpzOo6S+qECrsx2ifVQAAAABJRU5ErkJggg==');
+  }
+
+  div.callout-tip.callout-style-default .callout-title {
+    background-color: #ccf1e3
+  }
+
+  div.callout-caution {
+    border-left-color: #fd7e14 !important;
+  }
+
+  div.callout-caution .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAACV0lEQVRYCdVWzWoUQRCuqp2ICBLJXgITZL1EfQDBW/bkzUMUD7klD+ATSHBEfAIfQO+iXsWDxJsHL96EHAwhgzlkg8nBg25XWb0zIb0zs9muYYWkoKeru+vn664fBqElyZNuyh167NXJ8Ut8McjbmEraKHkd7uAnAFku+VWdb3reSmRV8PKSLfZ0Gjn3a6Xlcq9YGb6tADjn+lUfTXtVmaZ1KwBIvFI11rRXlWlatwIAAv2asaa9mlB9wwygiDX26qaw1yYPzFXg2N1GgG0FMF8Oj+VIx7E/03lHx8UhvYyNZLN7BwSPgekXXLribw7w5/c8EF+DBK5idvDVYtEEwMeYefjjLAdEyQ3M9nfOkgnPTEkYU+sxMq0BxNR6jExrAI31H1rzvLEfRIdgcv1XEdj6QTQAS2wtstEALLG1yEZ3QhH6oDX7ExBSFEkFINXH98NTrme5IOaaA7kIfiu2L8A3qhH9zRbukdCqdsA98TdElyeMe5BI8Rs2xHRIsoTSSVFfCFCWGPn9XHb4cdobRIWABNf0add9jakDjQJpJ1bTXOJXnnRXHRf+dNL1ZV1MBRCXhMbaHqGI1JkKIL7+i8uffuP6wVQAzO7+qVEbF6NbS0LJureYcWXUUhH66nLR5rYmva+2tjRFtojkM2aD76HEGAD3tPtKM309FJg5j/K682ywcWJ3PASCcycH/22u+Bh7Aa0ehM2Fu4z0SAE81HF9RkB21c5bEn4Dzw+/qNOyXr3DCTQDMBOdhi4nAgiFDGCinIa2owCEChUwD8qzd03PG+qdW/4fDzjUMcE1ZpIAAAAASUVORK5CYII=');
+  }
+
+  div.callout-caution.callout-style-default .callout-title {
+    background-color: #ffe5d0
+  }
+
+  </style>
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="../../../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../../../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<meta property="og:title" content="Computational Social Science 2026/27 - 🗓️ Week 10Generative AI and AI Agents">
+<meta property="og:description" content="">
+<meta property="og:site-name" content="Computational Social Science 2026/27">
+<meta name="twitter:title" content="Computational Social Science 2026/27 - 🗓️ Week 10Generative AI and AI Agents">
+<meta name="twitter:description" content="">
+<meta name="twitter:creator" content="@socioburak">
+<meta name="twitter:site" content="\@socioburak">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block">
+  <h1 class="title"><font style="font-size:0.75em;">🗓️ Week 10<br>Generative AI and AI Agents</font></h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Dr <a href="#/">Burak Sonmez</a> 
+</div>
+        <p class="quarto-title-affiliation">
+            <a href="#/">University College London</a>
+          </p>
+    </div>
+</div>
+
+  <p class="date">18 Dec 2026</p>
+</section><section id="TOC">
+<nav role="doc-toc"> 
+<h2 id="toc-title">What we will cover today:</h2>
+<ul>
+<li><a href="#/generative-ai-and-large-language-models" id="/toc-generative-ai-and-large-language-models">Generative AI and Large Language Models</a></li>
+<li><a href="#/llms-as-measurement-instruments" id="/toc-llms-as-measurement-instruments">LLMs as Measurement Instruments</a></li>
+<li><a href="#/talking-to-llms-from-r" id="/toc-talking-to-llms-from-r">Talking to LLMs from R</a></li>
+<li><a href="#/does-it-measure-what-we-think-it-measures" id="/toc-does-it-measure-what-we-think-it-measures">Does It Measure What We Think It Measures?</a></li>
+<li><a href="#/from-llms-to-ai-agents" id="/toc-from-llms-to-ai-agents">From LLMs to AI Agents</a></li>
+<li><a href="#/responsible-use" id="/toc-responsible-use">Responsible Use</a></li>
+</ul>
+</nav>
+</section>
+<section>
+<section id="generative-ai-and-large-language-models" class="title-slide slide level1">
+<h1>Generative AI and Large Language Models</h1>
+
+</section>
+<section id="where-we-are" class="slide level2 smaller">
+<h2>Where we are</h2>
+<ul>
+<li><strong>Week 4</strong>: functions and <code>purrr</code> to automate repeated tasks</li>
+<li><strong>Weeks 7–8</strong>: collecting data from web pages</li>
+<li><strong>Week 9</strong>: APIs – send a request, receive JSON, turn it into tidy data</li>
+</ul>
+<p><strong>This week</strong>: a large language model (LLM) is, technically, <em>just another API</em> that returns JSON…</p>
+<ul>
+<li>…but what it returns is a <strong>measurement</strong>, and measurements must be validated</li>
+<li>…and it can <strong>choose actions</strong> (call tools), which must be controlled</li>
+</ul>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Central theme</strong></p>
+</div>
+<div class="callout-content">
+<p>LLMs as <strong>instruments of social science measurement</strong> and as <strong>components of automated research workflows</strong>.</p>
+</div>
+</div>
+</div>
+<p><strong>Running example</strong>: How do British MPs frame the housing crisis in parliamentary debates?</p>
+</section>
+<section id="what-is-generative-ai" class="slide level2 smaller">
+<h2>What is generative AI?</h2>
+<ul>
+<li><strong>Generative AI</strong>: models that produce new content (text, images, code, audio) after learning patterns from very large collections of examples</li>
+<li><strong>Large language models (LLMs)</strong>: neural networks (transformers) trained on huge text corpora to <strong>predict the next token</strong></li>
+<li><strong>Chat assistants</strong> = an LLM + post-training to follow instructions
+<ul>
+<li>an interface</li>
+</ul></li>
+</ul>
+<div class="cell" data-reveal="true" data-fig-width="10">
+<div class="cell-output-display">
+<div>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  T["📚 Huge text corpora"] --&gt; P["Pre-training&lt;br/&gt;predict the next token"]
+  P --&gt; I["Post-training&lt;br/&gt;follow instructions"]
+  I --&gt; W[("Model weights&lt;br/&gt;(fixed numbers)")]
+  W --&gt; R["🧑‍💻 Inference&lt;br/&gt;your prompt → new tokens"]
+</pre>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>For computational social science: <strong>annotate</strong> and <strong>classify</strong> text, <strong>extract</strong> information, summarise, translate, write code… and <strong>call tools</strong></li>
+</ul>
+</section>
+<section id="from-text-to-tokens" class="slide level2 smaller">
+<h2>From text to tokens</h2>
+<ul>
+<li>LLMs do not read words; they read <strong>tokens</strong>: frequent words, pieces of words, punctuation, spaces
+<ul>
+<li>in English, one token is roughly ¾ of a word on average</li>
+</ul></li>
+<li>Every model has a <strong>vocabulary</strong> of tokens (tens of thousands) and a <strong>context window</strong>: the maximum number of tokens it can read at once (your prompt + its answer)</li>
+<li>Tokens are also the unit of <strong>cost and speed</strong>: Ollama reports <code>prompt_eval_count</code> (tokens read) and <code>eval_count</code> (tokens written)</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>What we send</th>
+<th>Tokens read (<code>prompt_eval_count</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Codebook prompt + one 500-word speech</td>
+<td>about 2,000</td>
+</tr>
+<tr class="even">
+<td>Our codebook and instructions alone</td>
+<td>about 1,400</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Small local models have small default context windows: long speeches, long codebooks and many examples compete for space</li>
+</ul>
+</section>
+<section id="next-token-prediction" class="slide level2 smaller">
+<h2>Next-token prediction</h2>
+<p>The model outputs a <strong>probability for every token in its vocabulary</strong>, picks one, appends it to the input, and repeats.</p>
+
+<img data-src="outputs/fig_next_token.png" class="img-fluid r-stretch quarto-figure-center" style="width:95.0%"><ul>
+<li>These are real probabilities from <code>qwen2.5:3b</code>. Whatever the model “thinks” about housing comes from patterns in its training data: <strong>frames are already inside the model</strong></li>
+</ul>
+</section>
+<section id="temperature-sampling-and-seeds" class="slide level2 smaller">
+<h2>Temperature, sampling and seeds</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li><strong>Temperature</strong> (<span class="math inline">\(T\)</span>) reshapes the distribution: <span class="math inline">\(p_i(T) \propto p_i^{1/T}\)</span>
+<ul>
+<li><span class="math inline">\(T \rightarrow 0\)</span>: always the most likely token (near-deterministic)</li>
+<li><span class="math inline">\(T = 1\)</span>: the model’s own probabilities</li>
+<li><span class="math inline">\(T &gt; 1\)</span>: flatter, more random, more “creative”</li>
+</ul></li>
+<li><strong>Seed</strong>: fixes the random draws, so the same request on the same machine gives the same answer</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For measurement</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>use <span class="math inline">\(T = 0\)</span> and a fixed seed</li>
+<li>record the exact model, version and settings</li>
+<li><strong>store the raw outputs</strong></li>
+</ul>
+<p>Even then, answers can change across hardware, software versions and model updates.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="inference-using-a-trained-model" class="slide level2 smaller">
+<h2>Inference: using a trained model</h2>
+<ul>
+<li><strong>Training</strong> estimates billions of parameters (weights): expensive, done by AI labs</li>
+<li><strong>Inference</strong> runs the fixed weights on your input: this is what we do today</li>
+<li>Nothing is learned from your prompt: the weights do not change</li>
+<li>The model only “remembers” what is in the <strong>context window</strong>
+<ul>
+<li>LLM APIs are <strong>stateless</strong>: every request re-sends the whole conversation</li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a>messages <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-2"><a href="#cb1-2"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"system"</span>,    <span class="at">content =</span> <span class="st">"You are an expert political scientist..."</span>),</span>
+<span id="cb1-3"><a href="#cb1-3"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"user"</span>,      <span class="at">content =</span> <span class="st">"Speech: ..."</span>),       <span class="co"># first question</span></span>
+<span id="cb1-4"><a href="#cb1-4"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"assistant"</span>, <span class="at">content =</span> <span class="st">"{</span><span class="sc">\"</span><span class="st">frame</span><span class="sc">\"</span><span class="st">: ...}"</span>),  <span class="co"># first answer</span></span>
+<span id="cb1-5"><a href="#cb1-5"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"user"</span>,      <span class="at">content =</span> <span class="st">"Speech: ..."</span>)        <span class="co"># next question</span></span>
+<span id="cb1-6"><a href="#cb1-6"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="open-weight-vs-proprietary-models" class="slide level2 smaller">
+<h2>Open-weight vs proprietary models</h2>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 44%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Open-weight</strong></th>
+<th><strong>Proprietary</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Examples</td>
+<td>Llama, Qwen, Gemma, Mistral, OLMo</td>
+<td>GPT, Claude, Gemini</td>
+</tr>
+<tr class="even">
+<td>Weights</td>
+<td>downloadable; run them yourself</td>
+<td>secret; app or paid API</td>
+</tr>
+<tr class="odd">
+<td>Cost</td>
+<td>free to run (your hardware)</td>
+<td>pay per token</td>
+</tr>
+<tr class="even">
+<td>Reproducibility</td>
+<td>pin the exact model file, re-run later</td>
+<td>vendors update, retire models</td>
+</tr>
+<tr class="odd">
+<td>Privacy</td>
+<td>data can stay on your machine</td>
+<td>data go to the company</td>
+</tr>
+<tr class="even">
+<td>Capability</td>
+<td>small models are clearly weaker</td>
+<td>usually the most capable</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Open-weight ≠ open-source</strong>: training data and code are rarely released (OLMo is an exception)</li>
+<li><strong>Check the licence</strong>: <code>qwen2.5:1.5b</code> Apache 2.0; <code>qwen2.5:3b</code> <em>Qwen Research Licence</em>; <code>gemma3:4b</code> <em>Gemma Terms of Use</em></li>
+</ul>
+</section>
+<section id="local-vs-hosted-inference" class="slide level2 smaller">
+<h2>Local vs hosted inference</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Local</strong> (Ollama, LM Studio, llama.cpp)</p>
+<ul>
+<li>runs on your laptop, free, offline</li>
+<li>data never leave your machine</li>
+<li>limited by memory: 1–4 billion parameter models (1–3 GB) run on most laptops, slowly on a CPU</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Hosted open-weight</strong> (Hugging Face Inference Providers, Groq, OpenRouter, …)</p>
+<ul>
+<li>bigger and faster models</li>
+<li>needs an account and an <strong>API key</strong></li>
+<li>free tiers are limited and change often</li>
+<li>your data leave your machine</li>
+</ul>
+</div>
+</div>
+<p>The request has the same shape everywhere: HTTP POST with JSON in, JSON out (Week 9!).</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="co"># Store keys in ~/.Renviron (usethis::edit_r_environ()), NEVER in a script:</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a><span class="co"># HUGGINGFACE_API_KEY=hf_xxxxxxxx</span></span>
+<span id="cb2-3"><a href="#cb2-3"></a><span class="fu">Sys.getenv</span>(<span class="st">"HUGGINGFACE_API_KEY"</span>) <span class="sc">!=</span> <span class="st">""</span>   <span class="co"># check it is set without printing it</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section></section>
+<section>
+<section id="llms-as-measurement-instruments" class="title-slide slide level1">
+<h1>LLMs as Measurement Instruments</h1>
+
+</section>
+<section id="running-example-the-housing-crisis" class="slide level2 smaller">
+<h2>Running example: the housing crisis</h2>
+<ul>
+<li>To <strong>frame</strong> is to “select some aspects of a perceived reality and make them more salient (…) to promote a particular problem definition, causal interpretation, moral evaluation, and/or treatment recommendation” (Entman, 1993: 52)</li>
+<li>Housing is one of the most contested policy areas of the 2024 Parliament: the 1.5 million homes target, the Planning and Infrastructure Bill, the Renters’ Rights Bill, the Social Housing Bill…</li>
+<li>Is the crisis about <strong>supply</strong> and planning? <strong>Affordability</strong>? <strong>Social housing</strong>? <strong>Renters</strong>? <strong>Homelessness</strong>? <strong>Local impact</strong> on communities? <strong>Migration</strong>?</li>
+</ul>
+<p><strong>Research question</strong>: How do British MPs frame the housing crisis in parliamentary debates, and does framing differ by party?</p>
+<p><strong>Measurement problem</strong>: thousands of speeches, too many to hand-code. Can an LLM code them <em>validly</em>?</p>
+</section>
+<section id="the-pipeline" class="slide level2 smaller">
+<h2>The pipeline</h2>
+<div class="cell" data-reveal="true" data-fig-width="11">
+<div class="cell-output-display">
+<div>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  A["🏛️ Hansard API&lt;br/&gt;httr2"] --&gt; B["🗂️ Speeches&lt;br/&gt;+ party at the time"]
+  B --&gt; C["📘 Codebook&lt;br/&gt;+ prompt"]
+  C --&gt; D["🤖 Open-weight LLM&lt;br/&gt;Ollama API"]
+  D --&gt; E["🧾 JSON&lt;br/&gt;frame + evidence"]
+  E --&gt; F["✅ Validate&lt;br/&gt;in R"]
+  F --&gt; G["📊 Compare parties&lt;br/&gt;tidyverse, ggplot2"]
+  H["🧑‍⚖️ Human&lt;br/&gt;reference labels"] --&gt; I["📏 Evaluate&lt;br/&gt;F1, κ, confusion"]
+  F --&gt; I
+</pre>
+</div>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>Retrieve parliamentary contributions (Hansard API)</li>
+<li>Write a <strong>codebook</strong> for housing-policy frames</li>
+<li>Classify one speech with an open-weight LLM through an API</li>
+<li>Return <strong>structured output</strong>: the label + supporting evidence</li>
+<li>Automate across many speeches with functions and <code>purrr</code></li>
+<li>Compare framing across parties, then <strong>evaluate</strong> against human labels</li>
+<li>Build a small <strong>AI agent</strong> that calls predefined R functions</li>
+</ol>
+</section>
+<section id="step-1-from-httr-to-httr2" class="slide level2 smaller">
+<h2>Step 1: from <code>httr</code> to <code>httr2</code></h2>
+<p><code>httr2</code> is the modern successor of the <code>httr</code> package from Week 9:</p>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Week 9 (<code>httr</code>)</th>
+<th>This week (<code>httr2</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET(url, query = list(...))</code></td>
+<td><code>request(url) |&gt; req_url_query(...) |&gt; req_perform()</code></td>
+</tr>
+<tr class="even">
+<td><code>fromJSON(content(resp, "text"))</code></td>
+<td><code>resp_body_json(resp)</code></td>
+</tr>
+<tr class="odd">
+<td><code>Sys.sleep()</code> in a loop</td>
+<td><code>req_throttle()</code></td>
+</tr>
+<tr class="even">
+<td>retry by hand</td>
+<td><code>req_retry()</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A request is an <strong>object</strong> you build step by step with <code>|&gt;</code>, and only send with <code>req_perform()</code></li>
+<li>The same pattern works for <strong>every</strong> web API today: Hansard, the Members API <strong>and</strong> the LLM</li>
+</ul>
+</section>
+<section id="step-1-the-hansard-api-with-httr2" class="slide level2 smaller">
+<h2>Step 1: the Hansard API with <code>httr2</code></h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="fu">library</span>(httr2)</span>
+<span id="cb3-2"><a href="#cb3-2"></a></span>
+<span id="cb3-3"><a href="#cb3-3"></a>req <span class="ot">&lt;-</span> <span class="fu">request</span>(<span class="st">"https://hansard-api.parliament.uk"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4"></a>  <span class="fu">req_url_path_append</span>(<span class="st">"search"</span>, <span class="st">"contributions"</span>, <span class="st">"Spoken.json"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5"></a>  <span class="fu">req_url_query</span>(</span>
+<span id="cb3-6"><a href="#cb3-6"></a>    <span class="st">"queryParameters.searchTerm"</span> <span class="ot">=</span> <span class="st">"housing"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7"></a>    <span class="st">"queryParameters.house"</span>      <span class="ot">=</span> <span class="st">"Commons"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8"></a>    <span class="st">"queryParameters.startDate"</span>  <span class="ot">=</span> <span class="st">"2024-07-09"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9"></a>    <span class="st">"queryParameters.endDate"</span>    <span class="ot">=</span> <span class="st">"2026-11-30"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10"></a>    <span class="st">"queryParameters.take"</span>       <span class="ot">=</span> <span class="dv">100</span>,</span>
+<span id="cb3-11"><a href="#cb3-11"></a>    <span class="st">"queryParameters.skip"</span>       <span class="ot">=</span> <span class="dv">0</span></span>
+<span id="cb3-12"><a href="#cb3-12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a href="#cb3-13"></a>  <span class="fu">req_throttle</span>(<span class="at">capacity =</span> <span class="dv">30</span>, <span class="at">fill_time_s =</span> <span class="dv">60</span>) <span class="sc">|&gt;</span>  <span class="co"># be polite: &lt;= 30 requests a minute</span></span>
+<span id="cb3-14"><a href="#cb3-14"></a>  <span class="fu">req_retry</span>(<span class="at">max_tries =</span> <span class="dv">3</span>)</span>
+<span id="cb3-15"><a href="#cb3-15"></a></span>
+<span id="cb3-16"><a href="#cb3-16"></a>page <span class="ot">&lt;-</span> req <span class="sc">|&gt;</span> <span class="fu">req_perform</span>() <span class="sc">|&gt;</span> <span class="fu">resp_body_json</span>()</span>
+<span id="cb3-17"><a href="#cb3-17"></a>page<span class="sc">$</span>TotalResultCount        <span class="co"># how many results, so how many pages of 100</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>Find the parameters in the API’s documentation: <a href="https://hansard-api.parliament.uk/swagger/ui/index" class="uri">https://hansard-api.parliament.uk/swagger/ui/index</a></li>
+</ul>
+</section>
+<section id="step-1-paging-cleaning-party" class="slide level2 smaller">
+<h2>Step 1: paging, cleaning, party</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="co"># All pages: one request per 100 results (Week 4: map + list_rbind)</span></span>
+<span id="cb4-2"><a href="#cb4-2"></a>raw <span class="ot">&lt;-</span> <span class="fu">get_hansard_contributions</span>(<span class="st">"housing"</span>, <span class="st">"2024-07-09"</span>, <span class="st">"2026-11-30"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3"></a></span>
+<span id="cb4-4"><a href="#cb4-4"></a><span class="co"># Party ON THE DAY OF THE SPEECH from a second API (MPs do switch party!)</span></span>
+<span id="cb4-5"><a href="#cb4-5"></a>bio <span class="ot">&lt;-</span> <span class="fu">request</span>(<span class="st">"https://members-api.parliament.uk"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6"></a>  <span class="fu">req_url_path_append</span>(<span class="st">"api"</span>, <span class="st">"Members"</span>, <span class="dv">4520</span>, <span class="st">"Biography"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7"></a>  <span class="fu">req_perform</span>() <span class="sc">|&gt;</span> <span class="fu">resp_body_json</span>()</span>
+<span id="cb4-8"><a href="#cb4-8"></a>bio<span class="sc">$</span>value<span class="sc">$</span>partyAffiliations</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Decisions you must <strong>write down</strong> (they shape the measurement):</p>
+<ul>
+<li>8,640 Commons contributions mention “housing”; we keep the <strong>2,598</strong> made in debates <em>about</em> housing (debate titles)</li>
+<li>remove the HTML that Hansard embeds (<code>&lt;span class="column-number"&gt;</code>) and contributions containing <strong>other speakers’ words</strong> (witnesses)</li>
+<li>40–600 words (a frame must be possible; the prompt must fit the context window)</li>
+<li><strong>stratified sample</strong>: up to 50 speeches per party (263 in total)</li>
+<li>every response is <strong>cached</strong> in <code>data/api_cache/</code>: re-run offline, reproduce exactly</li>
+</ul>
+</section>
+<section id="who-says-housing-crisis" class="slide level2 smaller">
+<h2>Who says “housing crisis”?</h2>
+
+<img data-src="outputs/fig_phrase_by_party.png" class="img-fluid r-stretch quarto-figure-center" style="width:85.0%"><ul>
+<li>Labour, Green and smaller-party MPs say “housing crisis” in 13–17% of their contributions; Conservatives in 2%; Reform UK never</li>
+<li>Searching for the phrase would have <strong>selected on the frame itself</strong> and almost removed two parties from the data</li>
+<li>Query design is a measurement decision: <strong>search terms are not neutral</strong></li>
+</ul>
+</section>
+<section id="step-2-a-codebook" class="slide level2 smaller">
+<h2>Step 2: a codebook</h2>
+<p>A <strong>codebook</strong> turns a concept into rules that different coders apply in the same way. Halterman and Keith (2026) propose a format that works for humans <em>and</em> LLMs:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href="#cb5-1"></a>Label: local_impact</span>
+<span id="cb5-2"><a href="#cb5-2"></a>Definition: Housing development is framed as a threat or burden to local</span>
+<span id="cb5-3"><a href="#cb5-3"></a>  communities, places or the environment.</span>
+<span id="cb5-4"><a href="#cb5-4"></a>Clarification: Includes pressure on local infrastructure (GP surgeries, schools,</span>
+<span id="cb5-5"><a href="#cb5-5"></a>  roads, water and sewage), loss of green belt, farmland or countryside, ...</span>
+<span id="cb5-6"><a href="#cb5-6"></a>Negative clarification: If infrastructure is mentioned as something that must be</span>
+<span id="cb5-7"><a href="#cb5-7"></a>  delivered so that more homes can be built, and the speaker supports building</span>
+<span id="cb5-8"><a href="#cb5-8"></a>  more, use supply_planning.</span>
+<span id="cb5-9"><a href="#cb5-9"></a>Positive example: "These top-down targets will concrete over our countryside</span>
+<span id="cb5-10"><a href="#cb5-10"></a>  while our roads and surgeries are already at breaking point."</span>
+<span id="cb5-11"><a href="#cb5-11"></a>Negative example: "New towns will be built with the schools, transport and GP</span>
+<span id="cb5-12"><a href="#cb5-12"></a>  surgeries that they need from day one."</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li><strong>Negative clarifications</strong> and <strong>negative examples</strong> draw the boundaries between neighbouring categories</li>
+<li>The codebook is stored as a CSV file (<code>data/codebook.csv</code>): the prompt is <em>generated</em> from it, so humans and the LLM read the same rules</li>
+</ul>
+</section>
+<section id="our-eight-housing-frames" class="slide level2 smaller">
+<h2>Our eight housing frames</h2>
+<div style="font-size: 0.62em;">
+<table>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 21%">
+<col style="width: 69%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Label</th>
+<th style="text-align: left;">Frame</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">supply_planning</td>
+<td style="text-align: left;">Housing supply and planning</td>
+<td style="text-align: left;">The housing crisis is framed as a shortage of homes: too few homes are being built, and the solution is to build more homes, faster.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">affordability</td>
+<td style="text-align: left;">Affordability and cost of housing</td>
+<td style="text-align: left;">The housing crisis is framed as a problem of cost: homes are too expensive for ordinary households to buy or rent.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">social_housing</td>
+<td style="text-align: left;">Social and council housing</td>
+<td style="text-align: left;">The housing crisis is framed as a shortage of social, council or other below-market rented homes provided by councils and housing associations.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">renting_conditions</td>
+<td style="text-align: left;">Renters’ rights and housing conditions</td>
+<td style="text-align: left;">The housing crisis is framed as a problem of insecurity, poor treatment or poor conditions for people living in rented, leasehold or unsafe homes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">homelessness</td>
+<td style="text-align: left;">Homelessness and temporary accommodation</td>
+<td style="text-align: left;">The housing crisis is framed in terms of people without a secure home: homelessness, rough sleeping and temporary accommodation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">local_impact</td>
+<td style="text-align: left;">Local impact, infrastructure and environment</td>
+<td style="text-align: left;">Housing development is framed as a threat or burden to local communities, places or the environment.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">migration_demand</td>
+<td style="text-align: left;">Population and migration</td>
+<td style="text-align: left;">The housing crisis is framed as a problem of demand: population growth or immigration means there are too many people for the available homes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">other</td>
+<td style="text-align: left;">Other or no housing frame</td>
+<td style="text-align: left;">The contribution does not frame the housing crisis in any of the ways above, or mentions housing only in passing.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>One label per speech: the <strong>primary</strong> frame, i.e.&nbsp;the problem definition or solution the speaker emphasises most.</p>
+</section></section>
+<section>
+<section id="talking-to-llms-from-r" class="title-slide slide level1">
+<h1>Talking to LLMs from R</h1>
+
+</section>
+<section id="setting-up-ollama" class="slide level2 smaller">
+<h2>Setting up Ollama</h2>
+<ol type="1">
+<li>Install Ollama from <a href="https://ollama.com" class="uri">https://ollama.com</a> (free; macOS, Windows, Linux)</li>
+<li>Download a model once, in the <strong>terminal</strong>:</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1"></a><span class="ex">ollama</span> pull qwen2.5:3b     <span class="co"># about 2 GB</span></span>
+<span id="cb6-2"><a href="#cb6-2"></a><span class="ex">ollama</span> list                <span class="co"># which models do I have?</span></span>
+<span id="cb6-3"><a href="#cb6-3"></a><span class="ex">ollama</span> run qwen2.5:3b      <span class="co"># chat in the terminal (type /bye to quit)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ol start="3" type="1">
+<li>Ollama now serves a <strong>REST API</strong> on your own computer: <code>http://localhost:11434</code></li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Endpoint</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /api/chat</code></td>
+<td>send messages, get the next message</td>
+</tr>
+<tr class="even">
+<td><code>POST /api/generate</code></td>
+<td>continue a piece of text</td>
+</tr>
+<tr class="odd">
+<td><code>GET /api/tags</code></td>
+<td>list installed models</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>No Ollama? Everything today also runs from <strong>cached responses</strong>: <code>options(w10.mode = "cache")</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="your-first-request" class="slide level2 smaller">
+<h2>Your first request</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a><span class="fu">library</span>(httr2)</span>
+<span id="cb7-2"><a href="#cb7-2"></a></span>
+<span id="cb7-3"><a href="#cb7-3"></a>resp <span class="ot">&lt;-</span> <span class="fu">request</span>(<span class="st">"http://localhost:11434"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4"></a>  <span class="fu">req_url_path_append</span>(<span class="st">"api"</span>, <span class="st">"chat"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5"></a>  <span class="fu">req_body_json</span>(<span class="fu">list</span>(</span>
+<span id="cb7-6"><a href="#cb7-6"></a>    <span class="at">model    =</span> <span class="st">"qwen2.5:3b"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7"></a>    <span class="at">messages =</span> <span class="fu">list</span>(<span class="fu">list</span>(</span>
+<span id="cb7-8"><a href="#cb7-8"></a>      <span class="at">role =</span> <span class="st">"user"</span>,</span>
+<span id="cb7-9"><a href="#cb7-9"></a>      <span class="at">content =</span> <span class="st">"In one sentence: what is a frame in political communication?"</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a>    )),</span>
+<span id="cb7-11"><a href="#cb7-11"></a>    <span class="at">stream   =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb7-12"><a href="#cb7-12"></a>    <span class="at">options  =</span> <span class="fu">list</span>(<span class="at">temperature =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">42</span>)</span>
+<span id="cb7-13"><a href="#cb7-13"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb7-14"><a href="#cb7-14"></a>  <span class="fu">req_perform</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-15"><a href="#cb7-15"></a>  <span class="fu">resp_body_json</span>()</span>
+<span id="cb7-16"><a href="#cb7-16"></a></span>
+<span id="cb7-17"><a href="#cb7-17"></a>resp<span class="sc">$</span>message<span class="sc">$</span>content</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre><code>A frame in political communication refers to the mental frameworks
+through which individuals interpret and understand political messages
+and issues.</code></pre>
+<p>Same pattern as Week 9: <strong>build a request → perform it → parse the JSON</strong>. The response also contains <code>eval_count</code>, <code>total_duration</code>, …</p>
+</section>
+<section id="prompt-engineering-for-measurement" class="slide level2 smaller">
+<h2>Prompt engineering for measurement</h2>
+<p>A prompt is a list of <strong>messages</strong>: <code>system</code> (role, rules, codebook), <code>user</code> (the text to code), <code>assistant</code> (earlier answers).</p>
+<ul>
+<li><strong>Be specific</strong>: one label from a <em>closed</em> list, with definitions and exclusions</li>
+<li><strong>Separate instructions from data</strong> (<code>"""</code> delimiters around the speech)</li>
+<li><strong>Ask for evidence</strong>: a verbatim quotation that a human can check</li>
+<li><strong>Do not leak the comparison variable</strong>: the model never sees the MP’s name or party</li>
+<li><strong>Fix and version the prompt</strong>: a changed prompt is a changed instrument</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 39%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>What the model gets</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Zero-shot, labels only</strong></td>
+<td>instructions + list of labels</td>
+</tr>
+<tr class="even">
+<td><strong>Zero-shot + codebook</strong></td>
+<td>instructions + full codebook</td>
+</tr>
+<tr class="odd">
+<td><strong>Few-shot + codebook</strong></td>
+<td>codebook + annotated examples as earlier conversation turns</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="zero-shot-and-few-shot-in-code" class="slide level2 smaller">
+<h2>Zero-shot and few-shot in code</h2>
+<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a>codebook <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/codebook.csv"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2"></a>examples <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/fewshot_examples.csv"</span>)   <span class="co"># coded by humans, NOT in the test set</span></span>
+<span id="cb9-3"><a href="#cb9-3"></a></span>
+<span id="cb9-4"><a href="#cb9-4"></a>system_prompt <span class="ot">&lt;-</span> <span class="fu">system_prompt_codebook</span>(codebook)    <span class="co"># built from the CSV</span></span>
+<span id="cb9-5"><a href="#cb9-5"></a></span>
+<span id="cb9-6"><a href="#cb9-6"></a><span class="co"># zero-shot: system + speech</span></span>
+<span id="cb9-7"><a href="#cb9-7"></a>messages_zs <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb9-8"><a href="#cb9-8"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"system"</span>, <span class="at">content =</span> system_prompt),</span>
+<span id="cb9-9"><a href="#cb9-9"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"user"</span>,   <span class="at">content =</span> <span class="fu">user_prompt</span>(speech))</span>
+<span id="cb9-10"><a href="#cb9-10"></a>)</span>
+<span id="cb9-11"><a href="#cb9-11"></a></span>
+<span id="cb9-12"><a href="#cb9-12"></a><span class="co"># few-shot: system + (example speech, correct answer) pairs + speech</span></span>
+<span id="cb9-13"><a href="#cb9-13"></a>messages_fs <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb9-14"><a href="#cb9-14"></a>  <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">role =</span> <span class="st">"system"</span>, <span class="at">content =</span> system_prompt)),</span>
+<span id="cb9-15"><a href="#cb9-15"></a>  <span class="fu">fewshot_messages</span>(examples),                         <span class="co"># user/assistant pairs</span></span>
+<span id="cb9-16"><a href="#cb9-16"></a>  <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">role =</span> <span class="st">"user"</span>, <span class="at">content =</span> <span class="fu">user_prompt</span>(speech)))</span>
+<span id="cb9-17"><a href="#cb9-17"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>Few-shot examples show the model <em>how</em> the codebook is applied, at the cost of a longer prompt (more tokens, slower)</li>
+<li>Examples must come from <strong>outside</strong> the evaluation data (otherwise: leakage)</li>
+</ul>
+</section>
+<section id="steps-34-a-json-schema" class="slide level2 smaller">
+<h2>Steps 3–4: a JSON schema</h2>
+<p>Free text is hard to analyse. Ollama can force the answer to follow a <strong>JSON schema</strong>:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a>frame_schema <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb10-2"><a href="#cb10-2"></a>  <span class="at">type =</span> <span class="st">"object"</span>,</span>
+<span id="cb10-3"><a href="#cb10-3"></a>  <span class="at">properties =</span> <span class="fu">list</span>(</span>
+<span id="cb10-4"><a href="#cb10-4"></a>    <span class="at">frame    =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"string"</span>, <span class="at">enum =</span> <span class="fu">as.list</span>(codebook<span class="sc">$</span>label)),</span>
+<span id="cb10-5"><a href="#cb10-5"></a>    <span class="at">evidence =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"string"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6"></a>  ),</span>
+<span id="cb10-7"><a href="#cb10-7"></a>  <span class="at">required =</span> <span class="fu">list</span>(<span class="st">"frame"</span>, <span class="st">"evidence"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8"></a>)</span>
+<span id="cb10-9"><a href="#cb10-9"></a></span>
+<span id="cb10-10"><a href="#cb10-10"></a>rec <span class="ot">&lt;-</span> <span class="fu">ollama_chat</span>(messages_zs, <span class="at">model =</span> <span class="st">"qwen2.5:3b"</span>, <span class="at">format =</span> frame_schema,</span>
+<span id="cb10-11"><a href="#cb10-11"></a>                   <span class="at">temperature =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">42</span>)</span>
+<span id="cb10-12"><a href="#cb10-12"></a>rec<span class="sc">$</span>message<span class="sc">$</span>content</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li><code>enum</code> restricts <code>frame</code> to the eight codebook labels; <code>required</code> makes both fields compulsory</li>
+<li>Ollama constrains the output token by token to fit the schema: 526 of our 526 annotations were valid JSON</li>
+</ul>
+</section>
+<section id="steps-34-the-answer" class="slide level2 smaller">
+<h2>Steps 3–4: the answer</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<div style="font-size: 0.8em;">
+<pre><code>Speech HC223 (Carla Denyer, Green, 21 October 2026)
+Debate: Housing Costs: Government Support
+
+I thank the hon. Member for his important speech.
+In my constituency, only 2.3% of rental homes are
+affordable with local housing allowance—a far cry
+from the 30% that it is meant to be. Of course, that
+means that many more families, including families
+with children, are forced into rent arrears, poverty
+and homelessness. According to the Joseph Rowntree
+Foundation, introducing rent controls would reduce
+the cost of unfreezing local housing allowance by
+more than £1 billion by 2030. Does the hon. Member
+therefore agree that the Chancellor should introduce
+an emergency brake on rents as well as unfreeze local
+housing allowance at the Budget to address the gross
+distortion, inequality and unfairness in the housing
+market?</code></pre>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1"></a><span class="fu">{</span></span>
+<span id="cb12-2"><a href="#cb12-2"></a>  <span class="dt">"frame"</span><span class="fu">:</span> <span class="st">"affordability"</span><span class="fu">,</span></span>
+<span id="cb12-3"><a href="#cb12-3"></a>  <span class="dt">"evidence"</span><span class="fu">:</span> <span class="st">"Of course, that means</span></span>
+<span id="cb12-4"><a href="#cb12-4"></a><span class="st">    that many more families, including</span></span>
+<span id="cb12-5"><a href="#cb12-5"></a><span class="st">    families with children, are forced</span></span>
+<span id="cb12-6"><a href="#cb12-6"></a><span class="st">    into rent arrears, poverty and</span></span>
+<span id="cb12-7"><a href="#cb12-7"></a><span class="st">    homelessness."</span></span>
+<span id="cb12-8"><a href="#cb12-8"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>One label, plus <strong>evidence</strong> a human can check against the speech</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="never-trust-always-validate" class="slide level2 smaller">
+<h2>Never trust, always validate</h2>
+<p>The answer is a <em>measurement</em>. Before using it, check it <strong>in R</strong>:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a>parsed <span class="ot">&lt;-</span> jsonlite<span class="sc">::</span><span class="fu">fromJSON</span>(rec<span class="sc">$</span>message<span class="sc">$</span>content)</span>
+<span id="cb13-2"><a href="#cb13-2"></a></span>
+<span id="cb13-3"><a href="#cb13-3"></a><span class="fu">tibble</span>(</span>
+<span id="cb13-4"><a href="#cb13-4"></a>  <span class="at">frame             =</span> parsed<span class="sc">$</span>frame,</span>
+<span id="cb13-5"><a href="#cb13-5"></a>  <span class="at">valid_json        =</span> <span class="sc">!</span><span class="fu">is.null</span>(parsed),                     <span class="co"># could we parse it?</span></span>
+<span id="cb13-6"><a href="#cb13-6"></a>  <span class="at">valid_label       =</span> parsed<span class="sc">$</span>frame <span class="sc">%in%</span> codebook<span class="sc">$</span>label,     <span class="co"># is it a codebook label?</span></span>
+<span id="cb13-7"><a href="#cb13-7"></a>  <span class="at">evidence_verbatim =</span> <span class="fu">str_detect</span>(<span class="fu">normalise_text</span>(speech),    <span class="co"># does the quote exist?</span></span>
+<span id="cb13-8"><a href="#cb13-8"></a>                                 <span class="fu">fixed</span>(<span class="fu">normalise_text</span>(parsed<span class="sc">$</span>evidence)))</span>
+<span id="cb13-9"><a href="#cb13-9"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div style="font-size: 0.7em;">
+<table>
+<colgroup>
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 69%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">id</th>
+<th style="text-align: left;">frame</th>
+<th style="text-align: left;">evidence</th>
+<th style="text-align: left;">valid_json</th>
+<th style="text-align: left;">valid_label</th>
+<th style="text-align: left;">evidence_verbatim</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">HC223</td>
+<td style="text-align: left;">affordability</td>
+<td style="text-align: left;">Of course, that means that many more families, including families with children, are forced into rent arrears, poverty and homelessness.</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>A JSON schema guarantees the <strong>format</strong>, not the <strong>content</strong></li>
+<li>LLMs can paraphrase or invent “quotations”: <code>evidence_verbatim</code> catches this, and the evidence lets a human audit every label</li>
+</ul>
+</section>
+<section id="the-same-with-ellmer" class="slide level2 smaller">
+<h2>The same with <code>ellmer</code></h2>
+<p><a href="https://ellmer.tidyverse.org"><code>ellmer</code></a> (tidyverse) wraps all of this for many providers:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb14-2"><a href="#cb14-2"></a></span>
+<span id="cb14-3"><a href="#cb14-3"></a>chat <span class="ot">&lt;-</span> <span class="fu">chat_ollama</span>(</span>
+<span id="cb14-4"><a href="#cb14-4"></a>  <span class="at">model =</span> <span class="st">"qwen2.5:3b"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5"></a>  <span class="at">system_prompt =</span> system_prompt,</span>
+<span id="cb14-6"><a href="#cb14-6"></a>  <span class="at">params =</span> <span class="fu">params</span>(<span class="at">temperature =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">42</span>)</span>
+<span id="cb14-7"><a href="#cb14-7"></a>)</span>
+<span id="cb14-8"><a href="#cb14-8"></a></span>
+<span id="cb14-9"><a href="#cb14-9"></a>frame_type <span class="ot">&lt;-</span> <span class="fu">type_object</span>(</span>
+<span id="cb14-10"><a href="#cb14-10"></a>  <span class="at">frame    =</span> <span class="fu">type_enum</span>(codebook<span class="sc">$</span>label, <span class="st">"The primary housing frame of the speech"</span>),</span>
+<span id="cb14-11"><a href="#cb14-11"></a>  <span class="at">evidence =</span> <span class="fu">type_string</span>(<span class="st">"A short verbatim quotation from the speech"</span>)</span>
+<span id="cb14-12"><a href="#cb14-12"></a>)</span>
+<span id="cb14-13"><a href="#cb14-13"></a></span>
+<span id="cb14-14"><a href="#cb14-14"></a>chat<span class="sc">$</span><span class="fu">chat_structured</span>(<span class="fu">user_prompt</span>(speech), <span class="at">type =</span> frame_type)</span>
+<span id="cb14-15"><a href="#cb14-15"></a></span>
+<span id="cb14-16"><a href="#cb14-16"></a><span class="co"># many speeches at once (returns a data frame)</span></span>
+<span id="cb14-17"><a href="#cb14-17"></a><span class="fu">parallel_chat_structured</span>(chat, <span class="fu">as.list</span>(<span class="fu">user_prompt</span>(speeches<span class="sc">$</span>text)), <span class="at">type =</span> frame_type)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>Hosted open-weight models use the same code: <code>chat_huggingface()</code>, <code>chat_groq()</code>, <code>chat_openrouter()</code> (keys read from <code>.Renviron</code>)</li>
+<li>Today we mostly use <code>httr2</code> because it shows <strong>exactly</strong> what is sent and received (and lets us cache every answer)</li>
+</ul>
+</section>
+<section id="step-5-automate-with-purrr" class="slide level2 smaller">
+<h2>Step 5: automate with <code>purrr</code></h2>
+<div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a>classify_speech <span class="ot">&lt;-</span> <span class="cf">function</span>(text, id, codebook, <span class="at">condition =</span> <span class="st">"zs_codebook"</span>, ...) {</span>
+<span id="cb15-2"><a href="#cb15-2"></a>  <span class="co"># build messages -&gt; call the API (cached) -&gt; parse -&gt; validate -&gt; one tibble row</span></span>
+<span id="cb15-3"><a href="#cb15-3"></a>}</span>
+<span id="cb15-4"><a href="#cb15-4"></a></span>
+<span id="cb15-5"><a href="#cb15-5"></a>annotations <span class="ot">&lt;-</span> <span class="fu">map2</span>(speeches<span class="sc">$</span>text, speeches<span class="sc">$</span>id,</span>
+<span id="cb15-6"><a href="#cb15-6"></a>                    \(txt, id) <span class="fu">classify_speech</span>(txt, id, codebook),</span>
+<span id="cb15-7"><a href="#cb15-7"></a>                    <span class="at">.progress =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8"></a>  <span class="fu">list_rbind</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Quality checks <strong>before</strong> any analysis (263 speeches, <code>qwen2.5:3b</code>):</p>
+<div style="font-size: 0.75em;">
+<table>
+<colgroup>
+<col style="width: 24%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 20%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prompt</th>
+<th style="text-align: right;">Speeches</th>
+<th style="text-align: left;">Valid JSON</th>
+<th style="text-align: left;">Valid label</th>
+<th style="text-align: left;">Verbatim evidence</th>
+<th style="text-align: right;">Median seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Few-shot + codebook</td>
+<td style="text-align: right;">263</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">97%</td>
+<td style="text-align: right;">7.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Zero-shot + codebook</td>
+<td style="text-align: right;">263</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">90%</td>
+<td style="text-align: right;">6.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>One function + <code>purrr::map</code> = a <strong>reproducible annotation pipeline</strong> (Week 4 again!)</li>
+<li>Every raw answer is stored in <code>data/llm_cache.jsonl</code>: re-running the script replays the cache instead of calling the model</li>
+</ul>
+</section>
+<section id="step-6-compare-parties" class="slide level2 smaller">
+<h2>Step 6: compare parties</h2>
+
+<img data-src="outputs/fig_frames_by_party.png" class="img-fluid r-stretch quarto-figure-center" style="width:88.0%"><ul>
+<li>At face value: <strong><code>supply_planning</code> dominates for every party</strong>; Greens stress affordability, Reform UK local impact (13 speeches)</li>
+<li>The LLM produced the labels; shares, intervals and tests are <strong>computed in R</strong>. But is it the MPs, or the instrument?</li>
+</ul>
+</section>
+<section id="same-speeches-same-model-different-prompt" class="slide level2 smaller">
+<h2>Same speeches, same model, different prompt</h2>
+
+<img data-src="outputs/fig_frames_by_condition.png" class="img-fluid r-stretch quarto-figure-center" style="width:90.0%"><ul>
+<li>The two prompts agree on only <strong>71%</strong> of the 263 speeches; with examples, Green speeches coded <code>supply_planning</code> jump from 38% to 62%</li>
+<li>If a substantive conclusion changes with the prompt, the prompt is part of your <strong>measurement model</strong>: report it, justify it, and test robustness</li>
+</ul>
+</section></section>
+<section>
+<section id="does-it-measure-what-we-think-it-measures" class="title-slide slide level1">
+<h1>Does It Measure What We Think It Measures?</h1>
+
+</section>
+<section id="gilardi-alizadeh-and-kubli-2023" class="slide level2 smaller">
+<h2>Gilardi, Alizadeh and Kubli (2023)</h2>
+<p><strong>ChatGPT outperforms crowd workers for text-annotation tasks</strong> (PNAS)</p>
+<ul>
+<li>6,183 tweets and news articles; tasks: relevance, stance, topics, <strong>frame detection</strong></li>
+<li>Zero-shot ChatGPT accuracy exceeded crowd workers (MTurk) by about <strong>25 percentage points</strong> on average</li>
+<li>ChatGPT’s intercoder agreement exceeded that of crowd workers <em>and</em> trained annotators</li>
+<li>Less than $0.003 per annotation: about <strong>30 times cheaper</strong> than MTurk</li>
+</ul>
+<p>Questions to ask:</p>
+<ul>
+<li>The benchmark was <strong>trained human annotators</strong>: how good were they?</li>
+<li>Proprietary model: the vendor can change or retire it; can the study be replicated exactly?</li>
+<li>Accuracy against a benchmark is not the end of the story (see below)</li>
+</ul>
+</section>
+<section id="halterman-and-keith-2026" class="slide level2 smaller">
+<h2>Halterman and Keith (2026)</h2>
+<p><strong>Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts</strong> (Political Analysis)</p>
+<ul>
+<li>Do LLMs follow a codebook’s <strong>operational definitions</strong>, or the everyday meaning of the label?</li>
+<li>Three real political science codebooks with human labels: protests (Crowd Counting Consortium), political violence in Pakistan (BFRS), party manifestos (Manifesto Project)</li>
+<li>A five-stage framework: (0) prepare the codebook, (1) label-free behavioural tests, (2) zero-shot evaluation with labels, (3) error analysis, (4) supervised fine-tuning</li>
+<li>Open-weight 7–12B models, zero-shot: weighted F1 as low as <strong>0.21</strong> (Manifestos) and at most around <strong>0.65</strong>; models are sensitive to the order of categories and lean on label names; fine-tuning helped (e.g.&nbsp;0.53 → 0.82 on BFRS)<sup>1</sup></li>
+<li>The data are on Harvard Dataverse in <strong>encrypted</strong> form, so that they do not leak into future LLM training data</li>
+</ul>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>Figures from the arXiv v2 preprint (2407.10747).</p></li></ol></aside></section>
+<section id="our-benchmark-four-designs" class="slide level2 smaller">
+<h2>Our benchmark: four designs</h2>
+<ul>
+<li><strong>40 speeches</strong>, stratified by party, with <strong>human reference labels</strong> assigned with the codebook</li>
+<li>Few-shot examples come from <strong>outside</strong> the 263 sampled speeches</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 36%">
+<col style="width: 21%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Model</th>
+<th>Prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A. Zero-shot, labels only</td>
+<td><code>qwen2.5:3b</code></td>
+<td>labels, no definitions</td>
+</tr>
+<tr class="even">
+<td>B. Zero-shot + codebook</td>
+<td><code>qwen2.5:3b</code></td>
+<td>full codebook</td>
+</tr>
+<tr class="odd">
+<td>C. Few-shot + codebook</td>
+<td><code>qwen2.5:3b</code></td>
+<td>codebook + 8 coded examples</td>
+</tr>
+<tr class="even">
+<td>D. Different models</td>
+<td><code>qwen2.5:1.5b</code>, <code>gemma3:4b</code></td>
+<td>as B</td>
+</tr>
+<tr class="odd">
+<td>E. Repeated runs</td>
+<td><code>qwen2.5:3b</code></td>
+<td>as B, 3 runs at <span class="math inline">\(T = 0\)</span> and <span class="math inline">\(T = 0.8\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="metrics-refresher" class="slide level2 smaller">
+<h2>Metrics refresher</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>For one category (e.g.&nbsp;<code>homelessness</code>):</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Human: yes</th>
+<th>Human: no</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LLM: yes</strong></td>
+<td>TP</td>
+<td>FP</td>
+</tr>
+<tr class="even">
+<td><strong>LLM: no</strong></td>
+<td>FN</td>
+<td>TN</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:55%;">
+<ul>
+<li><strong>Precision</strong> = TP / (TP + FP): when the LLM says “homelessness”, how often is it right?</li>
+<li><strong>Recall</strong> = TP / (TP + FN): of the true homelessness speeches, how many did it find?</li>
+<li><strong>F1</strong> = 2 · precision · recall / (precision + recall)</li>
+</ul>
+</div>
+</div>
+<ul>
+<li><strong>Accuracy</strong>: share of all speeches labelled correctly</li>
+<li><strong>Macro F1</strong>: average F1 over categories, so rare frames count equally</li>
+<li><strong>Confusion matrix</strong>: which categories get confused with which?</li>
+<li><strong>Cohen’s / Fleiss’ κ</strong>: agreement corrected for chance (between coders, models or runs)</li>
+</ul>
+</section>
+<section id="results-agreement-with-human-labels" class="slide level2 smaller">
+<h2>Results: agreement with human labels</h2>
+<p>Benchmark of 40 speeches with human reference labels (all at <span class="math inline">\(T = 0\)</span>):</p>
+<div style="font-size: 0.75em;">
+<table>
+<colgroup>
+<col style="width: 23%">
+<col style="width: 11%">
+<col style="width: 8%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Design</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Macro precision</th>
+<th style="text-align: right;">Macro recall</th>
+<th style="text-align: right;">Macro F1</th>
+<th style="text-align: right;">Invalid</th>
+<th style="text-align: left;">Verbatim evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D. Zero-shot + codebook</td>
+<td style="text-align: left;">gemma3:4b</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B. Zero-shot + codebook</td>
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">88%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C. Few-shot + codebook</td>
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">98%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A. Zero-shot, labels only</td>
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D. Zero-shot + codebook</td>
+<td style="text-align: left;">qwen2.5:1.5b</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">92%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>How much do the codebook and the examples help? Is a bigger model always better? What does “Verbatim evidence” tell you?</li>
+</ul>
+</section>
+<section id="what-we-found" class="slide level2 smaller">
+<h2>What we found</h2>
+<ul>
+<li><strong>The codebook matters</strong>: same model, macro F1 from 0.22 to 0.43 (how does this compare with Halterman and Keith’s findings?)</li>
+<li><strong>Examples did not help here</strong> (0.34): more prompt is not automatically better measurement. Test, do not assume</li>
+<li><strong>The model matters most</strong>: <code>gemma3:4b</code> reaches 0.57; <code>qwen2.5:1.5b</code> labels 30 of 40 speeches <code>supply_planning</code></li>
+<li><strong>Evidence quality differs</strong>: 80% of <code>gemma3:4b</code> quotes are verbatim, against 88–98% for the Qwen models</li>
+<li><strong>Small n</strong>: with 40 speeches, one speech moves accuracy by 2.5 points; a frame with 1–2 reference speeches has no meaningful F1</li>
+<li>Gilardi et al.&nbsp;used a far larger model (ChatGPT). Small local models are free, private and reproducible, but <strong>weaker</strong>: validate before you trust them</li>
+</ul>
+</section>
+<section id="confusion-matrices" class="slide level2 smaller">
+<h2>Confusion matrices</h2>
+
+<img data-src="outputs/fig_confusion.png" class="img-fluid r-stretch quarto-figure-center" style="width:92.0%"><ul>
+<li>Errors are <strong>not random</strong>: with the codebook, <code>qwen2.5:3b</code> puts many frames into <code>supply_planning</code> and never uses <code>social_housing</code></li>
+</ul>
+</section>
+<section id="reliability-the-same-answer-twice" class="slide level2 smaller">
+<h2>Reliability: the same answer twice?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Repeated runs</strong> (<code>qwen2.5:3b</code>, zero-shot + codebook)</p>
+<div style="font-size: 0.75em;">
+<table>
+<colgroup>
+<col style="width: 24%">
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Setting</th>
+<th style="text-align: right;">All runs agree</th>
+<th style="text-align: right;">Kappa (run 1 vs 2)</th>
+<th style="text-align: right;">Fleiss’ kappa (3 runs)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">temperature = 0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temperature = 0.8</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>Between models</strong> (same prompt, same speeches)</p>
+<div style="font-size: 0.75em;">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model A</th>
+<th style="text-align: left;">Model B</th>
+<th style="text-align: right;">Same label</th>
+<th style="text-align: right;">Cohen’s kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: left;">qwen2.5:1.5b</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: left;">gemma3:4b</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">qwen2.5:1.5b</td>
+<td style="text-align: left;">gemma3:4b</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<ul>
+<li>Low temperature makes the instrument <strong>reliable</strong>, but reliability is not validity: a model can be <strong>consistently wrong</strong></li>
+<li>Different models give different labels to the same speech: the choice of model is a <strong>measurement decision</strong></li>
+</ul>
+</section>
+<section id="performance-valid-measurement" class="slide level2 smaller">
+<h2>Performance ≠ valid measurement</h2>
+<p>Checks on the instrument behind Step 6 (<code>qwen2.5:3b</code>, zero-shot + codebook):</p>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p><strong>Do errors differ by party?</strong></p>
+<div style="font-size: 0.7em;">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Party</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Conservative</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Green</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Labour</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liberal Democrat</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reform UK</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:58%;">
+<p><strong>Does the LLM reproduce the distribution?</strong></p>
+<div style="font-size: 0.7em;">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frame</th>
+<th style="text-align: left;">LLM</th>
+<th style="text-align: left;">Human</th>
+<th style="text-align: left;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">other</td>
+<td style="text-align: left;">20%</td>
+<td style="text-align: left;">22%</td>
+<td style="text-align: left;">-2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">supply_planning</td>
+<td style="text-align: left;">45%</td>
+<td style="text-align: left;">18%</td>
+<td style="text-align: left;">28%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">local_impact</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;">-2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">renting_conditions</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;">-10%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">social_housing</td>
+<td style="text-align: left;">0%</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">-12%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">affordability</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">10%</td>
+<td style="text-align: left;">2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">homelessness</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">migration_demand</td>
+<td style="text-align: left;">0%</td>
+<td style="text-align: left;">2%</td>
+<td style="text-align: left;">-2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Differential measurement error</strong>: accuracy is 0.71 for Labour and Conservative speeches but 0.29 for Green and Lib Dem ones (7 each)</li>
+<li><strong>Aggregate bias</strong>: 45% <code>supply_planning</code> against 18% in the human labels. Part of Step 6’s headline is <strong>the instrument, not the MPs</strong></li>
+</ul>
+</section>
+<section id="validity-is-more-than-a-high-f1" class="slide level2 smaller">
+<h2>Validity is more than a high F1</h2>
+<ul>
+<li><strong>Content validity</strong>: does the codebook cover the concept? (Our data contain frames it misses, e.g.&nbsp;antisocial behaviour in social housing, cold homes)</li>
+<li><strong>Benchmark quality</strong>: how much do <em>humans</em> agree with each other? A model cannot be more valid than its reference labels</li>
+<li><strong>Construct validity</strong>: do the measured frames relate to other variables as theory predicts (e.g.&nbsp;government vs opposition)?</li>
+<li><strong>Robustness</strong>: prompt wording, label order, label names, model, temperature</li>
+<li><strong>Contamination</strong>: has the model seen the data (or the labels) during training?</li>
+<li><strong>Small n</strong>: 40 speeches give very uncertain estimates of F1</li>
+</ul>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Rule of thumb</strong></p>
+</div>
+<div class="callout-content">
+<p>Treat an LLM like a new research assistant: train it with a codebook, test it on a human-coded sample, inspect its errors, and keep checking it. Report all of this.</p>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="from-llms-to-ai-agents" class="title-slide slide level1">
+<h1>From LLMs to AI Agents</h1>
+
+</section>
+<section id="llm-call-workflow-agent" class="slide level2 smaller">
+<h2>LLM call, workflow, agent</h2>
+<div class="columns">
+<div class="column" style="width:25%;">
+<p><strong>1. LLM call</strong></p>
+<div class="cell" data-reveal="true">
+<div class="cell-output-display">
+<div>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB
+  a1["Input"] --&gt; a2["LLM"] --&gt; a3["Output"]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<p><strong>2. Workflow</strong>: <em>we</em> fix steps</p>
+<div class="cell" data-reveal="true">
+<div class="cell-output-display">
+<div>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB
+  b1["Collect"] --&gt; b2["LLM annotates"] --&gt; b3["Validate + analyse in R"]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<p><strong>3. Agent</strong>: the LLM picks the next step</p>
+<div class="cell" data-reveal="true">
+<div class="cell-output-display">
+<div>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB
+  c1["Task"] --&gt; c2{"LLM"}
+  c2 -- "tool call" --&gt; c3["R tool"]
+  c3 -- "result" --&gt; c2
+  c2 -- "done" --&gt; c4["Answer"]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>Steps 1–6 were a <strong>workflow</strong>: the LLM is one step in <em>our</em> pipeline</li>
+<li>An <strong>agent</strong> is an LLM in a loop that <strong>chooses actions</strong> until done</li>
+<li>Prefer the simplest design that works: workflows are easier to test</li>
+</ul>
+</section>
+<section id="tool-calling-how-it-works" class="slide level2 smaller">
+<h2>Tool calling: how it works</h2>
+<div class="columns">
+<div class="column" style="width:64%;">
+<div class="cell" data-reveal="true">
+<div class="cell-output-display">
+<div>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+  participant U as Researcher
+  participant R as R (agent loop)
+  participant L as LLM (Ollama)
+  participant T as R functions
+  U-&gt;&gt;R: task
+  R-&gt;&gt;L: messages + tool descriptions
+  L--&gt;&gt;R: tool call: search_hansard({...})
+  R-&gt;&gt;R: validate the arguments
+  R-&gt;&gt;T: run search_hansard()
+  T--&gt;&gt;R: JSON summary
+  R-&gt;&gt;L: tool result
+  Note over R,L: ... repeat, at most 8 steps ...
+  L--&gt;&gt;R: final answer (no tool call)
+  R-&gt;&gt;U: answer + audit log
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:36%;">
+<ul>
+<li>The model <strong>never runs code</strong></li>
+<li>It only <em>asks</em> for a tool by name, with JSON arguments</li>
+<li><strong>Your R code decides</strong> whether and how to run it: checks the arguments, runs the function, returns a short JSON result</li>
+<li>The loop stops when the model answers without a tool call, or after a fixed number of steps</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="describing-a-tool-to-the-model" class="slide level2 smaller">
+<h2>Describing a tool to the model</h2>
+<p>A tool is an ordinary R function plus a <strong>description</strong> and a <strong>JSON schema</strong> for its arguments:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>summarise_frames <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">by =</span> <span class="st">"party"</span>) {</span>
+<span id="cb16-2"><a href="#cb16-2"></a>  ws<span class="sc">$</span>annotations <span class="sc">|&gt;</span>                         <span class="co"># data stay in R, not in the prompt</span></span>
+<span id="cb16-3"><a href="#cb16-3"></a>    <span class="fu">count</span>(party, frame) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4"></a>    <span class="fu">group_by</span>(party) <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5"></a>    <span class="fu">mutate</span>(<span class="at">share =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6"></a>    jsonlite<span class="sc">::</span><span class="fu">toJSON</span>()                      <span class="co"># the model only sees this summary</span></span>
+<span id="cb16-7"><a href="#cb16-7"></a>}</span>
+<span id="cb16-8"><a href="#cb16-8"></a></span>
+<span id="cb16-9"><a href="#cb16-9"></a>tools <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">list</span>(</span>
+<span id="cb16-10"><a href="#cb16-10"></a>  <span class="at">type =</span> <span class="st">"function"</span>,</span>
+<span id="cb16-11"><a href="#cb16-11"></a>  <span class="st">`</span><span class="at">function</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb16-12"><a href="#cb16-12"></a>    <span class="at">name =</span> <span class="st">"summarise_frames"</span>,</span>
+<span id="cb16-13"><a href="#cb16-13"></a>    <span class="at">description =</span> <span class="st">"Count classified speeches by frame, by party or overall. Computed in R."</span>,</span>
+<span id="cb16-14"><a href="#cb16-14"></a>    <span class="at">parameters =</span> <span class="fu">list</span>(</span>
+<span id="cb16-15"><a href="#cb16-15"></a>      <span class="at">type =</span> <span class="st">"object"</span>,</span>
+<span id="cb16-16"><a href="#cb16-16"></a>      <span class="at">properties =</span> <span class="fu">list</span>(<span class="at">by =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"string"</span>, <span class="at">enum =</span> <span class="fu">list</span>(<span class="st">"party"</span>, <span class="st">"overall"</span>))),</span>
+<span id="cb16-17"><a href="#cb16-17"></a>      <span class="at">required =</span> <span class="fu">list</span>(<span class="st">"by"</span>)</span>
+<span id="cb16-18"><a href="#cb16-18"></a>    )</span>
+<span id="cb16-19"><a href="#cb16-19"></a>  )</span>
+<span id="cb16-20"><a href="#cb16-20"></a>))</span>
+<span id="cb16-21"><a href="#cb16-21"></a></span>
+<span id="cb16-22"><a href="#cb16-22"></a>rec <span class="ot">&lt;-</span> <span class="fu">ollama_chat</span>(messages, <span class="at">tools =</span> tools)</span>
+<span id="cb16-23"><a href="#cb16-23"></a>rec<span class="sc">$</span>message<span class="sc">$</span>tool_calls      <span class="co"># what the model wants us to run</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="what-a-small-model-actually-did" class="slide level2 smaller">
+<h2>What a small model actually did</h2>
+<p>While testing, <code>qwen2.5:3b</code> was asked which party used a frame most often. It replied:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb17-1"><a href="#cb17-1"></a><span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"summarise_frames"</span><span class="fu">,</span> <span class="dt">"arguments"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"by"</span><span class="fu">:</span> <span class="st">"party"</span><span class="fu">,</span> <span class="dt">"frame"</span><span class="fu">:</span> <span class="st">"economic"</span><span class="fu">}}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>There is no <code>frame</code> argument, and no “economic” frame (response simplified). <strong>Validation in R catches this before anything runs</strong>:</p>
+<div style="font-size: 0.75em;">
+<table>
+<colgroup>
+<col style="width: 46%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">call</th>
+<th style="text-align: left;">validation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">summarise_frames(by = "party", frame = "economic")</td>
+<td style="text-align: left;">unexpected argument(s): frame</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_hansard(phrase = "housing; rm -rf /", start_date = "2020-01-01", end_date = "2025-13-01")</td>
+<td style="text-align: left;">phrase must be 3-40 letters or spaces; end_date must be a valid YYYY-MM-DD date</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">delete_files(path = "~")</td>
+<td style="text-align: left;">unknown tool ‘delete_files’. Allowed tools: search_hansard, classify_frames, summarise_frames, compare_frame_by_party</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The error message goes back to the model, which can try again (within the step limit)</li>
+</ul>
+</section>
+<section id="the-agent-loop-in-r" class="slide level2 smaller">
+<h2>The agent loop in R</h2>
+<div class="sourceCode" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a>run_agent <span class="ot">&lt;-</span> <span class="cf">function</span>(task, tools, <span class="at">max_steps =</span> <span class="dv">8</span>) {</span>
+<span id="cb18-2"><a href="#cb18-2"></a>  messages <span class="ot">&lt;-</span> <span class="fu">list</span>(system_message, <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"user"</span>, <span class="at">content =</span> task))</span>
+<span id="cb18-3"><a href="#cb18-3"></a>  <span class="cf">for</span> (step <span class="cf">in</span> <span class="fu">seq_len</span>(max_steps)) {                       <span class="co"># 1. hard step limit</span></span>
+<span id="cb18-4"><a href="#cb18-4"></a>    msg   <span class="ot">&lt;-</span> <span class="fu">ollama_chat</span>(messages, <span class="at">tools =</span> <span class="fu">tool_schemas</span>(tools))<span class="sc">$</span>message</span>
+<span id="cb18-5"><a href="#cb18-5"></a>    calls <span class="ot">&lt;-</span> msg<span class="sc">$</span>tool_calls</span>
+<span id="cb18-6"><a href="#cb18-6"></a>    messages <span class="ot">&lt;-</span> <span class="fu">c</span>(messages, <span class="fu">list</span>(msg))</span>
+<span id="cb18-7"><a href="#cb18-7"></a>    <span class="cf">if</span> (<span class="fu">length</span>(calls) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(msg<span class="sc">$</span>content)            <span class="co"># no tool call = final answer</span></span>
+<span id="cb18-8"><a href="#cb18-8"></a>    <span class="cf">for</span> (call <span class="cf">in</span> calls) {</span>
+<span id="cb18-9"><a href="#cb18-9"></a>      name <span class="ot">&lt;-</span> call<span class="sc">$</span><span class="st">`</span><span class="at">function</span><span class="st">`</span><span class="sc">$</span>name</span>
+<span id="cb18-10"><a href="#cb18-10"></a>      args <span class="ot">&lt;-</span> call<span class="sc">$</span><span class="st">`</span><span class="at">function</span><span class="st">`</span><span class="sc">$</span>arguments</span>
+<span id="cb18-11"><a href="#cb18-11"></a>      problems <span class="ot">&lt;-</span> <span class="fu">validate_call</span>(name, args, tools)         <span class="co"># 2. whitelist + argument checks</span></span>
+<span id="cb18-12"><a href="#cb18-12"></a>      result <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">length</span>(problems) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb18-13"><a href="#cb18-13"></a>        <span class="fu">paste</span>(<span class="st">"ERROR: call rejected:"</span>, problems)</span>
+<span id="cb18-14"><a href="#cb18-14"></a>      } <span class="cf">else</span> {</span>
+<span id="cb18-15"><a href="#cb18-15"></a>        <span class="fu">do.call</span>(tools[[name]]<span class="sc">$</span>fun, args)                   <span class="co"># 3. run a predefined R function</span></span>
+<span id="cb18-16"><a href="#cb18-16"></a>      }</span>
+<span id="cb18-17"><a href="#cb18-17"></a>      <span class="fu">log_step</span>(step, name, args, problems, result)         <span class="co"># 4. audit trail</span></span>
+<span id="cb18-18"><a href="#cb18-18"></a>      messages <span class="ot">&lt;-</span> <span class="fu">c</span>(messages, <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">role =</span> <span class="st">"tool"</span>, <span class="at">tool_name =</span> name, <span class="at">content =</span> result)))</span>
+<span id="cb18-19"><a href="#cb18-19"></a>    }</span>
+<span id="cb18-20"><a href="#cb18-20"></a>  }</span>
+<span id="cb18-21"><a href="#cb18-21"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Four tools: <code>search_hansard()</code>, <code>classify_frames()</code>, <code>summarise_frames()</code>, <code>compare_frame_by_party()</code> (Fisher’s exact test in R).</p>
+</section>
+<section id="running-the-agent-the-audit-log" class="slide level2 smaller">
+<h2>Running the agent: the audit log</h2>
+<p><strong>Task</strong>: <em>“Collect up to 30 House of Commons speeches that mention ‘housing crisis’ between 2025-01-01 and 2025-06-30, classify how they frame housing, and tell me whether Labour MPs use the supply_planning frame more often than Liberal Democrat MPs.”</em></p>
+<div style="font-size: 0.65em;">
+<table>
+<colgroup>
+<col style="width: 1%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 36%">
+<col style="width: 2%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">step</th>
+<th style="text-align: left;">action</th>
+<th style="text-align: left;">tool</th>
+<th style="text-align: left;">arguments</th>
+<th style="text-align: left;">status</th>
+<th style="text-align: left;">result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">tool call</td>
+<td style="text-align: left;">search_hansard</td>
+<td style="text-align: left;">{"phrase": "housing crisis", "start_date": "2025-01-01", "end_date": "2025-06-30", "max_results": 30}</td>
+<td style="text-align: left;">ok</td>
+<td style="text-align: left;">{"speeches_retrieved": 30, "speeches_kept": 17, "by_party": {"Conservative": 1, "Labour": 13, "Liberal Democrat": 3}, "first_dat…</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">tool call</td>
+<td style="text-align: left;">classify_frames</td>
+<td style="text-align: left;">{"max_speeches": 30}</td>
+<td style="text-align: left;">ok</td>
+<td style="text-align: left;">{"speeches_classified": 17, "invalid_outputs": 0, "frames": {"affordability": 1, "local_impact": 3, "other": 2, "renting_conditi…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">tool call</td>
+<td style="text-align: left;">compare_frame_by_party</td>
+<td style="text-align: left;">{"frame": "supply_planning", "party_a": "Labour", "party_b": "Liberal Democrat"}</td>
+<td style="text-align: left;">ok</td>
+<td style="text-align: left;">{"frame": "supply_planning", "party_a": "Labour", "n_a": 13, "uses_frame_a": 7, "share_a": 0.54, "party_b": "Liberal Democrat", "…</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">final answer</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">done</td>
+<td style="text-align: left;">Labour MPs used the supply_planning frame more often than Liberal Democrat MPs, with Labour using it 7 out of 13 time…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-the-audit-log-reveals" class="slide level2 smaller">
+<h2>What the audit log reveals</h2>
+<p><strong>The agent’s answer</strong> (check every number against the log!):</p>
+<div style="font-size: 0.8em;">
+<pre><code>Labour MPs used the supply_planning frame more often than Liberal Democrat MPs,
+with Labour using it 7 out of 13 times (54%) and Liberal Democrat using it 1 out
+of 3 times (33%). However, the Fisher's exact test did not find a statistically
+significant difference (p-value of 1). Limitation: The test result indicates no
+significant difference, but it's based on a small sample size.</code></pre>
+</div>
+<ul>
+<li>In step 1 the model asked for <strong>all three tools at once</strong>, before seeing any result. It worked only because R ran them in order</li>
+<li>“Up to 30 speeches” returned the <strong>first 30 by date</strong>: all from January 2025, not the whole half-year. A sampling decision hidden inside a tool, visible only in the log</li>
+<li>13 Labour against 3 Liberal Democrat speeches: the comparison is uninformative (p = 1). The agent noted the small sample, yet still answered a question the data cannot answer</li>
+<li>The numbers in the answer are correct because <strong>R computed them</strong>; the judgement about what they mean is still <strong>yours</strong></li>
+</ul>
+</section>
+<section id="agents-with-ellmer" class="slide level2 smaller">
+<h2>Agents with <code>ellmer</code></h2>
+<p><code>ellmer</code> runs the loop for you; you keep control with callbacks:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a>chat <span class="ot">&lt;-</span> <span class="fu">chat_ollama</span>(<span class="at">model =</span> <span class="st">"qwen2.5:3b"</span>, <span class="at">system_prompt =</span> agent_system_prompt,</span>
+<span id="cb20-2"><a href="#cb20-2"></a>                    <span class="at">params =</span> <span class="fu">params</span>(<span class="at">temperature =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">42</span>))</span>
+<span id="cb20-3"><a href="#cb20-3"></a></span>
+<span id="cb20-4"><a href="#cb20-4"></a>chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(</span>
+<span id="cb20-5"><a href="#cb20-5"></a>  summarise_frames,</span>
+<span id="cb20-6"><a href="#cb20-6"></a>  <span class="at">name =</span> <span class="st">"summarise_frames"</span>,</span>
+<span id="cb20-7"><a href="#cb20-7"></a>  <span class="at">description =</span> <span class="st">"Count classified speeches by frame, by party or overall."</span>,</span>
+<span id="cb20-8"><a href="#cb20-8"></a>  <span class="at">arguments =</span> <span class="fu">list</span>(<span class="at">by =</span> <span class="fu">type_enum</span>(<span class="fu">c</span>(<span class="st">"party"</span>, <span class="st">"overall"</span>), <span class="st">"Grouping"</span>))</span>
+<span id="cb20-9"><a href="#cb20-9"></a>))</span>
+<span id="cb20-10"><a href="#cb20-10"></a></span>
+<span id="cb20-11"><a href="#cb20-11"></a>n_calls <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb20-12"><a href="#cb20-12"></a>chat<span class="sc">$</span><span class="fu">on_tool_request</span>(<span class="cf">function</span>(request) {          <span class="co"># runs BEFORE every tool call</span></span>
+<span id="cb20-13"><a href="#cb20-13"></a>  n_calls <span class="ot">&lt;&lt;-</span> n_calls <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb20-14"><a href="#cb20-14"></a>  problems <span class="ot">&lt;-</span> <span class="fu">validate_call</span>(request<span class="sc">@</span>name, request<span class="sc">@</span>arguments, agent_tools)</span>
+<span id="cb20-15"><a href="#cb20-15"></a>  <span class="cf">if</span> (n_calls <span class="sc">&gt;</span> <span class="dv">8</span>) <span class="fu">tool_reject</span>(<span class="st">"Step limit reached."</span>)</span>
+<span id="cb20-16"><a href="#cb20-16"></a>  <span class="cf">if</span> (<span class="fu">length</span>(problems) <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">tool_reject</span>(<span class="fu">paste</span>(problems, <span class="at">collapse =</span> <span class="st">"; "</span>))</span>
+<span id="cb20-17"><a href="#cb20-17"></a>})</span>
+<span id="cb20-18"><a href="#cb20-18"></a></span>
+<span id="cb20-19"><a href="#cb20-19"></a>chat<span class="sc">$</span><span class="fu">chat</span>(task)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>Since <code>ellmer</code> 0.5.0, tool functions should return <strong>text or JSON</strong> (<code>jsonlite::toJSON()</code>), not data frames</li>
+</ul>
+</section>
+<section id="design-principles-for-research-agents" class="slide level2 smaller">
+<h2>Design principles for research agents</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Principle</th>
+<th>In our agent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Restricted tools</strong></td>
+<td>four predefined R functions; no code, file or shell access</td>
+</tr>
+<tr class="even">
+<td><strong>Validated arguments</strong></td>
+<td>types, ranges, dates, allowed values; nothing unexpected</td>
+</tr>
+<tr class="odd">
+<td><strong>Limited iterations</strong></td>
+<td>at most 8 steps and 30 speeches per call</td>
+</tr>
+<tr class="even">
+<td><strong>Statistics in R</strong></td>
+<td>counts, shares and tests come from R, not from the LLM</td>
+</tr>
+<tr class="odd">
+<td><strong>Auditable record</strong></td>
+<td>every step, argument and result is logged and saved</td>
+</tr>
+<tr class="even">
+<td><strong>Reproducible</strong></td>
+<td><span class="math inline">\(T = 0\)</span>, fixed seed, every model response cached</td>
+</tr>
+<tr class="odd">
+<td><strong>Human in the loop</strong></td>
+<td>the researcher checks the log and the answer</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Agents are attractive for <strong>orchestration</strong> (which data, which analysis), but they add a new source of variation: the model’s choices</li>
+</ul>
+</section></section>
+<section>
+<section id="responsible-use" class="title-slide slide level1">
+<h1>Responsible Use</h1>
+
+</section>
+<section id="reproducibility-checklist" class="slide level2 smaller">
+<h2>Reproducibility checklist</h2>
+<ul class="task-list">
+<li><input type="checkbox">Model name <strong>and version</strong> (e.g.&nbsp;<code>qwen2.5:3b</code>, Ollama digest), software versions (<code>sessionInfo()</code>, Ollama)</li>
+<li><input type="checkbox">Exact prompts and codebook (in your repository, versioned with Git)</li>
+<li><input type="checkbox">Settings: temperature, seed, context length, number of examples</li>
+<li><input type="checkbox"><strong>Raw responses stored</strong> (cache), not just the final labels</li>
+<li><input type="checkbox">Sampling decisions and data cleaning written down</li>
+<li><input type="checkbox">Validation against human labels, with the metrics and the confusion matrix</li>
+<li><input type="checkbox">Robustness checks: other prompts, other models, repeated runs</li>
+<li><input type="checkbox">Credentials in <code>.Renviron</code>, never in code, never on GitHub</li>
+</ul>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Open-weight models you can download make exact re-runs possible years later. A proprietary model behind an API may not exist next year.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="bias-ethics-and-research-integrity" class="slide level2 smaller">
+<h2>Bias, ethics and research integrity</h2>
+<ul>
+<li><strong>Training data bias</strong>: models absorb the frames of their training data, including politically motivated content (Waight et al., 2026)</li>
+<li><strong>Stereotypes</strong>: models may associate parties or groups with positions; never put the comparison variable (party) in the prompt</li>
+<li><strong>Data protection</strong>: Hansard is public, but interviews, surveys and social media data may contain personal data. Do not send them to a hosted API without a legal basis and ethics approval; local models keep data on your machine</li>
+<li><strong>Terms and licences</strong>: APIs (Hansard: Open Parliament Licence) and models (research-only licences) have conditions</li>
+<li><strong>Transparency</strong>: report how AI was used; follow the module’s AI-use policy for assessments</li>
+<li><strong>Costs</strong>: energy use, and hosted services that change or disappear</li>
+</ul>
+</section>
+<section id="discussion-questions" class="slide level2 smaller">
+<h2>Discussion questions</h2>
+<ol type="1">
+<li>Gilardi et al.&nbsp;compare ChatGPT with crowd workers and trained annotators. Who should be the “gold standard” for a concept like a <em>frame</em>?</li>
+<li>Our model was never told the speaker’s party. Can party still influence its labels?</li>
+<li>If an LLM reaches a macro F1 of 0.6, would you use it to compare parties? What would you need to know first?</li>
+<li>When is an <strong>agent</strong> better than a fixed <strong>workflow</strong> for social science research? When is it worse?</li>
+<li>Halterman and Keith encrypt their data to avoid training-data contamination. Why does contamination matter for measurement?</li>
+<li>What should a methods section report about LLM-based annotation?</li>
+</ol>
+</section>
+<section id="lab-and-further-materials" class="slide level2 smaller">
+<h2>Lab and further materials</h2>
+<p>💻 <strong>Lab</strong>: <a href="lab10.qmd">Week 10 practical</a>: run the pipeline (offline or with Ollama), hand-code speeches, evaluate the LLM, break the agent.</p>
+<p><strong>Required readings</strong>:</p>
+<ul>
+<li><a href="https://doi.org/10.1073/pnas.2305016120">Gilardi, Alizadeh &amp; Kubli (2023), <em>PNAS</em> 120(30)</a></li>
+<li><a href="https://doi.org/10.1017/pan.2025.10017">Halterman &amp; Keith (2026), <em>Political Analysis</em> 34(2)</a></li>
+</ul>
+<p><strong>Further readings and documentation</strong>:</p>
+<ul>
+<li><a href="https://doi.org/10.1162/coli_a_00502">Ziems et al.&nbsp;(2024), <em>Computational Linguistics</em> 50(1)</a></li>
+<li><a href="https://doi.org/10.1038/s41586-026-10506-7">Waight et al.&nbsp;(2026), <em>Nature</em> 655</a></li>
+<li><a href="https://ellmer.tidyverse.org"><code>ellmer</code></a> · <a href="https://httr2.r-lib.org"><code>httr2</code></a> · <a href="https://docs.ollama.com/api">Ollama API docs</a> · <a href="https://hansard-api.parliament.uk/swagger/ui/index">Hansard API</a></li>
+</ul>
+</section>
+<section id="references" class="slide level2 smaller">
+<h2>References</h2>
+<div style="font-size: 85%;">
+<ul>
+<li>Entman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. <em>Journal of Communication</em>, 43(4), 51–58. <a href="https://doi.org/10.1111/j.1460-2466.1993.tb01304.x" class="uri">https://doi.org/10.1111/j.1460-2466.1993.tb01304.x</a></li>
+<li>Gilardi, F., Alizadeh, M., &amp; Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. <em>Proceedings of the National Academy of Sciences</em>, 120(30), e2305016120. <a href="https://doi.org/10.1073/pnas.2305016120" class="uri">https://doi.org/10.1073/pnas.2305016120</a></li>
+<li>Halterman, A., &amp; Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. <em>Political Analysis</em>, 34(2), 188–204. <a href="https://doi.org/10.1017/pan.2025.10017" class="uri">https://doi.org/10.1017/pan.2025.10017</a></li>
+<li>Waight, H., Yang, E., Yuan, Y., Messing, S., Roberts, M. E., Stewart, B. M., &amp; Tucker, J. A. (2026). State media control influences large language models. <em>Nature</em>, 655, 685–693. <a href="https://doi.org/10.1038/s41586-026-10506-7" class="uri">https://doi.org/10.1038/s41586-026-10506-7</a></li>
+<li>Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., &amp; Yang, D. (2024). Can large language models transform computational social science? <em>Computational Linguistics</em>, 50(1), 237–291. <a href="https://doi.org/10.1162/coli_a_00502" class="uri">https://doi.org/10.1162/coli_a_00502</a></li>
+</ul>
+</div>
+
+
+<img src="../../../figures/icons/course_favicon.png" class="slide-logo r-stretch"><div class="footer footer-default">
+<p>SOCS0100 – Computational Social Science</p>
+</div>
+</section></section>
+
+    </div>
+  </div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'smaller': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
+        }
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
+        }
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button', {
+        text: function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+      });
+      clipboard.on('success', function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      });
+      function tippyHover(el, contentFn) {
+        const config = {
+          allowHTML: true,
+          content: contentFn,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start'
+        };
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          return note.innerHTML;
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
+    
+
+</body></html>

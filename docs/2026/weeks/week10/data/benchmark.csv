@@ -1,0 +1,41 @@
+id,gold_frame,confidence,note,coder,verified
+HC007,other,high,Traveller accommodation guidelines; no listed frame,draft_reference,FALSE
+HC020,other,low,Antisocial behaviour of social tenants; codebook gap (allocation/deservingness). Could be social_housing,draft_reference,FALSE
+HC023,renting_conditions,high,Security of tenure for private tenants,draft_reference,FALSE
+HC036,renting_conditions,medium,Decent homes standard (housing quality) for MOD homes,draft_reference,FALSE
+HC043,supply_planning,low,Low planning permissions and local plan; goal is social housing. Could be social_housing,draft_reference,FALSE
+HC050,supply_planning,medium,Need for dedicated homes for over-55s to free up stock,draft_reference,FALSE
+HC054,other,low,Nuisance neighbours in council housing; codebook gap. Could be social_housing,draft_reference,FALSE
+HC066,affordability,medium,Young people cannot afford to live locally; second homes push up prices,draft_reference,FALSE
+HC070,supply_planning,high,New towns and housing targets,draft_reference,FALSE
+HC079,local_impact,medium,"Environment, flooding and infrastructure must accompany new homes",draft_reference,FALSE
+HC081,local_impact,high,Developers building on green spaces without a local plan,draft_reference,FALSE
+HC099,social_housing,high,Quotas and building for social rent,draft_reference,FALSE
+HC105,local_impact,high,Flood resilience of new building,draft_reference,FALSE
+HC112,local_impact,low,Councils forced to accept ill-suited developer sites; local control. Could be supply_planning,draft_reference,FALSE
+HC115,social_housing,medium,Developers' affordable housing commitments eroded by viability,draft_reference,FALSE
+HC159,local_impact,medium,"Greenfield speculative development, stretched infrastructure, flood risk; later affordability",draft_reference,FALSE
+HC164,other,medium,Planning enforcement for HMOs,draft_reference,FALSE
+HC165,migration_demand,medium,HMOs housing asylum seekers limit housing for local people and raise rents,draft_reference,FALSE
+HC166,supply_planning,medium,London plan requirements make building unviable,draft_reference,FALSE
+HC170,social_housing,low,"Socially rented homes, waiting lists, council finance; also general building. Could be supply_planning",draft_reference,FALSE
+HC174,renting_conditions,low,Warm homes and fuel poverty (housing quality). Codebook gap: owner-occupiers/energy,draft_reference,FALSE
+HC178,affordability,medium,Lack of affordable homes; getting on the housing ladder,draft_reference,FALSE
+HC179,homelessness,high,Housing First and homelessness recovery,draft_reference,FALSE
+HC181,local_impact,medium,Community consultation and effects of infrastructure on farms,draft_reference,FALSE
+HC195,renting_conditions,high,Leasehold reform and service charges,draft_reference,FALSE
+HC198,renting_conditions,high,Quality of social housing; decent homes programme,draft_reference,FALSE
+HC200,supply_planning,medium,Water infrastructure blocking planned housing; supports building,draft_reference,FALSE
+HC203,renting_conditions,medium,Housing association demolitions and treatment of residents,draft_reference,FALSE
+HC204,homelessness,low,Temporary accommodation and rough sleeping; solution is new homes. Could be supply_planning,draft_reference,FALSE
+HC208,other,medium,Retirement home exit fees and conveyancing,draft_reference,FALSE
+HC221,supply_planning,low,London housing starts fallen and missed targets; also waiting lists,draft_reference,FALSE
+HC223,affordability,high,Rents unaffordable on local housing allowance; rent controls,draft_reference,FALSE
+HC225,affordability,high,Housing affordability and the benefits system,draft_reference,FALSE
+HC231,other,high,Technical amendment,draft_reference,FALSE
+HC237,other,medium,Domestic abuse provisions and data collection (technical),draft_reference,FALSE
+HC239,other,high,Procedural request,draft_reference,FALSE
+HC248,supply_planning,medium,Bill does not create new houses,draft_reference,FALSE
+HC249,social_housing,high,Right to buy reform and net social homes,draft_reference,FALSE
+HC257,social_housing,low,Affordable homes for local residents lost via registered provider. Could be local_impact/affordability,draft_reference,FALSE
+HC258,other,medium,Political support for the Bill; holiday-let planning rules,draft_reference,FALSE

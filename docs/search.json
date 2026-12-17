@@ -2090,7 +2090,7 @@
     "href": "2026/syllabus/rsyllabus/syllabus.html#weekly-topics",
     "title": "Syllabus",
     "section": "Weekly topics",
-    "text": "Weekly topics\n🗓️ Week 1: Introduction to Computational Social Science\nIntroduction to computational social science and open science: data and code sharing, project management, and collaborations – the use of git and GitHub. This week students will be introduced how they can set up their own GitHub account and subscribe to the module organisation to engage with both individual and group assignments throughout the module.\n📚 Required readings:\nEdelman, A., Wolff, T., Montagne, D. & Bail, C. A. (2020). Computational Social Science and Sociology, Annual Review of Sociology.\nBryan, J. (2018), Happy Git and GitHub for the useR, GitHub. URL: https://happygitwithr.com.\n💻 Problem set:\nStudents will be shown the features of version control system through R and GitHub, and we will discuss their advantages in social data science.\n🗓️ Week2: Computational Thinking and Reproducibility\nThis week will introduce students to how to think computationally, data structures, and project workflow (linking R projects to GitHub), focusing on reproducibility. Students will also be shown how to load and update relevant data science libraries into R.\n📚 Required readings:\nChristensen, G., Freese, J., & Miguel, E. (2019). Transparent and Reproducible Social Science Research: How to Do Open Science. University of California Press. (Chapter 10 & 11).\nWickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). R for data science. ” O’Reilly Media, Inc.”. (Chapter 6).\n💻 Problem set:\nStudents will create an RStudio project with a solid workflow, while practicing the principles of reproducibility.\n🗓️ Week3: Wrangling and Tidying Data\nHow to effectively use Tidyverse – the key R functions for data wrangling. This week will introduce students to tidying data in R. This will include learning about transforming data frames; tidying data in a specific format; merging and appending multiple datasets; and other aspects of data manipulation.\n📚 Required readings:\nWickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). R for data science. ” O’Reilly Media, Inc.”. (Chapter 7, 9, and 10).\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D. A., François, R., … & Yutani, H. (2019). Welcome to the Tidyverse. Journal of open source software, 4(43), 1686.\n💻 Problem set:\nStudents will be working with real world datasets to complete a series of data wrangling tasks through Tidyverse packages.\n🗓️ Week4: Automating (functional programming)\nThe aim of this week is to introduce students to more advanced programming, such as familiarity with conditional flow (e.g. if-else conditionals) and creating functions to automate some common tasks for data wrangling and plotting. Students will be shown how they can use these functions in data science projects to make their project workflow more efficient.\n📚 Required readings:\nWickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). R for data science. ” O’Reilly Media, Inc.”. (Chapter 15 & 17).\n💻 Problem set:\nStudents will be asked to use computational tools to automate repeated things in their entire R workflow (e.g., wrangling, visualisation).\n🗓️ Week5: Improving Workflow for Reproducible Social Science\nStudent will learn how to combine code, output, and analysis into a single reproducible document through Quarto. They will also learn how to customise appearance and style in reproducible documents. This will help students deliver their assessments in different reproducible output formats.\n📚 Required readings:\nBauer, P. C., & Landesvatter, C. (2023). Writing a reproducible paper with RStudio and Quarto.\n💻 Problem set:\nStudents will complete certain tasks to create a single reproducible document through Quarto.\n🗓️ Week6: From Reproducibility to Interactivity\nStudents will learn advanced data visualisation tools. They will specifically learn how to build and deploy Shiny apps to create interactive data visualisations. This will help students create interactive dashboards to disseminate their data in the projects.\n📚 Required readings:\nWickham, H. (2021). Mastering shiny. ” O’Reilly Media, Inc.”. (Chapter 1, 2, 3, and 7).\n💻 Problem set:\nStudents will build their own interactive dashboards through Shiny apps.\n🗓️ Week7: Automated Data Collection I\nIntroduction to automated data collection with R (rvest package). This week students will be introduced the concepts of ethical Webscraping and semi-structured data in detail, such as HTML (e.g., websites) and XML (e.g., government data).\n📚 Required readings:\nHalavais, A. (2019). Overcoming terms of service: a proposal for ethical distributed research. Information, Communication & Society, 22(11), 1567-1581.\nWickham, H. (2019). rvest: Easily harvest (scrape) web pages. Retrieved from https://CRAN.Rproject.org/package=rvest.\n💻 Problem set:\nStudents will extract some texts, links, and tables from static webpages.\n🗓️ Week8: Automated Data Collection II\nWebscraping part 2 with RSelenium library. Students will learn how to scrape dynamic webpages that pull data from databases using Javascript. They will simulate web browsing rather than parsing static pages.\n📚 Required readings:\nBreuer, J., Bishop, L., & Kinder-Kurlanda, K. (2020). The practical and ethical challenges in acquiring and sharing digital trace data: Negotiating public-private partnerships. New Media & Society, 22(11), 2058-2080.\nHarrison J (2022). RSelenium: R Bindings for ‘Selenium WebDriver’. R package version 1.7.9, https://docs.ropensci.org/RSelenium/.\n💻 Problem set:\nStudents will extract various types of data from a dynamic webpage.\n🗓️ Week9: Working with APIs\nStudents will be introduced multiple APIs to collect data from digital platforms and how they can access them through R.\n📚 Required readings:\nBruns, A. (2019). After the ‘APIcalypse’: Social media platforms and their fight against critical scholarly research. Information, Communication & Society, 22(11), 1544-1566.\nPrado-Román, C., Gómez-Martínez, R., & Orden-Cruz, C. (2021). Google Trends as a predictor of presidential elections: The United States versus Canada. American Behavioral Scientist, 65(4), 666- 680.\n💻 Problem set:\nStudents will set up a developer account to access APIs to pull data from the platforms.\n🗓️ Week10: Generative AI and AI agents\nThis week will introduce students to generative AI and AI agents as emerging tools for computational social science. Students will learn how open-weight large language models can use external tools to support data collection, analysis, and research workflows. Particular attention will be given to reproducibility, reliability, bias, and the ethical use of AI-assisted research.\n📚 Required readings:\nZiems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? Computational Linguistics, 50(1), 237–291.\nWaight, N., et al. (2026). State media control influences large language models. Nature, 655, 685693.\n💻 Problem set:\nStudents will use an open-weight model to create a simple AI-assisted workflow using R tools for data collection, analysis, and visualisation, while critically evaluating the reliability and reproducibility of the agent’s outputs."
+    "text": "Weekly topics\n🗓️ Week 1: Introduction to Computational Social Science\nIntroduction to computational social science and open science: data and code sharing, project management, and collaborations – the use of git and GitHub. This week students will be introduced how they can set up their own GitHub account and subscribe to the module organisation to engage with both individual and group assignments throughout the module.\n📚 Required readings:\nEdelman, A., Wolff, T., Montagne, D. & Bail, C. A. (2020). Computational Social Science and Sociology, Annual Review of Sociology.\nBryan, J. (2018), Happy Git and GitHub for the useR, GitHub. URL: https://happygitwithr.com.\n💻 Problem set:\nStudents will be shown the features of version control system through R and GitHub, and we will discuss their advantages in social data science.\n🗓️ Week2: Computational Thinking and Reproducibility\nThis week will introduce students to how to think computationally, data structures, and project workflow (linking R projects to GitHub), focusing on reproducibility. Students will also be shown how to load and update relevant data science libraries into R.\n📚 Required readings:\nChristensen, G., Freese, J., & Miguel, E. (2019). Transparent and Reproducible Social Science Research: How to Do Open Science. University of California Press. (Chapter 10 & 11).\nWickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). R for data science. ” O’Reilly Media, Inc.”. (Chapter 6).\n💻 Problem set:\nStudents will create an RStudio project with a solid workflow, while practicing the principles of reproducibility.\n🗓️ Week3: Wrangling and Tidying Data\nHow to effectively use Tidyverse – the key R functions for data wrangling. This week will introduce students to tidying data in R. This will include learning about transforming data frames; tidying data in a specific format; merging and appending multiple datasets; and other aspects of data manipulation.\n📚 Required readings:\nWickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). R for data science. ” O’Reilly Media, Inc.”. (Chapter 7, 9, and 10).\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D. A., François, R., … & Yutani, H. (2019). Welcome to the Tidyverse. Journal of open source software, 4(43), 1686.\n💻 Problem set:\nStudents will be working with real world datasets to complete a series of data wrangling tasks through Tidyverse packages.\n🗓️ Week4: Automating (functional programming)\nThe aim of this week is to introduce students to more advanced programming, such as familiarity with conditional flow (e.g. if-else conditionals) and creating functions to automate some common tasks for data wrangling and plotting. Students will be shown how they can use these functions in data science projects to make their project workflow more efficient.\n📚 Required readings:\nWickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). R for data science. ” O’Reilly Media, Inc.”. (Chapter 15 & 17).\n💻 Problem set:\nStudents will be asked to use computational tools to automate repeated things in their entire R workflow (e.g., wrangling, visualisation).\n🗓️ Week5: Improving Workflow for Reproducible Social Science\nStudent will learn how to combine code, output, and analysis into a single reproducible document through Quarto. They will also learn how to customise appearance and style in reproducible documents. This will help students deliver their assessments in different reproducible output formats.\n📚 Required readings:\nBauer, P. C., & Landesvatter, C. (2023). Writing a reproducible paper with RStudio and Quarto.\n💻 Problem set:\nStudents will complete certain tasks to create a single reproducible document through Quarto.\n🗓️ Week6: From Reproducibility to Interactivity\nStudents will learn advanced data visualisation tools. They will specifically learn how to build and deploy Shiny apps to create interactive data visualisations. This will help students create interactive dashboards to disseminate their data in the projects.\n📚 Required readings:\nWickham, H. (2021). Mastering shiny. ” O’Reilly Media, Inc.”. (Chapter 1, 2, 3, and 7).\n💻 Problem set:\nStudents will build their own interactive dashboards through Shiny apps.\n🗓️ Week7: Automated Data Collection I\nIntroduction to automated data collection with R (rvest package). This week students will be introduced the concepts of ethical Webscraping and semi-structured data in detail, such as HTML (e.g., websites) and XML (e.g., government data).\n📚 Required readings:\nHalavais, A. (2019). Overcoming terms of service: a proposal for ethical distributed research. Information, Communication & Society, 22(11), 1567-1581.\nWickham, H. (2019). rvest: Easily harvest (scrape) web pages. Retrieved from https://CRAN.Rproject.org/package=rvest.\n💻 Problem set:\nStudents will extract some texts, links, and tables from static webpages.\n🗓️ Week8: Automated Data Collection II\nWebscraping part 2 with RSelenium library. Students will learn how to scrape dynamic webpages that pull data from databases using Javascript. They will simulate web browsing rather than parsing static pages.\n📚 Required readings:\nBreuer, J., Bishop, L., & Kinder-Kurlanda, K. (2020). The practical and ethical challenges in acquiring and sharing digital trace data: Negotiating public-private partnerships. New Media & Society, 22(11), 2058-2080.\nHarrison J (2022). RSelenium: R Bindings for ‘Selenium WebDriver’. R package version 1.7.9, https://docs.ropensci.org/RSelenium/.\n💻 Problem set:\nStudents will extract various types of data from a dynamic webpage.\n🗓️ Week9: Working with APIs\nStudents will be introduced multiple APIs to collect data from digital platforms and how they can access them through R.\n📚 Required readings:\nBruns, A. (2019). After the ‘APIcalypse’: Social media platforms and their fight against critical scholarly research. Information, Communication & Society, 22(11), 1544-1566.\nPrado-Román, C., Gómez-Martínez, R., & Orden-Cruz, C. (2021). Google Trends as a predictor of presidential elections: The United States versus Canada. American Behavioral Scientist, 65(4), 666- 680.\n💻 Problem set:\nStudents will set up a developer account to access APIs to pull data from the platforms.\n🗓️ Week10: Generative AI and AI agents\nThis week will introduce students to generative AI and AI agents as emerging tools for computational social science. Students will learn how open-weight large language models can use external tools to support data collection, analysis, and research workflows. Particular attention will be given to reproducibility, reliability, bias, and the ethical use of AI-assisted research. Building on the APIs from Week 9, the running example asks how British MPs frame the housing crisis in parliamentary debates (UK Parliament Hansard API).\n📚 Required readings:\nGilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120.\nHalterman, A., & Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. Political Analysis, 34(2), 188–204.\n📚 Further readings:\nZiems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? Computational Linguistics, 50(1), 237–291.\nWaight, H., et al. (2026). State media control influences large language models. Nature, 655, 685–693.\n💻 Problem set:\nStudents will use an open-weight model to create a simple AI-assisted workflow using R tools for data collection, annotation, analysis, and visualisation, evaluate LLM annotations against human-coded benchmark data, and critically evaluate the reliability and reproducibility of a tool-calling agent’s outputs."
   },
   {
     "objectID": "2026/syllabus/rsyllabus/syllabus.html#teams",
@@ -4128,5 +4128,453 @@
     "title": "🗓️ Week 01 - Introduction to Computational Social Science",
     "section": "📚 Required Reading",
     "text": "📚 Required Reading\n\nEdelman, A., Wolff, T., Montagne, D. & Bail, C. A. (2020). Computational Social Science and Sociology, Annual Review of Sociology.\nBryan, J. (2018), Happy Git and GitHub for the useR, GitHub."
+  },
+  {
+    "objectID": "2026/weeks/week10/page10.html",
+    "href": "2026/weeks/week10/page10.html",
+    "title": "🗓️ Week 10 ->>Generative AI and AI Agents",
+    "section": "",
+    "text": "This week will introduce students to generative AI and AI agents as emerging tools for computational social science. Building directly on the APIs from Week 9, students will learn how open-weight large language models (LLMs) can be accessed from R, used as instruments of social science measurement, and combined with predefined R functions in automated, auditable research workflows. Our running example asks: How do British MPs frame the housing crisis in parliamentary debates? Particular attention will be given to reproducibility, reliability, measurement validity, bias, and the ethical use of AI-assisted research."
+  },
+  {
+    "objectID": "2026/weeks/week10/page10.html#lecture-slides",
+    "href": "2026/weeks/week10/page10.html#lecture-slides",
+    "title": "🗓️ Week 10 ->>Generative AI and AI Agents",
+    "section": "👨‍🏫 Lecture Slides",
+    "text": "👨‍🏫 Lecture Slides\nEither click on the slide area below or click here to view it in fullscreen. Use your keypad to navigate the slides.\n\n\n\n\n🎥 Looking for lecture recordings? You can only find those on Moodle."
+  },
+  {
+    "objectID": "2026/weeks/week10/page10.html#lab-materials",
+    "href": "2026/weeks/week10/page10.html#lab-materials",
+    "title": "🗓️ Week 10 ->>Generative AI and AI Agents",
+    "section": "✍️ Lab Materials",
+    "text": "✍️ Lab Materials\n💻 Week 10 practical: LLMs as measurement instruments and a first AI agent\nStudents will retrieve House of Commons speeches through the Hansard API, annotate how MPs frame the housing crisis with an open-weight LLM, compare frames across parties, evaluate the LLM against human reference labels, and inspect an AI agent that calls predefined R functions. No paid API access is needed: everything runs with free, open-weight models through Ollama, and cached responses let you complete the practical offline."
+  },
+  {
+    "objectID": "2026/weeks/week10/page10.html#required-reading",
+    "href": "2026/weeks/week10/page10.html#required-reading",
+    "title": "🗓️ Week 10 ->>Generative AI and AI Agents",
+    "section": "📚 Required Reading",
+    "text": "📚 Required Reading\n\nGilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120.\nHalterman, A., & Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. Political Analysis, 34(2), 188–204. (open access; preprint: arXiv:2407.10747)"
+  },
+  {
+    "objectID": "2026/weeks/week10/page10.html#further-reading",
+    "href": "2026/weeks/week10/page10.html#further-reading",
+    "title": "🗓️ Week 10 ->>Generative AI and AI Agents",
+    "section": "📖 Further Reading",
+    "text": "📖 Further Reading\n\nZiems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? Computational Linguistics, 50(1), 237–291.\nWaight, H., Yang, E., Yuan, Y., Messing, S., Roberts, M. E., Stewart, B. M., & Tucker, J. A. (2026). State media control influences large language models. Nature, 655, 685–693.\nWickham, H., Cheng, J., Jacobs, A., Aden-Buie, G., & Schloerke, B. (2026). ellmer: Chat with large language models. R package version 0.5.2."
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html",
+    "href": "2026/weeks/week10/lab10.html",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "",
+    "text": "In this practical you will reproduce, step by step, the pipeline from the lecture: How do British MPs frame the housing crisis in parliamentary debates? You will collect speeches from the Hansard API, annotate them with a free, open-weight large language model (LLM), compare parties, evaluate the LLM against human reference labels, and inspect (and try to break) a small AI agent."
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html#get-the-materials",
+    "href": "2026/weeks/week10/lab10.html#get-the-materials",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "0.1 Get the materials",
+    "text": "0.1 Get the materials\nCreate a new RStudio project (e.g. week10) and run the following code inside the project to download the scripts and the data. Alternatively, clone the course repository and open the 2026/weeks/week10 folder.\nbase &lt;- \"https://raw.githubusercontent.com/brksnmz/SOCS0100/main/2026/weeks/week10/\"\nfiles &lt;- c(\n  paste0(\"scripts/\", c(\"functions.R\", \"01_collect_hansard.R\", \"02_classify_one.R\",\n                       \"03_annotate.R\", \"04_compare_parties.R\", \"05_evaluate.R\",\n                       \"06_agent.R\")),\n  paste0(\"data/\", c(\"codebook.csv\", \"speeches.csv\", \"member_affiliations.csv\",\n                    \"corpus_counts.csv\", \"benchmark.csv\", \"fewshot_examples.csv\",\n                    \"llm_cache.jsonl\", \"annotations.csv\")),\n  \"data/api_cache/lab_files.txt\"\n)\nget_file &lt;- function(f) {\n  dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)\n  download.file(paste0(base, f), f, mode = \"wb\", quiet = TRUE)\n}\nfor (f in files) get_file(f)\n\n# cached Hansard responses used in Parts 1 and 7, so they also work offline\nfor (f in readLines(\"data/api_cache/lab_files.txt\")) get_file(paste0(\"data/api_cache/\", f))\n\ndir.create(\"outputs\", showWarnings = FALSE)\nYour project folder should now look like this:\nweek10/\n├── scripts/   functions.R, 01_collect_hansard.R ... 06_agent.R\n├── data/      codebook.csv, speeches.csv, benchmark.csv, llm_cache.jsonl, ...\n└── outputs/   (figures and tables will be written here)"
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html#packages",
+    "href": "2026/weeks/week10/lab10.html#packages",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "0.2 Packages",
+    "text": "0.2 Packages\nif (!require(\"pacman\")) install.packages(\"pacman\")\npacman::p_load(httr2, jsonlite, tidyverse, openssl, knitr)\n\n# optional: the high-level LLM interface used in the lecture\n# install.packages(\"ellmer\")\n\nsource(\"scripts/functions.R\")"
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html#choose-how-you-will-run-the-llm",
+    "href": "2026/weeks/week10/lab10.html#choose-how-you-will-run-the-llm",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "0.3 Choose how you will run the LLM",
+    "text": "0.3 Choose how you will run the LLM\n\nOption A: offline (cached responses)Option B: live, with Ollama (recommended)Option C: hosted open-weight model (optional)\n\n\nEvery model response used in this lab has been stored in data/llm_cache.jsonl. With the cache you can run every script without Ollama, without internet access and without any API key:\noptions(w10.mode = \"cache\")   # never call an API; replay stored answers\nIf you change a prompt, the request is new and is not in the cache: you will get an informative error. That is the moment to switch to Option B.\n\n\n\nInstall Ollama (free) and start it.\nIn the terminal (not the R console), download the model once (about 2 GB):\n\nollama pull qwen2.5:3b\n\nIn R:\n\noptions(w10.mode = \"auto\")    # use the cache when possible, otherwise call Ollama\nollama_chat(list(list(role = \"user\", content = \"Say hello in five words.\")))$message$content\nOptional models for Part 6: ollama pull qwen2.5:1.5b and ollama pull gemma3:4b.\n\n\nSome providers serve open-weight models over an API with a free tier (e.g. Hugging Face Inference Providers, Groq, OpenRouter). Free tiers change often and require an account. Keep the key out of your code:\nusethis::edit_r_environ()     # add a line such as: HUGGINGFACE_API_KEY=hf_xxxxx\n# restart R, then:\nlibrary(ellmer)\nchat &lt;- chat_huggingface(model = \"&lt;an open-weight model listed by the provider&gt;\")\nNever commit .Renviron or paste a key into a script, an issue or a chat. Remember that hosted APIs send your data to a third party.\n\n\n\n\n\n\n\n\n\nTroubleshooting Ollama\n\n\n\n\n\n\n“model runner has unexpectedly stopped”: the model does not fit into memory (common on 8 GB laptops). Close other programs, use a smaller model (options(w10.model = \"qwen2.5:1.5b\")), or run on the CPU only with options(w10.ollama_hw = list(num_gpu = 0)).\nVery slow: a 3B model on a laptop CPU needs roughly 5–20 seconds per speech. Use the cache for long runs.\nConnection refused: Ollama is not running. Start the app, or run ollama serve in a terminal."
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html#accuracy-precision-recall-and-f1",
+    "href": "2026/weeks/week10/lab10.html#accuracy-precision-recall-and-f1",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "6.1 Accuracy, precision, recall and F1",
+    "text": "6.1 Accuracy, precision, recall and F1\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesign\nModel\nAccuracy\nMacro precision\nMacro recall\nMacro F1\nInvalid\nVerbatim evidence\n\n\n\n\nD. Zero-shot + codebook\ngemma3:4b\n0.60\n0.67\n0.58\n0.57\n0\n80%\n\n\nB. Zero-shot + codebook\nqwen2.5:3b\n0.50\n0.59\n0.48\n0.43\n0\n88%\n\n\nC. Few-shot + codebook\nqwen2.5:3b\n0.40\n0.48\n0.36\n0.34\n0\n98%\n\n\nA. Zero-shot, labels only\nqwen2.5:3b\n0.30\n0.35\n0.28\n0.22\n0\n90%\n\n\nD. Zero-shot + codebook\nqwen2.5:1.5b\n0.28\n0.31\n0.23\n0.16\n0\n92%\n\n\n\n\n\n\n\n\nPer-class results of design B (qwen2.5:3b, zero-shot + codebook), the instrument behind the party comparison in Part 5. Always validate the instrument you actually use, not only the best one:\n\n\n\nLabel\nSupport\nPrecision\nRecall\nF1\n\n\n\n\nsupply_planning\n7\n0.39\n1.00\n0.56\n\n\naffordability\n4\n0.60\n0.75\n0.67\n\n\nsocial_housing\n5\nNA\n0.00\n0.00\n\n\nrenting_conditions\n6\n0.50\n0.17\n0.25\n\n\nhomelessness\n2\n1.00\n1.00\n1.00\n\n\nlocal_impact\n6\n0.40\n0.33\n0.36\n\n\nmigration_demand\n1\nNA\n0.00\n0.00\n\n\nother\n9\n0.62\n0.56\n0.59"
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html#confusion-matrices",
+    "href": "2026/weeks/week10/lab10.html#confusion-matrices",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "6.2 Confusion matrices",
+    "text": "6.2 Confusion matrices\nThe same model without (A) and with (B) the codebook:"
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html#reliability-repeated-runs-and-different-models",
+    "href": "2026/weeks/week10/lab10.html#reliability-repeated-runs-and-different-models",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "6.3 Reliability: repeated runs and different models",
+    "text": "6.3 Reliability: repeated runs and different models\n\n\n\n\n\n\n\n\n\nSetting\nAll runs agree\nKappa (run 1 vs 2)\nFleiss’ kappa (3 runs)\n\n\n\n\ntemperature = 0\n1.00\n1.00\n1.00\n\n\ntemperature = 0.8\n0.65\n0.57\n0.69\n\n\n\n\n\n\nModel A\nModel B\nSame label\nCohen’s kappa\n\n\n\n\nqwen2.5:3b\nqwen2.5:1.5b\n0.60\n0.37\n\n\nqwen2.5:3b\ngemma3:4b\n0.55\n0.45\n\n\nqwen2.5:1.5b\ngemma3:4b\n0.40\n0.25"
+  },
+  {
+    "objectID": "2026/weeks/week10/lab10.html#from-classification-to-measurement",
+    "href": "2026/weeks/week10/lab10.html#from-classification-to-measurement",
+    "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
+    "section": "6.4 From classification to measurement",
+    "text": "6.4 From classification to measurement\n\n\n\nParty\nn\nAccuracy\n\n\n\n\nConservative\n7\n0.71\n\n\nGreen\n7\n0.29\n\n\nLabour\n7\n0.71\n\n\nLiberal Democrat\n7\n0.29\n\n\nOther\n7\n0.71\n\n\nReform UK\n5\n0.20\n\n\n\n\n\n\nFrame\nLLM\nHuman\nDifference\n\n\n\n\nother\n20%\n22%\n-2%\n\n\nsupply_planning\n45%\n18%\n28%\n\n\nlocal_impact\n12%\n15%\n-2%\n\n\nrenting_conditions\n5%\n15%\n-10%\n\n\nsocial_housing\n0%\n12%\n-12%\n\n\naffordability\n12%\n10%\n2%\n\n\nhomelessness\n5%\n5%\n0%\n\n\nmigration_demand\n0%\n2%\n-2%\n\n\n\n\n\n\n\n\n\n✏️ Exercise 6\n\n\n\n\nUsing the confusion matrix of design B, compute by hand the precision, recall and F1 of one frame. Check your answer with classification_metrics().\nWhich design performs best? Why might the codebook help a small model? Why might examples help (or hurt)?\nRecompute the metrics without the low-confidence reference labels:\n\nused_pred |&gt;   # design B, created by 05_evaluate.R\n  left_join(benchmark |&gt; select(id, confidence), by = \"id\") |&gt;\n  filter(confidence != \"low\") |&gt;\n  with(classification_metrics(gold_frame, frame, codebook$label)$summary)\n\nReplace the reference labels of your 10 hand-coded speeches with your codes and re-run the evaluation. How much do the metrics move? What does this tell you about evaluations based on 40 speeches?\nTemperature 0 gives (almost) perfect agreement across runs. Does that make the instrument valid?\nLook at accuracy by party and at the frame distribution. Could the party differences in Part 5 be produced by the instrument rather than by MPs?\n\n\n\n\n\n\n\n\n\n🔬 Extension: behavioural tests and replication data from Halterman and Keith (2026)\n\n\n\n\n\nHalterman and Keith propose behavioural tests that do not need any labels. Try two of them (live):\n# (a) Order sensitivity: does the label change if the codebook order changes?\nset.seed(1)\nshuffled &lt;- codebook |&gt; slice_sample(prop = 1)\nclassify_speeches(benchmark, shuffled, condition = \"zs_codebook\")\n\n# (b) Generic labels: does the model use the definitions, or the label names?\ngeneric &lt;- codebook |&gt; mutate(label = paste0(\"category_\", LETTERS[row_number()]))\nclassify_speeches(benchmark, generic, condition = \"zs_codebook\")\n(After running 05_evaluate.R, benchmark contains the text of the 40 benchmark speeches.) Compare the predictions with design B: a model that follows the codebook should give the same answers.\nThe authors’ three codebooks, restructured codebooks and texts are available on Harvard Dataverse (doi:10.7910/DVN/NUWHQP). The files are encrypted (the password is given on the Dataverse page) so that they are not scraped into future LLM training data. If you use them, follow the authors’ terms and never upload the decrypted data to GitHub or any other public place."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#where-we-are",
+    "href": "2026/weeks/week10/slides10.html#where-we-are",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Where we are",
+    "text": "Where we are\n\nWeek 4: functions and purrr to automate repeated tasks\nWeeks 7–8: collecting data from web pages\nWeek 9: APIs – send a request, receive JSON, turn it into tidy data\n\nThis week: a large language model (LLM) is, technically, just another API that returns JSON…\n\n…but what it returns is a measurement, and measurements must be validated\n…and it can choose actions (call tools), which must be controlled\n\n\n\n\n\n\n\nCentral theme\n\n\nLLMs as instruments of social science measurement and as components of automated research workflows.\n\n\n\nRunning example: How do British MPs frame the housing crisis in parliamentary debates?"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#what-is-generative-ai",
+    "href": "2026/weeks/week10/slides10.html#what-is-generative-ai",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "What is generative AI?",
+    "text": "What is generative AI?\n\nGenerative AI: models that produce new content (text, images, code, audio) after learning patterns from very large collections of examples\nLarge language models (LLMs): neural networks (transformers) trained on huge text corpora to predict the next token\nChat assistants = an LLM + post-training to follow instructions\n\nan interface\n\n\n\n\n\n\nflowchart LR\n  T[\"📚 Huge text corpora\"] --&gt; P[\"Pre-training&lt;br/&gt;predict the next token\"]\n  P --&gt; I[\"Post-training&lt;br/&gt;follow instructions\"]\n  I --&gt; W[(\"Model weights&lt;br/&gt;(fixed numbers)\")]\n  W --&gt; R[\"🧑‍💻 Inference&lt;br/&gt;your prompt → new tokens\"]\n\n\n\n\n\n\nFor computational social science: annotate and classify text, extract information, summarise, translate, write code… and call tools"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#from-text-to-tokens",
+    "href": "2026/weeks/week10/slides10.html#from-text-to-tokens",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "From text to tokens",
+    "text": "From text to tokens\n\nLLMs do not read words; they read tokens: frequent words, pieces of words, punctuation, spaces\n\nin English, one token is roughly ¾ of a word on average\n\nEvery model has a vocabulary of tokens (tens of thousands) and a context window: the maximum number of tokens it can read at once (your prompt + its answer)\nTokens are also the unit of cost and speed: Ollama reports prompt_eval_count (tokens read) and eval_count (tokens written)\n\n\n\n\nWhat we send\nTokens read (prompt_eval_count)\n\n\n\n\nCodebook prompt + one 500-word speech\nabout 2,000\n\n\nOur codebook and instructions alone\nabout 1,400\n\n\n\n\nSmall local models have small default context windows: long speeches, long codebooks and many examples compete for space"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#next-token-prediction",
+    "href": "2026/weeks/week10/slides10.html#next-token-prediction",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Next-token prediction",
+    "text": "Next-token prediction\nThe model outputs a probability for every token in its vocabulary, picks one, appends it to the input, and repeats.\n\n\nThese are real probabilities from qwen2.5:3b. Whatever the model “thinks” about housing comes from patterns in its training data: frames are already inside the model"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#temperature-sampling-and-seeds",
+    "href": "2026/weeks/week10/slides10.html#temperature-sampling-and-seeds",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Temperature, sampling and seeds",
+    "text": "Temperature, sampling and seeds\n\n\n\nTemperature (\\(T\\)) reshapes the distribution: \\(p_i(T) \\propto p_i^{1/T}\\)\n\n\\(T \\rightarrow 0\\): always the most likely token (near-deterministic)\n\\(T = 1\\): the model’s own probabilities\n\\(T &gt; 1\\): flatter, more random, more “creative”\n\nSeed: fixes the random draws, so the same request on the same machine gives the same answer\n\n\n\n\n\n\n\n\nFor measurement\n\n\n\nuse \\(T = 0\\) and a fixed seed\nrecord the exact model, version and settings\nstore the raw outputs\n\nEven then, answers can change across hardware, software versions and model updates."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#inference-using-a-trained-model",
+    "href": "2026/weeks/week10/slides10.html#inference-using-a-trained-model",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Inference: using a trained model",
+    "text": "Inference: using a trained model\n\nTraining estimates billions of parameters (weights): expensive, done by AI labs\nInference runs the fixed weights on your input: this is what we do today\nNothing is learned from your prompt: the weights do not change\nThe model only “remembers” what is in the context window\n\nLLM APIs are stateless: every request re-sends the whole conversation\n\n\nmessages &lt;- list(\n  list(role = \"system\",    content = \"You are an expert political scientist...\"),\n  list(role = \"user\",      content = \"Speech: ...\"),       # first question\n  list(role = \"assistant\", content = \"{\\\"frame\\\": ...}\"),  # first answer\n  list(role = \"user\",      content = \"Speech: ...\")        # next question\n)"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#open-weight-vs-proprietary-models",
+    "href": "2026/weeks/week10/slides10.html#open-weight-vs-proprietary-models",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Open-weight vs proprietary models",
+    "text": "Open-weight vs proprietary models\n\n\n\n\n\n\n\n\n\nOpen-weight\nProprietary\n\n\n\n\nExamples\nLlama, Qwen, Gemma, Mistral, OLMo\nGPT, Claude, Gemini\n\n\nWeights\ndownloadable; run them yourself\nsecret; app or paid API\n\n\nCost\nfree to run (your hardware)\npay per token\n\n\nReproducibility\npin the exact model file, re-run later\nvendors update, retire models\n\n\nPrivacy\ndata can stay on your machine\ndata go to the company\n\n\nCapability\nsmall models are clearly weaker\nusually the most capable\n\n\n\n\nOpen-weight ≠ open-source: training data and code are rarely released (OLMo is an exception)\nCheck the licence: qwen2.5:1.5b Apache 2.0; qwen2.5:3b Qwen Research Licence; gemma3:4b Gemma Terms of Use"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#local-vs-hosted-inference",
+    "href": "2026/weeks/week10/slides10.html#local-vs-hosted-inference",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Local vs hosted inference",
+    "text": "Local vs hosted inference\n\n\nLocal (Ollama, LM Studio, llama.cpp)\n\nruns on your laptop, free, offline\ndata never leave your machine\nlimited by memory: 1–4 billion parameter models (1–3 GB) run on most laptops, slowly on a CPU\n\n\nHosted open-weight (Hugging Face Inference Providers, Groq, OpenRouter, …)\n\nbigger and faster models\nneeds an account and an API key\nfree tiers are limited and change often\nyour data leave your machine\n\n\n\nThe request has the same shape everywhere: HTTP POST with JSON in, JSON out (Week 9!).\n# Store keys in ~/.Renviron (usethis::edit_r_environ()), NEVER in a script:\n# HUGGINGFACE_API_KEY=hf_xxxxxxxx\nSys.getenv(\"HUGGINGFACE_API_KEY\") != \"\"   # check it is set without printing it"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#running-example-the-housing-crisis",
+    "href": "2026/weeks/week10/slides10.html#running-example-the-housing-crisis",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Running example: the housing crisis",
+    "text": "Running example: the housing crisis\n\nTo frame is to “select some aspects of a perceived reality and make them more salient (…) to promote a particular problem definition, causal interpretation, moral evaluation, and/or treatment recommendation” (Entman, 1993: 52)\nHousing is one of the most contested policy areas of the 2024 Parliament: the 1.5 million homes target, the Planning and Infrastructure Bill, the Renters’ Rights Bill, the Social Housing Bill…\nIs the crisis about supply and planning? Affordability? Social housing? Renters? Homelessness? Local impact on communities? Migration?\n\nResearch question: How do British MPs frame the housing crisis in parliamentary debates, and does framing differ by party?\nMeasurement problem: thousands of speeches, too many to hand-code. Can an LLM code them validly?"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#the-pipeline",
+    "href": "2026/weeks/week10/slides10.html#the-pipeline",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "The pipeline",
+    "text": "The pipeline\n\n\n\n\nflowchart LR\n  A[\"🏛️ Hansard API&lt;br/&gt;httr2\"] --&gt; B[\"🗂️ Speeches&lt;br/&gt;+ party at the time\"]\n  B --&gt; C[\"📘 Codebook&lt;br/&gt;+ prompt\"]\n  C --&gt; D[\"🤖 Open-weight LLM&lt;br/&gt;Ollama API\"]\n  D --&gt; E[\"🧾 JSON&lt;br/&gt;frame + evidence\"]\n  E --&gt; F[\"✅ Validate&lt;br/&gt;in R\"]\n  F --&gt; G[\"📊 Compare parties&lt;br/&gt;tidyverse, ggplot2\"]\n  H[\"🧑‍⚖️ Human&lt;br/&gt;reference labels\"] --&gt; I[\"📏 Evaluate&lt;br/&gt;F1, κ, confusion\"]\n  F --&gt; I\n\n\n\n\n\n\nRetrieve parliamentary contributions (Hansard API)\nWrite a codebook for housing-policy frames\nClassify one speech with an open-weight LLM through an API\nReturn structured output: the label + supporting evidence\nAutomate across many speeches with functions and purrr\nCompare framing across parties, then evaluate against human labels\nBuild a small AI agent that calls predefined R functions"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#step-1-from-httr-to-httr2",
+    "href": "2026/weeks/week10/slides10.html#step-1-from-httr-to-httr2",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Step 1: from httr to httr2",
+    "text": "Step 1: from httr to httr2\nhttr2 is the modern successor of the httr package from Week 9:\n\n\n\n\n\n\n\nWeek 9 (httr)\nThis week (httr2)\n\n\n\n\nGET(url, query = list(...))\nrequest(url) |&gt; req_url_query(...) |&gt; req_perform()\n\n\nfromJSON(content(resp, \"text\"))\nresp_body_json(resp)\n\n\nSys.sleep() in a loop\nreq_throttle()\n\n\nretry by hand\nreq_retry()\n\n\n\n\nA request is an object you build step by step with |&gt;, and only send with req_perform()\nThe same pattern works for every web API today: Hansard, the Members API and the LLM"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#step-1-the-hansard-api-with-httr2",
+    "href": "2026/weeks/week10/slides10.html#step-1-the-hansard-api-with-httr2",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Step 1: the Hansard API with httr2",
+    "text": "Step 1: the Hansard API with httr2\nlibrary(httr2)\n\nreq &lt;- request(\"https://hansard-api.parliament.uk\") |&gt;\n  req_url_path_append(\"search\", \"contributions\", \"Spoken.json\") |&gt;\n  req_url_query(\n    \"queryParameters.searchTerm\" = \"housing\",\n    \"queryParameters.house\"      = \"Commons\",\n    \"queryParameters.startDate\"  = \"2024-07-09\",\n    \"queryParameters.endDate\"    = \"2026-11-30\",\n    \"queryParameters.take\"       = 100,\n    \"queryParameters.skip\"       = 0\n  ) |&gt;\n  req_throttle(capacity = 30, fill_time_s = 60) |&gt;  # be polite: &lt;= 30 requests a minute\n  req_retry(max_tries = 3)\n\npage &lt;- req |&gt; req_perform() |&gt; resp_body_json()\npage$TotalResultCount        # how many results, so how many pages of 100\n\nFind the parameters in the API’s documentation: https://hansard-api.parliament.uk/swagger/ui/index"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#step-1-paging-cleaning-party",
+    "href": "2026/weeks/week10/slides10.html#step-1-paging-cleaning-party",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Step 1: paging, cleaning, party",
+    "text": "Step 1: paging, cleaning, party\n# All pages: one request per 100 results (Week 4: map + list_rbind)\nraw &lt;- get_hansard_contributions(\"housing\", \"2024-07-09\", \"2026-11-30\")\n\n# Party ON THE DAY OF THE SPEECH from a second API (MPs do switch party!)\nbio &lt;- request(\"https://members-api.parliament.uk\") |&gt;\n  req_url_path_append(\"api\", \"Members\", 4520, \"Biography\") |&gt;\n  req_perform() |&gt; resp_body_json()\nbio$value$partyAffiliations\nDecisions you must write down (they shape the measurement):\n\n8,640 Commons contributions mention “housing”; we keep the 2,598 made in debates about housing (debate titles)\nremove the HTML that Hansard embeds (&lt;span class=\"column-number\"&gt;) and contributions containing other speakers’ words (witnesses)\n40–600 words (a frame must be possible; the prompt must fit the context window)\nstratified sample: up to 50 speeches per party (263 in total)\nevery response is cached in data/api_cache/: re-run offline, reproduce exactly"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#who-says-housing-crisis",
+    "href": "2026/weeks/week10/slides10.html#who-says-housing-crisis",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Who says “housing crisis”?",
+    "text": "Who says “housing crisis”?\n\n\nLabour, Green and smaller-party MPs say “housing crisis” in 13–17% of their contributions; Conservatives in 2%; Reform UK never\nSearching for the phrase would have selected on the frame itself and almost removed two parties from the data\nQuery design is a measurement decision: search terms are not neutral"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#step-2-a-codebook",
+    "href": "2026/weeks/week10/slides10.html#step-2-a-codebook",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Step 2: a codebook",
+    "text": "Step 2: a codebook\nA codebook turns a concept into rules that different coders apply in the same way. Halterman and Keith (2026) propose a format that works for humans and LLMs:\nLabel: local_impact\nDefinition: Housing development is framed as a threat or burden to local\n  communities, places or the environment.\nClarification: Includes pressure on local infrastructure (GP surgeries, schools,\n  roads, water and sewage), loss of green belt, farmland or countryside, ...\nNegative clarification: If infrastructure is mentioned as something that must be\n  delivered so that more homes can be built, and the speaker supports building\n  more, use supply_planning.\nPositive example: \"These top-down targets will concrete over our countryside\n  while our roads and surgeries are already at breaking point.\"\nNegative example: \"New towns will be built with the schools, transport and GP\n  surgeries that they need from day one.\"\n\nNegative clarifications and negative examples draw the boundaries between neighbouring categories\nThe codebook is stored as a CSV file (data/codebook.csv): the prompt is generated from it, so humans and the LLM read the same rules"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#our-eight-housing-frames",
+    "href": "2026/weeks/week10/slides10.html#our-eight-housing-frames",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Our eight housing frames",
+    "text": "Our eight housing frames\n\n\n\n\n\n\n\n\n\nLabel\nFrame\nDefinition\n\n\n\n\nsupply_planning\nHousing supply and planning\nThe housing crisis is framed as a shortage of homes: too few homes are being built, and the solution is to build more homes, faster.\n\n\naffordability\nAffordability and cost of housing\nThe housing crisis is framed as a problem of cost: homes are too expensive for ordinary households to buy or rent.\n\n\nsocial_housing\nSocial and council housing\nThe housing crisis is framed as a shortage of social, council or other below-market rented homes provided by councils and housing associations.\n\n\nrenting_conditions\nRenters’ rights and housing conditions\nThe housing crisis is framed as a problem of insecurity, poor treatment or poor conditions for people living in rented, leasehold or unsafe homes.\n\n\nhomelessness\nHomelessness and temporary accommodation\nThe housing crisis is framed in terms of people without a secure home: homelessness, rough sleeping and temporary accommodation.\n\n\nlocal_impact\nLocal impact, infrastructure and environment\nHousing development is framed as a threat or burden to local communities, places or the environment.\n\n\nmigration_demand\nPopulation and migration\nThe housing crisis is framed as a problem of demand: population growth or immigration means there are too many people for the available homes.\n\n\nother\nOther or no housing frame\nThe contribution does not frame the housing crisis in any of the ways above, or mentions housing only in passing.\n\n\n\n\nOne label per speech: the primary frame, i.e. the problem definition or solution the speaker emphasises most."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#setting-up-ollama",
+    "href": "2026/weeks/week10/slides10.html#setting-up-ollama",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Setting up Ollama",
+    "text": "Setting up Ollama\n\nInstall Ollama from https://ollama.com (free; macOS, Windows, Linux)\nDownload a model once, in the terminal:\n\nollama pull qwen2.5:3b     # about 2 GB\nollama list                # which models do I have?\nollama run qwen2.5:3b      # chat in the terminal (type /bye to quit)\n\nOllama now serves a REST API on your own computer: http://localhost:11434\n\n\n\n\nEndpoint\nWhat it does\n\n\n\n\nPOST /api/chat\nsend messages, get the next message\n\n\nPOST /api/generate\ncontinue a piece of text\n\n\nGET /api/tags\nlist installed models\n\n\n\n\n\n\n\n\n\nNo Ollama? Everything today also runs from cached responses: options(w10.mode = \"cache\")."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#your-first-request",
+    "href": "2026/weeks/week10/slides10.html#your-first-request",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Your first request",
+    "text": "Your first request\nlibrary(httr2)\n\nresp &lt;- request(\"http://localhost:11434\") |&gt;\n  req_url_path_append(\"api\", \"chat\") |&gt;\n  req_body_json(list(\n    model    = \"qwen2.5:3b\",\n    messages = list(list(\n      role = \"user\",\n      content = \"In one sentence: what is a frame in political communication?\"\n    )),\n    stream   = FALSE,\n    options  = list(temperature = 0, seed = 42)\n  )) |&gt;\n  req_perform() |&gt;\n  resp_body_json()\n\nresp$message$content\nA frame in political communication refers to the mental frameworks\nthrough which individuals interpret and understand political messages\nand issues.\nSame pattern as Week 9: build a request → perform it → parse the JSON. The response also contains eval_count, total_duration, …"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#prompt-engineering-for-measurement",
+    "href": "2026/weeks/week10/slides10.html#prompt-engineering-for-measurement",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Prompt engineering for measurement",
+    "text": "Prompt engineering for measurement\nA prompt is a list of messages: system (role, rules, codebook), user (the text to code), assistant (earlier answers).\n\nBe specific: one label from a closed list, with definitions and exclusions\nSeparate instructions from data (\"\"\" delimiters around the speech)\nAsk for evidence: a verbatim quotation that a human can check\nDo not leak the comparison variable: the model never sees the MP’s name or party\nFix and version the prompt: a changed prompt is a changed instrument\n\n\n\n\n\n\n\n\nDesign\nWhat the model gets\n\n\n\n\nZero-shot, labels only\ninstructions + list of labels\n\n\nZero-shot + codebook\ninstructions + full codebook\n\n\nFew-shot + codebook\ncodebook + annotated examples as earlier conversation turns"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#zero-shot-and-few-shot-in-code",
+    "href": "2026/weeks/week10/slides10.html#zero-shot-and-few-shot-in-code",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Zero-shot and few-shot in code",
+    "text": "Zero-shot and few-shot in code\ncodebook &lt;- read_csv(\"data/codebook.csv\")\nexamples &lt;- read_csv(\"data/fewshot_examples.csv\")   # coded by humans, NOT in the test set\n\nsystem_prompt &lt;- system_prompt_codebook(codebook)    # built from the CSV\n\n# zero-shot: system + speech\nmessages_zs &lt;- list(\n  list(role = \"system\", content = system_prompt),\n  list(role = \"user\",   content = user_prompt(speech))\n)\n\n# few-shot: system + (example speech, correct answer) pairs + speech\nmessages_fs &lt;- c(\n  list(list(role = \"system\", content = system_prompt)),\n  fewshot_messages(examples),                         # user/assistant pairs\n  list(list(role = \"user\", content = user_prompt(speech)))\n)\n\nFew-shot examples show the model how the codebook is applied, at the cost of a longer prompt (more tokens, slower)\nExamples must come from outside the evaluation data (otherwise: leakage)"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#steps-34-a-json-schema",
+    "href": "2026/weeks/week10/slides10.html#steps-34-a-json-schema",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Steps 3–4: a JSON schema",
+    "text": "Steps 3–4: a JSON schema\nFree text is hard to analyse. Ollama can force the answer to follow a JSON schema:\nframe_schema &lt;- list(\n  type = \"object\",\n  properties = list(\n    frame    = list(type = \"string\", enum = as.list(codebook$label)),\n    evidence = list(type = \"string\")\n  ),\n  required = list(\"frame\", \"evidence\")\n)\n\nrec &lt;- ollama_chat(messages_zs, model = \"qwen2.5:3b\", format = frame_schema,\n                   temperature = 0, seed = 42)\nrec$message$content\n\nenum restricts frame to the eight codebook labels; required makes both fields compulsory\nOllama constrains the output token by token to fit the schema: 526 of our 526 annotations were valid JSON"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#steps-34-the-answer",
+    "href": "2026/weeks/week10/slides10.html#steps-34-the-answer",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Steps 3–4: the answer",
+    "text": "Steps 3–4: the answer\n\n\n\nSpeech HC223 (Carla Denyer, Green, 21 October 2026)\nDebate: Housing Costs: Government Support\n\nI thank the hon. Member for his important speech.\nIn my constituency, only 2.3% of rental homes are\naffordable with local housing allowance—a far cry\nfrom the 30% that it is meant to be. Of course, that\nmeans that many more families, including families\nwith children, are forced into rent arrears, poverty\nand homelessness. According to the Joseph Rowntree\nFoundation, introducing rent controls would reduce\nthe cost of unfreezing local housing allowance by\nmore than £1 billion by 2030. Does the hon. Member\ntherefore agree that the Chancellor should introduce\nan emergency brake on rents as well as unfreeze local\nhousing allowance at the Budget to address the gross\ndistortion, inequality and unfairness in the housing\nmarket?\n\n\n{\n  \"frame\": \"affordability\",\n  \"evidence\": \"Of course, that means\n    that many more families, including\n    families with children, are forced\n    into rent arrears, poverty and\n    homelessness.\"\n}\n\nOne label, plus evidence a human can check against the speech"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#never-trust-always-validate",
+    "href": "2026/weeks/week10/slides10.html#never-trust-always-validate",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Never trust, always validate",
+    "text": "Never trust, always validate\nThe answer is a measurement. Before using it, check it in R:\nparsed &lt;- jsonlite::fromJSON(rec$message$content)\n\ntibble(\n  frame             = parsed$frame,\n  valid_json        = !is.null(parsed),                     # could we parse it?\n  valid_label       = parsed$frame %in% codebook$label,     # is it a codebook label?\n  evidence_verbatim = str_detect(normalise_text(speech),    # does the quote exist?\n                                 fixed(normalise_text(parsed$evidence)))\n)\n\n\n\n\n\n\n\n\n\n\n\n\nid\nframe\nevidence\nvalid_json\nvalid_label\nevidence_verbatim\n\n\n\n\nHC223\naffordability\nOf course, that means that many more families, including families with children, are forced into rent arrears, poverty and homelessness.\nTRUE\nTRUE\nTRUE\n\n\n\n\n\nA JSON schema guarantees the format, not the content\nLLMs can paraphrase or invent “quotations”: evidence_verbatim catches this, and the evidence lets a human audit every label"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#the-same-with-ellmer",
+    "href": "2026/weeks/week10/slides10.html#the-same-with-ellmer",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "The same with ellmer",
+    "text": "The same with ellmer\nellmer (tidyverse) wraps all of this for many providers:\nlibrary(ellmer)\n\nchat &lt;- chat_ollama(\n  model = \"qwen2.5:3b\",\n  system_prompt = system_prompt,\n  params = params(temperature = 0, seed = 42)\n)\n\nframe_type &lt;- type_object(\n  frame    = type_enum(codebook$label, \"The primary housing frame of the speech\"),\n  evidence = type_string(\"A short verbatim quotation from the speech\")\n)\n\nchat$chat_structured(user_prompt(speech), type = frame_type)\n\n# many speeches at once (returns a data frame)\nparallel_chat_structured(chat, as.list(user_prompt(speeches$text)), type = frame_type)\n\nHosted open-weight models use the same code: chat_huggingface(), chat_groq(), chat_openrouter() (keys read from .Renviron)\nToday we mostly use httr2 because it shows exactly what is sent and received (and lets us cache every answer)"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#step-5-automate-with-purrr",
+    "href": "2026/weeks/week10/slides10.html#step-5-automate-with-purrr",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Step 5: automate with purrr",
+    "text": "Step 5: automate with purrr\nclassify_speech &lt;- function(text, id, codebook, condition = \"zs_codebook\", ...) {\n  # build messages -&gt; call the API (cached) -&gt; parse -&gt; validate -&gt; one tibble row\n}\n\nannotations &lt;- map2(speeches$text, speeches$id,\n                    \\(txt, id) classify_speech(txt, id, codebook),\n                    .progress = TRUE) |&gt;\n  list_rbind()\nQuality checks before any analysis (263 speeches, qwen2.5:3b):\n\n\n\n\n\n\n\n\n\n\n\n\nPrompt\nSpeeches\nValid JSON\nValid label\nVerbatim evidence\nMedian seconds\n\n\n\n\nFew-shot + codebook\n263\n100%\n100%\n97%\n7.2\n\n\nZero-shot + codebook\n263\n100%\n100%\n90%\n6.5\n\n\n\n\n\nOne function + purrr::map = a reproducible annotation pipeline (Week 4 again!)\nEvery raw answer is stored in data/llm_cache.jsonl: re-running the script replays the cache instead of calling the model"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#step-6-compare-parties",
+    "href": "2026/weeks/week10/slides10.html#step-6-compare-parties",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Step 6: compare parties",
+    "text": "Step 6: compare parties\n\n\nAt face value: supply_planning dominates for every party; Greens stress affordability, Reform UK local impact (13 speeches)\nThe LLM produced the labels; shares, intervals and tests are computed in R. But is it the MPs, or the instrument?"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#same-speeches-same-model-different-prompt",
+    "href": "2026/weeks/week10/slides10.html#same-speeches-same-model-different-prompt",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Same speeches, same model, different prompt",
+    "text": "Same speeches, same model, different prompt\n\n\nThe two prompts agree on only 71% of the 263 speeches; with examples, Green speeches coded supply_planning jump from 38% to 62%\nIf a substantive conclusion changes with the prompt, the prompt is part of your measurement model: report it, justify it, and test robustness"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#gilardi-alizadeh-and-kubli-2023",
+    "href": "2026/weeks/week10/slides10.html#gilardi-alizadeh-and-kubli-2023",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Gilardi, Alizadeh and Kubli (2023)",
+    "text": "Gilardi, Alizadeh and Kubli (2023)\nChatGPT outperforms crowd workers for text-annotation tasks (PNAS)\n\n6,183 tweets and news articles; tasks: relevance, stance, topics, frame detection\nZero-shot ChatGPT accuracy exceeded crowd workers (MTurk) by about 25 percentage points on average\nChatGPT’s intercoder agreement exceeded that of crowd workers and trained annotators\nLess than $0.003 per annotation: about 30 times cheaper than MTurk\n\nQuestions to ask:\n\nThe benchmark was trained human annotators: how good were they?\nProprietary model: the vendor can change or retire it; can the study be replicated exactly?\nAccuracy against a benchmark is not the end of the story (see below)"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#halterman-and-keith-2026",
+    "href": "2026/weeks/week10/slides10.html#halterman-and-keith-2026",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Halterman and Keith (2026)",
+    "text": "Halterman and Keith (2026)\nCodebook LLMs: Evaluating LLMs as measurement tools for political science concepts (Political Analysis)\n\nDo LLMs follow a codebook’s operational definitions, or the everyday meaning of the label?\nThree real political science codebooks with human labels: protests (Crowd Counting Consortium), political violence in Pakistan (BFRS), party manifestos (Manifesto Project)\nA five-stage framework: (0) prepare the codebook, (1) label-free behavioural tests, (2) zero-shot evaluation with labels, (3) error analysis, (4) supervised fine-tuning\nOpen-weight 7–12B models, zero-shot: weighted F1 as low as 0.21 (Manifestos) and at most around 0.65; models are sensitive to the order of categories and lean on label names; fine-tuning helped (e.g. 0.53 → 0.82 on BFRS)1\nThe data are on Harvard Dataverse in encrypted form, so that they do not leak into future LLM training data\n\nFigures from the arXiv v2 preprint (2407.10747)."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#our-benchmark-four-designs",
+    "href": "2026/weeks/week10/slides10.html#our-benchmark-four-designs",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Our benchmark: four designs",
+    "text": "Our benchmark: four designs\n\n40 speeches, stratified by party, with human reference labels assigned with the codebook\nFew-shot examples come from outside the 263 sampled speeches\n\n\n\n\n\n\n\n\n\nDesign\nModel\nPrompt\n\n\n\n\nA. Zero-shot, labels only\nqwen2.5:3b\nlabels, no definitions\n\n\nB. Zero-shot + codebook\nqwen2.5:3b\nfull codebook\n\n\nC. Few-shot + codebook\nqwen2.5:3b\ncodebook + 8 coded examples\n\n\nD. Different models\nqwen2.5:1.5b, gemma3:4b\nas B\n\n\nE. Repeated runs\nqwen2.5:3b\nas B, 3 runs at \\(T = 0\\) and \\(T = 0.8\\)"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#metrics-refresher",
+    "href": "2026/weeks/week10/slides10.html#metrics-refresher",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Metrics refresher",
+    "text": "Metrics refresher\n\n\nFor one category (e.g. homelessness):\n\n\n\n\nHuman: yes\nHuman: no\n\n\n\n\nLLM: yes\nTP\nFP\n\n\nLLM: no\nFN\nTN\n\n\n\n\n\nPrecision = TP / (TP + FP): when the LLM says “homelessness”, how often is it right?\nRecall = TP / (TP + FN): of the true homelessness speeches, how many did it find?\nF1 = 2 · precision · recall / (precision + recall)\n\n\n\n\nAccuracy: share of all speeches labelled correctly\nMacro F1: average F1 over categories, so rare frames count equally\nConfusion matrix: which categories get confused with which?\nCohen’s / Fleiss’ κ: agreement corrected for chance (between coders, models or runs)"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#results-agreement-with-human-labels",
+    "href": "2026/weeks/week10/slides10.html#results-agreement-with-human-labels",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Results: agreement with human labels",
+    "text": "Results: agreement with human labels\nBenchmark of 40 speeches with human reference labels (all at \\(T = 0\\)):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesign\nModel\nAccuracy\nMacro precision\nMacro recall\nMacro F1\nInvalid\nVerbatim evidence\n\n\n\n\nD. Zero-shot + codebook\ngemma3:4b\n0.60\n0.67\n0.58\n0.57\n0\n80%\n\n\nB. Zero-shot + codebook\nqwen2.5:3b\n0.50\n0.59\n0.48\n0.43\n0\n88%\n\n\nC. Few-shot + codebook\nqwen2.5:3b\n0.40\n0.48\n0.36\n0.34\n0\n98%\n\n\nA. Zero-shot, labels only\nqwen2.5:3b\n0.30\n0.35\n0.28\n0.22\n0\n90%\n\n\nD. Zero-shot + codebook\nqwen2.5:1.5b\n0.28\n0.31\n0.23\n0.16\n0\n92%\n\n\n\n\n\nHow much do the codebook and the examples help? Is a bigger model always better? What does “Verbatim evidence” tell you?"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#what-we-found",
+    "href": "2026/weeks/week10/slides10.html#what-we-found",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "What we found",
+    "text": "What we found\n\nThe codebook matters: same model, macro F1 from 0.22 to 0.43 (how does this compare with Halterman and Keith’s findings?)\nExamples did not help here (0.34): more prompt is not automatically better measurement. Test, do not assume\nThe model matters most: gemma3:4b reaches 0.57; qwen2.5:1.5b labels 30 of 40 speeches supply_planning\nEvidence quality differs: 80% of gemma3:4b quotes are verbatim, against 88–98% for the Qwen models\nSmall n: with 40 speeches, one speech moves accuracy by 2.5 points; a frame with 1–2 reference speeches has no meaningful F1\nGilardi et al. used a far larger model (ChatGPT). Small local models are free, private and reproducible, but weaker: validate before you trust them"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#confusion-matrices",
+    "href": "2026/weeks/week10/slides10.html#confusion-matrices",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Confusion matrices",
+    "text": "Confusion matrices\n\n\nErrors are not random: with the codebook, qwen2.5:3b puts many frames into supply_planning and never uses social_housing"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#reliability-the-same-answer-twice",
+    "href": "2026/weeks/week10/slides10.html#reliability-the-same-answer-twice",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Reliability: the same answer twice?",
+    "text": "Reliability: the same answer twice?\n\n\nRepeated runs (qwen2.5:3b, zero-shot + codebook)\n\n\n\n\n\n\n\n\n\n\nSetting\nAll runs agree\nKappa (run 1 vs 2)\nFleiss’ kappa (3 runs)\n\n\n\n\ntemperature = 0\n1.00\n1.00\n1.00\n\n\ntemperature = 0.8\n0.65\n0.57\n0.69\n\n\n\n\n\nBetween models (same prompt, same speeches)\n\n\n\n\nModel A\nModel B\nSame label\nCohen’s kappa\n\n\n\n\nqwen2.5:3b\nqwen2.5:1.5b\n0.60\n0.37\n\n\nqwen2.5:3b\ngemma3:4b\n0.55\n0.45\n\n\nqwen2.5:1.5b\ngemma3:4b\n0.40\n0.25\n\n\n\n\n\n\n\nLow temperature makes the instrument reliable, but reliability is not validity: a model can be consistently wrong\nDifferent models give different labels to the same speech: the choice of model is a measurement decision"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#performance-valid-measurement",
+    "href": "2026/weeks/week10/slides10.html#performance-valid-measurement",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Performance ≠ valid measurement",
+    "text": "Performance ≠ valid measurement\nChecks on the instrument behind Step 6 (qwen2.5:3b, zero-shot + codebook):\n\n\nDo errors differ by party?\n\n\n\n\nParty\nn\nAccuracy\n\n\n\n\nConservative\n7\n0.71\n\n\nGreen\n7\n0.29\n\n\nLabour\n7\n0.71\n\n\nLiberal Democrat\n7\n0.29\n\n\nOther\n7\n0.71\n\n\nReform UK\n5\n0.20\n\n\n\n\n\nDoes the LLM reproduce the distribution?\n\n\n\n\nFrame\nLLM\nHuman\nDifference\n\n\n\n\nother\n20%\n22%\n-2%\n\n\nsupply_planning\n45%\n18%\n28%\n\n\nlocal_impact\n12%\n15%\n-2%\n\n\nrenting_conditions\n5%\n15%\n-10%\n\n\nsocial_housing\n0%\n12%\n-12%\n\n\naffordability\n12%\n10%\n2%\n\n\nhomelessness\n5%\n5%\n0%\n\n\nmigration_demand\n0%\n2%\n-2%\n\n\n\n\n\n\n\nDifferential measurement error: accuracy is 0.71 for Labour and Conservative speeches but 0.29 for Green and Lib Dem ones (7 each)\nAggregate bias: 45% supply_planning against 18% in the human labels. Part of Step 6’s headline is the instrument, not the MPs"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#validity-is-more-than-a-high-f1",
+    "href": "2026/weeks/week10/slides10.html#validity-is-more-than-a-high-f1",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Validity is more than a high F1",
+    "text": "Validity is more than a high F1\n\nContent validity: does the codebook cover the concept? (Our data contain frames it misses, e.g. antisocial behaviour in social housing, cold homes)\nBenchmark quality: how much do humans agree with each other? A model cannot be more valid than its reference labels\nConstruct validity: do the measured frames relate to other variables as theory predicts (e.g. government vs opposition)?\nRobustness: prompt wording, label order, label names, model, temperature\nContamination: has the model seen the data (or the labels) during training?\nSmall n: 40 speeches give very uncertain estimates of F1\n\n\n\n\n\n\n\nRule of thumb\n\n\nTreat an LLM like a new research assistant: train it with a codebook, test it on a human-coded sample, inspect its errors, and keep checking it. Report all of this."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#llm-call-workflow-agent",
+    "href": "2026/weeks/week10/slides10.html#llm-call-workflow-agent",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "LLM call, workflow, agent",
+    "text": "LLM call, workflow, agent\n\n\n1. LLM call\n\n\n\n\nflowchart TB\n  a1[\"Input\"] --&gt; a2[\"LLM\"] --&gt; a3[\"Output\"]\n\n\n\n\n\n\n2. Workflow: we fix steps\n\n\n\n\nflowchart TB\n  b1[\"Collect\"] --&gt; b2[\"LLM annotates\"] --&gt; b3[\"Validate + analyse in R\"]\n\n\n\n\n\n\n3. Agent: the LLM picks the next step\n\n\n\n\nflowchart TB\n  c1[\"Task\"] --&gt; c2{\"LLM\"}\n  c2 -- \"tool call\" --&gt; c3[\"R tool\"]\n  c3 -- \"result\" --&gt; c2\n  c2 -- \"done\" --&gt; c4[\"Answer\"]\n\n\n\n\n\n\n\n\nSteps 1–6 were a workflow: the LLM is one step in our pipeline\nAn agent is an LLM in a loop that chooses actions until done\nPrefer the simplest design that works: workflows are easier to test"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#tool-calling-how-it-works",
+    "href": "2026/weeks/week10/slides10.html#tool-calling-how-it-works",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Tool calling: how it works",
+    "text": "Tool calling: how it works\n\n\n\n\n\n\n%%{init: {\"sequence\": {\"mirrorActors\": false}}}%%\nsequenceDiagram\n  participant U as Researcher\n  participant R as R (agent loop)\n  participant L as LLM (Ollama)\n  participant T as R functions\n  U-&gt;&gt;R: task\n  R-&gt;&gt;L: messages + tool descriptions\n  L--&gt;&gt;R: tool call: search_hansard({...})\n  R-&gt;&gt;R: validate the arguments\n  R-&gt;&gt;T: run search_hansard()\n  T--&gt;&gt;R: JSON summary\n  R-&gt;&gt;L: tool result\n  Note over R,L: ... repeat, at most 8 steps ...\n  L--&gt;&gt;R: final answer (no tool call)\n  R-&gt;&gt;U: answer + audit log\n\n\n\n\n\n\n\nThe model never runs code\nIt only asks for a tool by name, with JSON arguments\nYour R code decides whether and how to run it: checks the arguments, runs the function, returns a short JSON result\nThe loop stops when the model answers without a tool call, or after a fixed number of steps"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#describing-a-tool-to-the-model",
+    "href": "2026/weeks/week10/slides10.html#describing-a-tool-to-the-model",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Describing a tool to the model",
+    "text": "Describing a tool to the model\nA tool is an ordinary R function plus a description and a JSON schema for its arguments:\nsummarise_frames &lt;- function(by = \"party\") {\n  ws$annotations |&gt;                         # data stay in R, not in the prompt\n    count(party, frame) |&gt;\n    group_by(party) |&gt;\n    mutate(share = round(n / sum(n), 2)) |&gt;\n    jsonlite::toJSON()                      # the model only sees this summary\n}\n\ntools &lt;- list(list(\n  type = \"function\",\n  `function` = list(\n    name = \"summarise_frames\",\n    description = \"Count classified speeches by frame, by party or overall. Computed in R.\",\n    parameters = list(\n      type = \"object\",\n      properties = list(by = list(type = \"string\", enum = list(\"party\", \"overall\"))),\n      required = list(\"by\")\n    )\n  )\n))\n\nrec &lt;- ollama_chat(messages, tools = tools)\nrec$message$tool_calls      # what the model wants us to run"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#what-a-small-model-actually-did",
+    "href": "2026/weeks/week10/slides10.html#what-a-small-model-actually-did",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "What a small model actually did",
+    "text": "What a small model actually did\nWhile testing, qwen2.5:3b was asked which party used a frame most often. It replied:\n{\"name\": \"summarise_frames\", \"arguments\": {\"by\": \"party\", \"frame\": \"economic\"}}\nThere is no frame argument, and no “economic” frame (response simplified). Validation in R catches this before anything runs:\n\n\n\n\n\n\n\n\ncall\nvalidation\n\n\n\n\nsummarise_frames(by = \"party\", frame = \"economic\")\nunexpected argument(s): frame\n\n\nsearch_hansard(phrase = \"housing; rm -rf /\", start_date = \"2020-01-01\", end_date = \"2025-13-01\")\nphrase must be 3-40 letters or spaces; end_date must be a valid YYYY-MM-DD date\n\n\ndelete_files(path = \"~\")\nunknown tool ‘delete_files’. Allowed tools: search_hansard, classify_frames, summarise_frames, compare_frame_by_party\n\n\n\n\n\nThe error message goes back to the model, which can try again (within the step limit)"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#the-agent-loop-in-r",
+    "href": "2026/weeks/week10/slides10.html#the-agent-loop-in-r",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "The agent loop in R",
+    "text": "The agent loop in R\nrun_agent &lt;- function(task, tools, max_steps = 8) {\n  messages &lt;- list(system_message, list(role = \"user\", content = task))\n  for (step in seq_len(max_steps)) {                       # 1. hard step limit\n    msg   &lt;- ollama_chat(messages, tools = tool_schemas(tools))$message\n    calls &lt;- msg$tool_calls\n    messages &lt;- c(messages, list(msg))\n    if (length(calls) == 0) return(msg$content)            # no tool call = final answer\n    for (call in calls) {\n      name &lt;- call$`function`$name\n      args &lt;- call$`function`$arguments\n      problems &lt;- validate_call(name, args, tools)         # 2. whitelist + argument checks\n      result &lt;- if (length(problems) &gt; 0) {\n        paste(\"ERROR: call rejected:\", problems)\n      } else {\n        do.call(tools[[name]]$fun, args)                   # 3. run a predefined R function\n      }\n      log_step(step, name, args, problems, result)         # 4. audit trail\n      messages &lt;- c(messages, list(list(role = \"tool\", tool_name = name, content = result)))\n    }\n  }\n}\nFour tools: search_hansard(), classify_frames(), summarise_frames(), compare_frame_by_party() (Fisher’s exact test in R)."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#running-the-agent-the-audit-log",
+    "href": "2026/weeks/week10/slides10.html#running-the-agent-the-audit-log",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Running the agent: the audit log",
+    "text": "Running the agent: the audit log\nTask: “Collect up to 30 House of Commons speeches that mention ‘housing crisis’ between 2025-01-01 and 2025-06-30, classify how they frame housing, and tell me whether Labour MPs use the supply_planning frame more often than Liberal Democrat MPs.”\n\n\n\n\n\n\n\n\n\n\n\n\nstep\naction\ntool\narguments\nstatus\nresult\n\n\n\n\n1\ntool call\nsearch_hansard\n{\"phrase\": \"housing crisis\", \"start_date\": \"2025-01-01\", \"end_date\": \"2025-06-30\", \"max_results\": 30}\nok\n{\"speeches_retrieved\": 30, \"speeches_kept\": 17, \"by_party\": {\"Conservative\": 1, \"Labour\": 13, \"Liberal Democrat\": 3}, \"first_dat…\n\n\n1\ntool call\nclassify_frames\n{\"max_speeches\": 30}\nok\n{\"speeches_classified\": 17, \"invalid_outputs\": 0, \"frames\": {\"affordability\": 1, \"local_impact\": 3, \"other\": 2, \"renting_conditi…\n\n\n1\ntool call\ncompare_frame_by_party\n{\"frame\": \"supply_planning\", \"party_a\": \"Labour\", \"party_b\": \"Liberal Democrat\"}\nok\n{\"frame\": \"supply_planning\", \"party_a\": \"Labour\", \"n_a\": 13, \"uses_frame_a\": 7, \"share_a\": 0.54, \"party_b\": \"Liberal Democrat\", \"…\n\n\n2\nfinal answer\nNA\nNA\ndone\nLabour MPs used the supply_planning frame more often than Liberal Democrat MPs, with Labour using it 7 out of 13 time…"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#what-the-audit-log-reveals",
+    "href": "2026/weeks/week10/slides10.html#what-the-audit-log-reveals",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "What the audit log reveals",
+    "text": "What the audit log reveals\nThe agent’s answer (check every number against the log!):\n\nLabour MPs used the supply_planning frame more often than Liberal Democrat MPs,\nwith Labour using it 7 out of 13 times (54%) and Liberal Democrat using it 1 out\nof 3 times (33%). However, the Fisher's exact test did not find a statistically\nsignificant difference (p-value of 1). Limitation: The test result indicates no\nsignificant difference, but it's based on a small sample size.\n\n\nIn step 1 the model asked for all three tools at once, before seeing any result. It worked only because R ran them in order\n“Up to 30 speeches” returned the first 30 by date: all from January 2025, not the whole half-year. A sampling decision hidden inside a tool, visible only in the log\n13 Labour against 3 Liberal Democrat speeches: the comparison is uninformative (p = 1). The agent noted the small sample, yet still answered a question the data cannot answer\nThe numbers in the answer are correct because R computed them; the judgement about what they mean is still yours"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#agents-with-ellmer",
+    "href": "2026/weeks/week10/slides10.html#agents-with-ellmer",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Agents with ellmer",
+    "text": "Agents with ellmer\nellmer runs the loop for you; you keep control with callbacks:\nchat &lt;- chat_ollama(model = \"qwen2.5:3b\", system_prompt = agent_system_prompt,\n                    params = params(temperature = 0, seed = 42))\n\nchat$register_tool(tool(\n  summarise_frames,\n  name = \"summarise_frames\",\n  description = \"Count classified speeches by frame, by party or overall.\",\n  arguments = list(by = type_enum(c(\"party\", \"overall\"), \"Grouping\"))\n))\n\nn_calls &lt;- 0\nchat$on_tool_request(function(request) {          # runs BEFORE every tool call\n  n_calls &lt;&lt;- n_calls + 1\n  problems &lt;- validate_call(request@name, request@arguments, agent_tools)\n  if (n_calls &gt; 8) tool_reject(\"Step limit reached.\")\n  if (length(problems) &gt; 0) tool_reject(paste(problems, collapse = \"; \"))\n})\n\nchat$chat(task)\n\nSince ellmer 0.5.0, tool functions should return text or JSON (jsonlite::toJSON()), not data frames"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#design-principles-for-research-agents",
+    "href": "2026/weeks/week10/slides10.html#design-principles-for-research-agents",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Design principles for research agents",
+    "text": "Design principles for research agents\n\n\n\n\n\n\n\nPrinciple\nIn our agent\n\n\n\n\nRestricted tools\nfour predefined R functions; no code, file or shell access\n\n\nValidated arguments\ntypes, ranges, dates, allowed values; nothing unexpected\n\n\nLimited iterations\nat most 8 steps and 30 speeches per call\n\n\nStatistics in R\ncounts, shares and tests come from R, not from the LLM\n\n\nAuditable record\nevery step, argument and result is logged and saved\n\n\nReproducible\n\\(T = 0\\), fixed seed, every model response cached\n\n\nHuman in the loop\nthe researcher checks the log and the answer\n\n\n\n\nAgents are attractive for orchestration (which data, which analysis), but they add a new source of variation: the model’s choices"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#reproducibility-checklist",
+    "href": "2026/weeks/week10/slides10.html#reproducibility-checklist",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Reproducibility checklist",
+    "text": "Reproducibility checklist\n\nModel name and version (e.g. qwen2.5:3b, Ollama digest), software versions (sessionInfo(), Ollama)\nExact prompts and codebook (in your repository, versioned with Git)\nSettings: temperature, seed, context length, number of examples\nRaw responses stored (cache), not just the final labels\nSampling decisions and data cleaning written down\nValidation against human labels, with the metrics and the confusion matrix\nRobustness checks: other prompts, other models, repeated runs\nCredentials in .Renviron, never in code, never on GitHub\n\n\n\n\n\n\n\nOpen-weight models you can download make exact re-runs possible years later. A proprietary model behind an API may not exist next year."
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#bias-ethics-and-research-integrity",
+    "href": "2026/weeks/week10/slides10.html#bias-ethics-and-research-integrity",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Bias, ethics and research integrity",
+    "text": "Bias, ethics and research integrity\n\nTraining data bias: models absorb the frames of their training data, including politically motivated content (Waight et al., 2026)\nStereotypes: models may associate parties or groups with positions; never put the comparison variable (party) in the prompt\nData protection: Hansard is public, but interviews, surveys and social media data may contain personal data. Do not send them to a hosted API without a legal basis and ethics approval; local models keep data on your machine\nTerms and licences: APIs (Hansard: Open Parliament Licence) and models (research-only licences) have conditions\nTransparency: report how AI was used; follow the module’s AI-use policy for assessments\nCosts: energy use, and hosted services that change or disappear"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#discussion-questions",
+    "href": "2026/weeks/week10/slides10.html#discussion-questions",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Discussion questions",
+    "text": "Discussion questions\n\nGilardi et al. compare ChatGPT with crowd workers and trained annotators. Who should be the “gold standard” for a concept like a frame?\nOur model was never told the speaker’s party. Can party still influence its labels?\nIf an LLM reaches a macro F1 of 0.6, would you use it to compare parties? What would you need to know first?\nWhen is an agent better than a fixed workflow for social science research? When is it worse?\nHalterman and Keith encrypt their data to avoid training-data contamination. Why does contamination matter for measurement?\nWhat should a methods section report about LLM-based annotation?"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#lab-and-further-materials",
+    "href": "2026/weeks/week10/slides10.html#lab-and-further-materials",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "Lab and further materials",
+    "text": "Lab and further materials\n💻 Lab: Week 10 practical: run the pipeline (offline or with Ollama), hand-code speeches, evaluate the LLM, break the agent.\nRequired readings:\n\nGilardi, Alizadeh & Kubli (2023), PNAS 120(30)\nHalterman & Keith (2026), Political Analysis 34(2)\n\nFurther readings and documentation:\n\nZiems et al. (2024), Computational Linguistics 50(1)\nWaight et al. (2026), Nature 655\nellmer · httr2 · Ollama API docs · Hansard API"
+  },
+  {
+    "objectID": "2026/weeks/week10/slides10.html#references",
+    "href": "2026/weeks/week10/slides10.html#references",
+    "title": "🗓️ Week 10Generative AI and AI Agents",
+    "section": "References",
+    "text": "References\n\n\nEntman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. Journal of Communication, 43(4), 51–58. https://doi.org/10.1111/j.1460-2466.1993.tb01304.x\nGilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120. https://doi.org/10.1073/pnas.2305016120\nHalterman, A., & Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. Political Analysis, 34(2), 188–204. https://doi.org/10.1017/pan.2025.10017\nWaight, H., Yang, E., Yuan, Y., Messing, S., Roberts, M. E., Stewart, B. M., & Tucker, J. A. (2026). State media control influences large language models. Nature, 655, 685–693. https://doi.org/10.1038/s41586-026-10506-7\nZiems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? Computational Linguistics, 50(1), 237–291. https://doi.org/10.1162/coli_a_00502\n\n\n\n\n\nSOCS0100 – Computational Social Science"
   }
 ]

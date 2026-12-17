@@ -1,0 +1,1130 @@
+---
+subtitle: ""
+title: "<font style='font-size:0.75em;'>🗓️ Week 10<br/>Generative AI and AI Agents</font>"
+author: Dr [Burak Sonmez](#)
+institute: '[University College London](#)'
+date: 18 December 2026
+date-meta: 18 December 2026
+date-format: "DD MMM YYYY"
+toc: true
+toc-depth: 1
+toc-title: "What we will cover today:"
+center-title-slide: false
+from: markdown+emoji
+format:
+  revealjs:
+    fig-responsive: true
+    theme: simple
+    slide-number: true
+    mouse-wheel: false
+    preview-links: auto
+    logo: /figures/icons/course_favicon.png
+    css: /css/styles_slides.css
+    footer: 'SOCS0100 -- Computational Social Science'
+editor:
+  markdown:
+    wrap: 72
+---
+
+# Generative AI and Large Language Models
+
+## Where we are {.smaller}
+
+-   **Week 4**: functions and `purrr` to automate repeated tasks
+-   **Weeks 7--8**: collecting data from web pages
+-   **Week 9**: APIs -- send a request, receive JSON, turn it into tidy
+    data
+
+**This week**: a large language model (LLM) is, technically, *just
+another API* that returns JSON...
+
+-   ...but what it returns is a **measurement**, and measurements must
+    be validated
+-   ...and it can **choose actions** (call tools), which must be
+    controlled
+
+::: callout-note
+## Central theme
+
+LLMs as **instruments of social science measurement** and as
+**components of automated research workflows**.
+:::
+
+**Running example**: How do British MPs frame the housing crisis in
+parliamentary debates?
+
+## What is generative AI? {.smaller}
+
+-   **Generative AI**: models that produce new content (text, images,
+    code, audio) after learning patterns from very large collections of
+    examples
+-   **Large language models (LLMs)**: neural networks (transformers)
+    trained on huge text corpora to **predict the next token**
+-   **Chat assistants** = an LLM + post-training to follow instructions
+    + an interface
+
+```{mermaid}
+%%| fig-width: 10
+flowchart LR
+  T["📚 Huge text corpora"] --> P["Pre-training<br/>predict the next token"]
+  P --> I["Post-training<br/>follow instructions"]
+  I --> W[("Model weights<br/>(fixed numbers)")]
+  W --> R["🧑‍💻 Inference<br/>your prompt → new tokens"]
+```
+
+-   For computational social science: **annotate** and **classify**
+    text, **extract** information, summarise, translate, write code...
+    and **call tools**
+
+## From text to tokens {.smaller}
+
+-   LLMs do not read words; they read **tokens**: frequent words,
+    pieces of words, punctuation, spaces
+    -   in English, one token is roughly ¾ of a word on average
+-   Every model has a **vocabulary** of tokens (tens of thousands) and a
+    **context window**: the maximum number of tokens it can read at
+    once (your prompt + its answer)
+-   Tokens are also the unit of **cost and speed**: Ollama reports
+    `prompt_eval_count` (tokens read) and `eval_count` (tokens written)
+
+| What we send | Tokens read (`prompt_eval_count`) |
+|-------------------------------------------|----------------------|
+| Codebook prompt + one 500-word speech | about 2,000 |
+| Our codebook and instructions alone | about 1,400 |
+
+-   Small local models have small default context windows: long
+    speeches, long codebooks and many examples compete for space
+
+## Next-token prediction {.smaller}
+
+The model outputs a **probability for every token in its vocabulary**,
+picks one, appends it to the input, and repeats.
+
+![](outputs/fig_next_token.png){fig-align="center" width="95%"}
+
+-   These are real probabilities from `qwen2.5:3b`. Whatever the model
+    "thinks" about housing comes from patterns in its training data:
+    **frames are already inside the model**
+
+## Temperature, sampling and seeds {.smaller}
+
+::: columns
+::: {.column width="55%"}
+-   **Temperature** ($T$) reshapes the distribution:
+    $p_i(T) \propto p_i^{1/T}$
+    -   $T \rightarrow 0$: always the most likely token
+        (near-deterministic)
+    -   $T = 1$: the model's own probabilities
+    -   $T > 1$: flatter, more random, more "creative"
+-   **Seed**: fixes the random draws, so the same request on the same
+    machine gives the same answer
+:::
+
+::: {.column width="45%"}
+::: callout-warning
+## For measurement
+
+-   use $T = 0$ and a fixed seed
+-   record the exact model, version and settings
+-   **store the raw outputs**
+
+Even then, answers can change across hardware, software versions and
+model updates.
+:::
+:::
+:::
+
+## Inference: using a trained model {.smaller}
+
+-   **Training** estimates billions of parameters (weights): expensive,
+    done by AI labs
+-   **Inference** runs the fixed weights on your input: this is what we
+    do today
+-   Nothing is learned from your prompt: the weights do not change
+-   The model only "remembers" what is in the **context window**
+    -   LLM APIs are **stateless**: every request re-sends the whole
+        conversation
+
+``` r
+messages <- list(
+  list(role = "system",    content = "You are an expert political scientist..."),
+  list(role = "user",      content = "Speech: ..."),       # first question
+  list(role = "assistant", content = "{\"frame\": ...}"),  # first answer
+  list(role = "user",      content = "Speech: ...")        # next question
+)
+```
+
+## Open-weight vs proprietary models {.smaller}
+
+|  | **Open-weight** | **Proprietary** |
+|-------------------|------------------------------------------|---------------------------------|
+| Examples | Llama, Qwen, Gemma, Mistral, OLMo | GPT, Claude, Gemini |
+| Weights | downloadable; run them yourself | secret; app or paid API |
+| Cost | free to run (your hardware) | pay per token |
+| Reproducibility | pin the exact model file, re-run later | vendors update, retire models |
+| Privacy | data can stay on your machine | data go to the company |
+| Capability | small models are clearly weaker | usually the most capable |
+
+-   **Open-weight ≠ open-source**: training data and code are rarely
+    released (OLMo is an exception)
+-   **Check the licence**: `qwen2.5:1.5b` Apache 2.0; `qwen2.5:3b` *Qwen
+    Research Licence*; `gemma3:4b` *Gemma Terms of Use*
+
+## Local vs hosted inference {.smaller}
+
+::: columns
+::: {.column width="50%"}
+**Local** (Ollama, LM Studio, llama.cpp)
+
+-   runs on your laptop, free, offline
+-   data never leave your machine
+-   limited by memory: 1--4 billion parameter models (1--3 GB) run on
+    most laptops, slowly on a CPU
+:::
+
+::: {.column width="50%"}
+**Hosted open-weight** (Hugging Face Inference Providers, Groq,
+OpenRouter, ...)
+
+-   bigger and faster models
+-   needs an account and an **API key**
+-   free tiers are limited and change often
+-   your data leave your machine
+:::
+:::
+
+The request has the same shape everywhere: HTTP POST with JSON in, JSON
+out (Week 9!).
+
+``` r
+# Store keys in ~/.Renviron (usethis::edit_r_environ()), NEVER in a script:
+# HUGGINGFACE_API_KEY=hf_xxxxxxxx
+Sys.getenv("HUGGINGFACE_API_KEY") != ""   # check it is set without printing it
+```
+
+# LLMs as Measurement Instruments
+
+## Running example: the housing crisis {.smaller}
+
+-   To **frame** is to "select some aspects of a perceived reality and
+    make them more salient (...) to promote a particular problem
+    definition, causal interpretation, moral evaluation, and/or
+    treatment recommendation" (Entman, 1993: 52)
+-   Housing is one of the most contested policy areas of the 2024
+    Parliament: the 1.5 million homes target, the Planning and
+    Infrastructure Bill, the Renters' Rights Bill, the Social Housing
+    Bill...
+-   Is the crisis about **supply** and planning? **Affordability**?
+    **Social housing**? **Renters**? **Homelessness**? **Local
+    impact** on communities? **Migration**?
+
+**Research question**: How do British MPs frame the housing crisis in
+parliamentary debates, and does framing differ by party?
+
+**Measurement problem**: thousands of speeches, too many to hand-code.
+Can an LLM code them *validly*?
+
+## The pipeline {.smaller}
+
+```{mermaid}
+%%| fig-width: 11
+flowchart LR
+  A["🏛️ Hansard API<br/>httr2"] --> B["🗂️ Speeches<br/>+ party at the time"]
+  B --> C["📘 Codebook<br/>+ prompt"]
+  C --> D["🤖 Open-weight LLM<br/>Ollama API"]
+  D --> E["🧾 JSON<br/>frame + evidence"]
+  E --> F["✅ Validate<br/>in R"]
+  F --> G["📊 Compare parties<br/>tidyverse, ggplot2"]
+  H["🧑‍⚖️ Human<br/>reference labels"] --> I["📏 Evaluate<br/>F1, κ, confusion"]
+  F --> I
+```
+
+1.  Retrieve parliamentary contributions (Hansard API)
+2.  Write a **codebook** for housing-policy frames
+3.  Classify one speech with an open-weight LLM through an API
+4.  Return **structured output**: the label + supporting evidence
+5.  Automate across many speeches with functions and `purrr`
+6.  Compare framing across parties, then **evaluate** against human
+    labels
+7.  Build a small **AI agent** that calls predefined R functions
+
+## Step 1: from `httr` to `httr2` {.smaller}
+
+`httr2` is the modern successor of the `httr` package from Week 9:
+
+| Week 9 (`httr`) | This week (`httr2`) |
+|------------------------------------|------------------------------------|
+| `GET(url, query = list(...))` | `request(url) |> req_url_query(...) |> req_perform()` |
+| `fromJSON(content(resp, "text"))` | `resp_body_json(resp)` |
+| `Sys.sleep()` in a loop | `req_throttle()` |
+| retry by hand | `req_retry()` |
+
+-   A request is an **object** you build step by step with `|>`, and
+    only send with `req_perform()`
+-   The same pattern works for **every** web API today: Hansard,
+    the Members API **and** the LLM
+
+## Step 1: the Hansard API with `httr2` {.smaller}
+
+``` r
+library(httr2)
+
+req <- request("https://hansard-api.parliament.uk") |>
+  req_url_path_append("search", "contributions", "Spoken.json") |>
+  req_url_query(
+    "queryParameters.searchTerm" = "housing",
+    "queryParameters.house"      = "Commons",
+    "queryParameters.startDate"  = "2024-07-09",
+    "queryParameters.endDate"    = "2026-11-30",
+    "queryParameters.take"       = 100,
+    "queryParameters.skip"       = 0
+  ) |>
+  req_throttle(capacity = 30, fill_time_s = 60) |>  # be polite: <= 30 requests a minute
+  req_retry(max_tries = 3)
+
+page <- req |> req_perform() |> resp_body_json()
+page$TotalResultCount        # how many results, so how many pages of 100
+```
+
+-   Find the parameters in the API's documentation:
+    <https://hansard-api.parliament.uk/swagger/ui/index>
+
+## Step 1: paging, cleaning, party {.smaller}
+
+``` r
+# All pages: one request per 100 results (Week 4: map + list_rbind)
+raw <- get_hansard_contributions("housing", "2024-07-09", "2026-11-30")
+
+# Party ON THE DAY OF THE SPEECH from a second API (MPs do switch party!)
+bio <- request("https://members-api.parliament.uk") |>
+  req_url_path_append("api", "Members", 4520, "Biography") |>
+  req_perform() |> resp_body_json()
+bio$value$partyAffiliations
+```
+
+Decisions you must **write down** (they shape the measurement):
+
+-   8,640 Commons contributions mention "housing"; we keep the **2,598**
+    made in debates *about* housing (debate titles)
+-   remove the HTML that Hansard embeds (`<span class="column-number">`)
+    and contributions containing **other speakers' words** (witnesses)
+-   40--600 words (a frame must be possible; the prompt must fit the
+    context window)
+-   **stratified sample**: up to 50 speeches per party (263 in total)
+-   every response is **cached** in `data/api_cache/`: re-run offline,
+    reproduce exactly
+
+## Who says "housing crisis"? {.smaller}
+
+![](outputs/fig_phrase_by_party.png){fig-align="center" width="85%"}
+
+-   Labour, Green and smaller-party MPs say "housing crisis" in 13--17%
+    of their contributions; Conservatives in 2%; Reform UK never
+-   Searching for the phrase would have **selected on the frame
+    itself** and almost removed two parties from the data
+-   Query design is a measurement decision: **search terms are not
+    neutral**
+
+## Step 2: a codebook {.smaller}
+
+A **codebook** turns a concept into rules that different coders apply
+in the same way. Halterman and Keith (2026) propose a format that works for
+humans *and* LLMs:
+
+``` text
+Label: local_impact
+Definition: Housing development is framed as a threat or burden to local
+  communities, places or the environment.
+Clarification: Includes pressure on local infrastructure (GP surgeries, schools,
+  roads, water and sewage), loss of green belt, farmland or countryside, ...
+Negative clarification: If infrastructure is mentioned as something that must be
+  delivered so that more homes can be built, and the speaker supports building
+  more, use supply_planning.
+Positive example: "These top-down targets will concrete over our countryside
+  while our roads and surgeries are already at breaking point."
+Negative example: "New towns will be built with the schools, transport and GP
+  surgeries that they need from day one."
+```
+
+-   **Negative clarifications** and **negative examples** draw the
+    boundaries between neighbouring categories
+-   The codebook is stored as a CSV file (`data/codebook.csv`): the
+    prompt is *generated* from it, so humans and the LLM read the same
+    rules
+
+## Our eight housing frames {.smaller}
+
+::: {style="font-size: 0.62em;"}
+{{< include outputs/tab_codebook.md >}}
+:::
+
+One label per speech: the **primary** frame, i.e. the problem definition
+or solution the speaker emphasises most.
+
+# Talking to LLMs from R
+
+## Setting up Ollama {.smaller}
+
+1.  Install Ollama from <https://ollama.com> (free; macOS, Windows,
+    Linux)
+2.  Download a model once, in the **terminal**:
+
+``` bash
+ollama pull qwen2.5:3b     # about 2 GB
+ollama list                # which models do I have?
+ollama run qwen2.5:3b      # chat in the terminal (type /bye to quit)
+```
+
+3.  Ollama now serves a **REST API** on your own computer:
+    `http://localhost:11434`
+
+| Endpoint | What it does |
+|-------------------------------------|------------------------------|
+| `POST /api/chat` | send messages, get the next message |
+| `POST /api/generate` | continue a piece of text |
+| `GET /api/tags` | list installed models |
+
+::: {.callout-tip appearance="simple"}
+No Ollama? Everything today also runs from **cached responses**:
+`options(w10.mode = "cache")`.
+:::
+
+## Your first request {.smaller}
+
+``` r
+library(httr2)
+
+resp <- request("http://localhost:11434") |>
+  req_url_path_append("api", "chat") |>
+  req_body_json(list(
+    model    = "qwen2.5:3b",
+    messages = list(list(
+      role = "user",
+      content = "In one sentence: what is a frame in political communication?"
+    )),
+    stream   = FALSE,
+    options  = list(temperature = 0, seed = 42)
+  )) |>
+  req_perform() |>
+  resp_body_json()
+
+resp$message$content
+```
+
+{{< include outputs/out_first_answer.md >}}
+
+Same pattern as Week 9: **build a request → perform it → parse the
+JSON**. The response also contains `eval_count`, `total_duration`, ...
+
+## Prompt engineering for measurement {.smaller}
+
+A prompt is a list of **messages**: `system` (role, rules, codebook),
+`user` (the text to code), `assistant` (earlier answers).
+
+-   **Be specific**: one label from a *closed* list, with definitions
+    and exclusions
+-   **Separate instructions from data** (`"""` delimiters around the
+    speech)
+-   **Ask for evidence**: a verbatim quotation that a human can check
+-   **Do not leak the comparison variable**: the model never sees the
+    MP's name or party
+-   **Fix and version the prompt**: a changed prompt is a changed
+    instrument
+
+| Design | What the model gets |
+|--------------------------|----------------------------------------|
+| **Zero-shot, labels only** | instructions + list of labels |
+| **Zero-shot + codebook** | instructions + full codebook |
+| **Few-shot + codebook** | codebook + annotated examples as earlier conversation turns |
+
+## Zero-shot and few-shot in code {.smaller}
+
+``` r
+codebook <- read_csv("data/codebook.csv")
+examples <- read_csv("data/fewshot_examples.csv")   # coded by humans, NOT in the test set
+
+system_prompt <- system_prompt_codebook(codebook)    # built from the CSV
+
+# zero-shot: system + speech
+messages_zs <- list(
+  list(role = "system", content = system_prompt),
+  list(role = "user",   content = user_prompt(speech))
+)
+
+# few-shot: system + (example speech, correct answer) pairs + speech
+messages_fs <- c(
+  list(list(role = "system", content = system_prompt)),
+  fewshot_messages(examples),                         # user/assistant pairs
+  list(list(role = "user", content = user_prompt(speech)))
+)
+```
+
+-   Few-shot examples show the model *how* the codebook is applied, at
+    the cost of a longer prompt (more tokens, slower)
+-   Examples must come from **outside** the evaluation data (otherwise:
+    leakage)
+
+## Steps 3--4: a JSON schema {.smaller}
+
+Free text is hard to analyse. Ollama can force the answer to follow a
+**JSON schema**:
+
+``` r
+frame_schema <- list(
+  type = "object",
+  properties = list(
+    frame    = list(type = "string", enum = as.list(codebook$label)),
+    evidence = list(type = "string")
+  ),
+  required = list("frame", "evidence")
+)
+
+rec <- ollama_chat(messages_zs, model = "qwen2.5:3b", format = frame_schema,
+                   temperature = 0, seed = 42)
+rec$message$content
+```
+
+-   `enum` restricts `frame` to the eight codebook labels; `required`
+    makes both fields compulsory
+-   Ollama constrains the output token by token to fit the schema: 526
+    of our 526 annotations were valid JSON
+
+## Steps 3--4: the answer {.smaller}
+
+::: columns
+::: {.column width="54%"}
+::: {style="font-size: 0.8em;"}
+{{< include outputs/out_example_speech.md >}}
+:::
+:::
+
+::: {.column width="46%"}
+{{< include outputs/out_raw_json.md >}}
+
+-   One label, plus **evidence** a human can check against the speech
+:::
+:::
+
+## Never trust, always validate {.smaller}
+
+The answer is a *measurement*. Before using it, check it **in R**:
+
+``` r
+parsed <- jsonlite::fromJSON(rec$message$content)
+
+tibble(
+  frame             = parsed$frame,
+  valid_json        = !is.null(parsed),                     # could we parse it?
+  valid_label       = parsed$frame %in% codebook$label,     # is it a codebook label?
+  evidence_verbatim = str_detect(normalise_text(speech),    # does the quote exist?
+                                 fixed(normalise_text(parsed$evidence)))
+)
+```
+
+::: {style="font-size: 0.7em;"}
+{{< include outputs/tab_one_classification.md >}}
+:::
+
+-   A JSON schema guarantees the **format**, not the **content**
+-   LLMs can paraphrase or invent "quotations": `evidence_verbatim`
+    catches this, and the evidence lets a human audit every label
+
+## The same with `ellmer` {.smaller}
+
+[`ellmer`](https://ellmer.tidyverse.org) (tidyverse) wraps all of this
+for many providers:
+
+``` r
+library(ellmer)
+
+chat <- chat_ollama(
+  model = "qwen2.5:3b",
+  system_prompt = system_prompt,
+  params = params(temperature = 0, seed = 42)
+)
+
+frame_type <- type_object(
+  frame    = type_enum(codebook$label, "The primary housing frame of the speech"),
+  evidence = type_string("A short verbatim quotation from the speech")
+)
+
+chat$chat_structured(user_prompt(speech), type = frame_type)
+
+# many speeches at once (returns a data frame)
+parallel_chat_structured(chat, as.list(user_prompt(speeches$text)), type = frame_type)
+```
+
+-   Hosted open-weight models use the same code: `chat_huggingface()`,
+    `chat_groq()`, `chat_openrouter()` (keys read from `.Renviron`)
+-   Today we mostly use `httr2` because it shows **exactly** what is
+    sent and received (and lets us cache every answer)
+
+## Step 5: automate with `purrr` {.smaller}
+
+``` r
+classify_speech <- function(text, id, codebook, condition = "zs_codebook", ...) {
+  # build messages -> call the API (cached) -> parse -> validate -> one tibble row
+}
+
+annotations <- map2(speeches$text, speeches$id,
+                    \(txt, id) classify_speech(txt, id, codebook),
+                    .progress = TRUE) |>
+  list_rbind()
+```
+
+Quality checks **before** any analysis (263 speeches, `qwen2.5:3b`):
+
+::: {style="font-size: 0.75em;"}
+{{< include outputs/tab_quality.md >}}
+:::
+
+-   One function + `purrr::map` = a **reproducible annotation pipeline**
+    (Week 4 again!)
+-   Every raw answer is stored in `data/llm_cache.jsonl`: re-running the
+    script replays the cache instead of calling the model
+
+## Step 6: compare parties {.smaller}
+
+![](outputs/fig_frames_by_party.png){fig-align="center" width="88%"}
+
+-   At face value: **`supply_planning` dominates for every party**;
+    Greens stress affordability, Reform UK local impact (13 speeches)
+-   The LLM produced the labels; shares, intervals and tests are
+    **computed in R**. But is it the MPs, or the instrument?
+
+## Same speeches, same model, different prompt {.smaller}
+
+![](outputs/fig_frames_by_condition.png){fig-align="center" width="90%"}
+
+-   The two prompts agree on only **71%** of the 263 speeches; with
+    examples, Green speeches coded `supply_planning` jump from 38% to 62%
+-   If a substantive conclusion changes with the prompt, the prompt is
+    part of your **measurement model**: report it, justify it, and test
+    robustness
+
+# Does It Measure What We Think It Measures?
+
+## Gilardi, Alizadeh and Kubli (2023) {.smaller}
+
+**ChatGPT outperforms crowd workers for text-annotation tasks** (PNAS)
+
+-   6,183 tweets and news articles; tasks: relevance, stance, topics,
+    **frame detection**
+-   Zero-shot ChatGPT accuracy exceeded crowd workers (MTurk) by about
+    **25 percentage points** on average
+-   ChatGPT's intercoder agreement exceeded that of crowd workers *and*
+    trained annotators
+-   Less than \$0.003 per annotation: about **30 times cheaper** than
+    MTurk
+
+Questions to ask:
+
+-   The benchmark was **trained human annotators**: how good were they?
+-   Proprietary model: the vendor can change or retire it; can the
+    study be replicated exactly?
+-   Accuracy against a benchmark is not the end of the story (see
+    below)
+
+## Halterman and Keith (2026) {.smaller}
+
+**Codebook LLMs: Evaluating LLMs as measurement tools for political
+science concepts** (Political Analysis)
+
+-   Do LLMs follow a codebook's **operational definitions**, or the
+    everyday meaning of the label?
+-   Three real political science codebooks with human labels: protests
+    (Crowd Counting Consortium), political violence in Pakistan (BFRS),
+    party manifestos (Manifesto Project)
+-   A five-stage framework: (0) prepare the codebook, (1) label-free
+    behavioural tests, (2) zero-shot evaluation with labels, (3) error
+    analysis, (4) supervised fine-tuning
+-   Open-weight 7--12B models, zero-shot: weighted F1 as low as **0.21**
+    (Manifestos) and at most around **0.65**; models are sensitive to
+    the order of categories and lean on label names; fine-tuning helped
+    (e.g. 0.53 → 0.82 on BFRS)[^1]
+-   The data are on Harvard Dataverse in **encrypted** form, so that
+    they do not leak into future LLM training data
+
+[^1]: Figures from the arXiv v2 preprint (2407.10747).
+
+## Our benchmark: four designs {.smaller}
+
+-   **40 speeches**, stratified by party, with **human reference
+    labels** assigned with the codebook
+-   Few-shot examples come from **outside** the 263 sampled speeches
+
+| Design | Model | Prompt |
+|-------------------------|---------------|-----------------------------|
+| A. Zero-shot, labels only | `qwen2.5:3b` | labels, no definitions |
+| B. Zero-shot + codebook | `qwen2.5:3b` | full codebook |
+| C. Few-shot + codebook | `qwen2.5:3b` | codebook + 8 coded examples |
+| D. Different models | `qwen2.5:1.5b`, `gemma3:4b` | as B |
+| E. Repeated runs | `qwen2.5:3b` | as B, 3 runs at $T = 0$ and $T = 0.8$ |
+
+## Metrics refresher {.smaller}
+
+::: columns
+::: {.column width="45%"}
+For one category (e.g. `homelessness`):
+
+|  | Human: yes | Human: no |
+|------------|------------|------------|
+| **LLM: yes** | TP | FP |
+| **LLM: no** | FN | TN |
+:::
+
+::: {.column width="55%"}
+-   **Precision** = TP / (TP + FP): when the LLM says "homelessness",
+    how often is it right?
+-   **Recall** = TP / (TP + FN): of the true homelessness speeches, how
+    many did it find?
+-   **F1** = 2 · precision · recall / (precision + recall)
+:::
+:::
+
+-   **Accuracy**: share of all speeches labelled correctly
+-   **Macro F1**: average F1 over categories, so rare frames count
+    equally
+-   **Confusion matrix**: which categories get confused with which?
+-   **Cohen's / Fleiss' κ**: agreement corrected for chance (between
+    coders, models or runs)
+
+
+## Results: agreement with human labels {.smaller}
+
+Benchmark of 40 speeches with human reference labels (all at $T = 0$):
+
+::: {style="font-size: 0.75em;"}
+{{< include outputs/tab_metrics.md >}}
+:::
+
+-   How much do the codebook and the examples help? Is a bigger model
+    always better? What does "Verbatim evidence" tell you?
+
+## What we found {.smaller}
+
+-   **The codebook matters**: same model, macro F1 from 0.22 to 0.43
+    (how does this compare with Halterman and Keith's findings?)
+-   **Examples did not help here** (0.34): more prompt is not
+    automatically better measurement. Test, do not assume
+-   **The model matters most**: `gemma3:4b` reaches 0.57;
+    `qwen2.5:1.5b` labels 30 of 40 speeches `supply_planning`
+-   **Evidence quality differs**: 80% of `gemma3:4b` quotes are
+    verbatim, against 88--98% for the Qwen models
+-   **Small n**: with 40 speeches, one speech moves accuracy by 2.5
+    points; a frame with 1--2 reference speeches has no meaningful F1
+-   Gilardi et al. used a far larger model (ChatGPT). Small local models
+    are free, private and reproducible, but **weaker**: validate
+    before you trust them
+
+## Confusion matrices {.smaller}
+
+![](outputs/fig_confusion.png){fig-align="center" width="92%"}
+
+-   Errors are **not random**: with the codebook, `qwen2.5:3b` puts
+    many frames into `supply_planning` and never uses `social_housing`
+
+## Reliability: the same answer twice? {.smaller}
+
+::: columns
+::: {.column width="50%"}
+**Repeated runs** (`qwen2.5:3b`, zero-shot + codebook)
+
+::: {style="font-size: 0.75em;"}
+{{< include outputs/tab_repeated_runs.md >}}
+:::
+:::
+
+::: {.column width="50%"}
+**Between models** (same prompt, same speeches)
+
+::: {style="font-size: 0.75em;"}
+{{< include outputs/tab_between_models.md >}}
+:::
+:::
+:::
+
+-   Low temperature makes the instrument **reliable**, but reliability
+    is not validity: a model can be **consistently wrong**
+-   Different models give different labels to the same speech: the
+    choice of model is a **measurement decision**
+
+## Performance ≠ valid measurement {.smaller}
+
+Checks on the instrument behind Step 6 (`qwen2.5:3b`, zero-shot +
+codebook):
+
+::: columns
+::: {.column width="42%"}
+**Do errors differ by party?**
+
+::: {style="font-size: 0.7em;"}
+{{< include outputs/tab_accuracy_by_party.md >}}
+:::
+:::
+
+::: {.column width="58%"}
+**Does the LLM reproduce the distribution?**
+
+::: {style="font-size: 0.7em;"}
+{{< include outputs/tab_distribution.md >}}
+:::
+:::
+:::
+
+-   **Differential measurement error**: accuracy is 0.71 for Labour and
+    Conservative speeches but 0.29 for Green and Lib Dem ones (7 each)
+-   **Aggregate bias**: 45% `supply_planning` against 18% in the human
+    labels. Part of Step 6's headline is **the instrument, not the MPs**
+
+## Validity is more than a high F1 {.smaller}
+
+-   **Content validity**: does the codebook cover the concept? (Our
+    data contain frames it misses, e.g. antisocial behaviour in social
+    housing, cold homes)
+-   **Benchmark quality**: how much do *humans* agree with each other?
+    A model cannot be more valid than its reference labels
+-   **Construct validity**: do the measured frames relate to other
+    variables as theory predicts (e.g. government vs opposition)?
+-   **Robustness**: prompt wording, label order, label names, model,
+    temperature
+-   **Contamination**: has the model seen the data (or the labels)
+    during training?
+-   **Small n**: 40 speeches give very uncertain estimates of F1
+
+::: callout-important
+## Rule of thumb
+
+Treat an LLM like a new research assistant: train it with a codebook,
+test it on a human-coded sample, inspect its errors, and keep checking
+it. Report all of this.
+:::
+
+# From LLMs to AI Agents
+
+## LLM call, workflow, agent {.smaller}
+
+::: columns
+::: {.column width="25%"}
+**1. LLM call**
+
+```{mermaid}
+flowchart TB
+  a1["Input"] --> a2["LLM"] --> a3["Output"]
+```
+:::
+
+::: {.column width="30%"}
+**2. Workflow**: *we* fix steps
+
+```{mermaid}
+flowchart TB
+  b1["Collect"] --> b2["LLM annotates"] --> b3["Validate + analyse in R"]
+```
+:::
+
+::: {.column width="45%"}
+**3. Agent**: the LLM picks the next step
+
+```{mermaid}
+flowchart TB
+  c1["Task"] --> c2{"LLM"}
+  c2 -- "tool call" --> c3["R tool"]
+  c3 -- "result" --> c2
+  c2 -- "done" --> c4["Answer"]
+```
+:::
+:::
+
+-   Steps 1--6 were a **workflow**: the LLM is one step in *our* pipeline
+-   An **agent** is an LLM in a loop that **chooses actions** until done
+-   Prefer the simplest design that works: workflows are easier to test
+
+## Tool calling: how it works {.smaller}
+
+::: columns
+::: {.column width="64%"}
+```{mermaid}
+%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+  participant U as Researcher
+  participant R as R (agent loop)
+  participant L as LLM (Ollama)
+  participant T as R functions
+  U->>R: task
+  R->>L: messages + tool descriptions
+  L-->>R: tool call: search_hansard({...})
+  R->>R: validate the arguments
+  R->>T: run search_hansard()
+  T-->>R: JSON summary
+  R->>L: tool result
+  Note over R,L: ... repeat, at most 8 steps ...
+  L-->>R: final answer (no tool call)
+  R->>U: answer + audit log
+```
+:::
+
+::: {.column width="36%"}
+-   The model **never runs code**
+-   It only *asks* for a tool by name, with JSON arguments
+-   **Your R code decides** whether and how to run it: checks the
+    arguments, runs the function, returns a short JSON result
+-   The loop stops when the model answers without a tool call, or after
+    a fixed number of steps
+:::
+:::
+
+## Describing a tool to the model {.smaller}
+
+A tool is an ordinary R function plus a **description** and a **JSON
+schema** for its arguments:
+
+``` r
+summarise_frames <- function(by = "party") {
+  ws$annotations |>                         # data stay in R, not in the prompt
+    count(party, frame) |>
+    group_by(party) |>
+    mutate(share = round(n / sum(n), 2)) |>
+    jsonlite::toJSON()                      # the model only sees this summary
+}
+
+tools <- list(list(
+  type = "function",
+  `function` = list(
+    name = "summarise_frames",
+    description = "Count classified speeches by frame, by party or overall. Computed in R.",
+    parameters = list(
+      type = "object",
+      properties = list(by = list(type = "string", enum = list("party", "overall"))),
+      required = list("by")
+    )
+  )
+))
+
+rec <- ollama_chat(messages, tools = tools)
+rec$message$tool_calls      # what the model wants us to run
+```
+
+## What a small model actually did {.smaller}
+
+While testing, `qwen2.5:3b` was asked which party used a frame most
+often. It replied:
+
+``` json
+{"name": "summarise_frames", "arguments": {"by": "party", "frame": "economic"}}
+```
+
+There is no `frame` argument, and no "economic" frame (response simplified). **Validation in R
+catches this before anything runs**:
+
+::: {style="font-size: 0.75em;"}
+{{< include outputs/tab_guardrails.md >}}
+:::
+
+-   The error message goes back to the model, which can try again
+    (within the step limit)
+
+## The agent loop in R {.smaller}
+
+``` r
+run_agent <- function(task, tools, max_steps = 8) {
+  messages <- list(system_message, list(role = "user", content = task))
+  for (step in seq_len(max_steps)) {                       # 1. hard step limit
+    msg   <- ollama_chat(messages, tools = tool_schemas(tools))$message
+    calls <- msg$tool_calls
+    messages <- c(messages, list(msg))
+    if (length(calls) == 0) return(msg$content)            # no tool call = final answer
+    for (call in calls) {
+      name <- call$`function`$name
+      args <- call$`function`$arguments
+      problems <- validate_call(name, args, tools)         # 2. whitelist + argument checks
+      result <- if (length(problems) > 0) {
+        paste("ERROR: call rejected:", problems)
+      } else {
+        do.call(tools[[name]]$fun, args)                   # 3. run a predefined R function
+      }
+      log_step(step, name, args, problems, result)         # 4. audit trail
+      messages <- c(messages, list(list(role = "tool", tool_name = name, content = result)))
+    }
+  }
+}
+```
+
+Four tools: `search_hansard()`, `classify_frames()`,
+`summarise_frames()`, `compare_frame_by_party()` (Fisher's exact test
+in R).
+
+## Running the agent: the audit log {.smaller}
+
+**Task**: *"Collect up to 30 House of Commons speeches that mention
+'housing crisis' between 2025-01-01 and 2025-06-30, classify how they
+frame housing, and tell me whether Labour MPs use the supply_planning
+frame more often than Liberal Democrat MPs."*
+
+::: {style="font-size: 0.65em;"}
+{{< include outputs/tab_agent_log.md >}}
+:::
+
+## What the audit log reveals {.smaller}
+
+**The agent's answer** (check every number against the log!):
+
+::: {style="font-size: 0.8em;"}
+{{< include outputs/out_agent_answer.md >}}
+:::
+
+-   In step 1 the model asked for **all three tools at once**, before
+    seeing any result. It worked only because R ran them in order
+-   "Up to 30 speeches" returned the **first 30 by date**: all from
+    January 2025, not the whole half-year. A sampling decision hidden
+    inside a tool, visible only in the log
+-   13 Labour against 3 Liberal Democrat speeches: the comparison is
+    uninformative (p = 1). The agent noted the small sample, yet still
+    answered a question the data cannot answer
+-   The numbers in the answer are correct because **R computed them**;
+    the judgement about what they mean is still **yours**
+
+## Agents with `ellmer` {.smaller}
+
+`ellmer` runs the loop for you; you keep control with callbacks:
+
+``` r
+chat <- chat_ollama(model = "qwen2.5:3b", system_prompt = agent_system_prompt,
+                    params = params(temperature = 0, seed = 42))
+
+chat$register_tool(tool(
+  summarise_frames,
+  name = "summarise_frames",
+  description = "Count classified speeches by frame, by party or overall.",
+  arguments = list(by = type_enum(c("party", "overall"), "Grouping"))
+))
+
+n_calls <- 0
+chat$on_tool_request(function(request) {          # runs BEFORE every tool call
+  n_calls <<- n_calls + 1
+  problems <- validate_call(request@name, request@arguments, agent_tools)
+  if (n_calls > 8) tool_reject("Step limit reached.")
+  if (length(problems) > 0) tool_reject(paste(problems, collapse = "; "))
+})
+
+chat$chat(task)
+```
+
+-   Since `ellmer` 0.5.0, tool functions should return **text or JSON**
+    (`jsonlite::toJSON()`), not data frames
+
+## Design principles for research agents {.smaller}
+
+| Principle | In our agent |
+|-----------------------------|----------------------------------------------------------|
+| **Restricted tools** | four predefined R functions; no code, file or shell access |
+| **Validated arguments** | types, ranges, dates, allowed values; nothing unexpected |
+| **Limited iterations** | at most 8 steps and 30 speeches per call |
+| **Statistics in R** | counts, shares and tests come from R, not from the LLM |
+| **Auditable record** | every step, argument and result is logged and saved |
+| **Reproducible** | $T = 0$, fixed seed, every model response cached |
+| **Human in the loop** | the researcher checks the log and the answer |
+
+-   Agents are attractive for **orchestration** (which data, which
+    analysis), but they add a new source of variation: the model's
+    choices
+
+# Responsible Use
+
+## Reproducibility checklist {.smaller}
+
+-   [ ] Model name **and version** (e.g. `qwen2.5:3b`, Ollama digest),
+    software versions (`sessionInfo()`, Ollama)
+-   [ ] Exact prompts and codebook (in your repository, versioned with
+    Git)
+-   [ ] Settings: temperature, seed, context length, number of examples
+-   [ ] **Raw responses stored** (cache), not just the final labels
+-   [ ] Sampling decisions and data cleaning written down
+-   [ ] Validation against human labels, with the metrics and the
+    confusion matrix
+-   [ ] Robustness checks: other prompts, other models, repeated runs
+-   [ ] Credentials in `.Renviron`, never in code, never on GitHub
+
+::: {.callout-tip appearance="simple"}
+Open-weight models you can download make exact re-runs possible years
+later. A proprietary model behind an API may not exist next year.
+:::
+
+## Bias, ethics and research integrity {.smaller}
+
+-   **Training data bias**: models absorb the frames of their training
+    data, including politically motivated content (Waight et al., 2026)
+-   **Stereotypes**: models may associate parties or groups with
+    positions; never put the comparison variable (party) in the prompt
+-   **Data protection**: Hansard is public, but interviews, surveys and
+    social media data may contain personal data. Do not send them to a
+    hosted API without a legal basis and ethics approval; local models
+    keep data on your machine
+-   **Terms and licences**: APIs (Hansard: Open Parliament Licence) and
+    models (research-only licences) have conditions
+-   **Transparency**: report how AI was used; follow the module's
+    AI-use policy for assessments
+-   **Costs**: energy use, and hosted services that change or disappear
+
+## Discussion questions {.smaller}
+
+1.  Gilardi et al. compare ChatGPT with crowd workers and trained
+    annotators. Who should be the "gold standard" for a concept like a
+    *frame*?
+2.  Our model was never told the speaker's party. Can party still
+    influence its labels?
+3.  If an LLM reaches a macro F1 of 0.6, would you use it to compare
+    parties? What would you need to know first?
+4.  When is an **agent** better than a fixed **workflow** for social
+    science research? When is it worse?
+5.  Halterman and Keith encrypt their data to avoid training-data
+    contamination. Why does contamination matter for measurement?
+6.  What should a methods section report about LLM-based annotation?
+
+## Lab and further materials {.smaller}
+
+💻 **Lab**: [Week 10 practical](lab10.qmd): run the pipeline
+(offline or with Ollama), hand-code speeches, evaluate the LLM, break
+the agent.
+
+**Required readings**:
+
+-   [Gilardi, Alizadeh & Kubli (2023), *PNAS*
+    120(30)](https://doi.org/10.1073/pnas.2305016120)
+-   [Halterman & Keith (2026), *Political Analysis*
+    34(2)](https://doi.org/10.1017/pan.2025.10017)
+
+**Further readings and documentation**:
+
+-   [Ziems et al. (2024), *Computational Linguistics*
+    50(1)](https://doi.org/10.1162/coli_a_00502)
+-   [Waight et al. (2026), *Nature*
+    655](https://doi.org/10.1038/s41586-026-10506-7)
+-   [`ellmer`](https://ellmer.tidyverse.org) ·
+    [`httr2`](https://httr2.r-lib.org) · [Ollama API
+    docs](https://docs.ollama.com/api) · [Hansard
+    API](https://hansard-api.parliament.uk/swagger/ui/index)
+
+## References {.smaller}
+
+::: {style="font-size: 85%;"}
+-   Entman, R. M. (1993). Framing: Toward clarification of a fractured
+    paradigm. *Journal of Communication*, 43(4), 51--58.
+    <https://doi.org/10.1111/j.1460-2466.1993.tb01304.x>
+-   Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms
+    crowd workers for text-annotation tasks. *Proceedings of the
+    National Academy of Sciences*, 120(30), e2305016120.
+    <https://doi.org/10.1073/pnas.2305016120>
+-   Halterman, A., & Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs
+    as measurement tools for political science concepts. *Political
+    Analysis*, 34(2), 188--204. <https://doi.org/10.1017/pan.2025.10017>
+-   Waight, H., Yang, E., Yuan, Y., Messing, S., Roberts, M. E.,
+    Stewart, B. M., & Tucker, J. A. (2026). State media control
+    influences large language models. *Nature*, 655, 685--693.
+    <https://doi.org/10.1038/s41586-026-10506-7>
+-   Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D.
+    (2024). Can large language models transform computational social
+    science? *Computational Linguistics*, 50(1), 237--291.
+    <https://doi.org/10.1162/coli_a_00502>
+
+:::

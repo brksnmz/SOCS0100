@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Dr Burak Sonmez">
+
+<title>Computational Social Science 2026/27 - 💻 Week 10 Lab -&gt;&gt;LLMs as Measurement Instruments and a First AI Agent</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../2026/weeks/week10/page10.html" rel="prev">
+<link href="../../../figures/icons/course_favicon.png" rel="icon" type="image/png">
+<script src="../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../../css/custom_style.css">
+<link rel="stylesheet" href="../../../css/syllabus.css">
+<meta property="og:title" content="Computational Social Science 2026/27 - 💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent">
+<meta property="og:description" content="">
+<meta property="og:image" content="outputs/fig_phrase_by_party.png">
+<meta property="og:site-name" content="Computational Social Science 2026/27">
+<meta name="twitter:title" content="Computational Social Science 2026/27 - 💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="outputs/fig_phrase_by_party.png">
+<meta name="twitter:creator" content="@socioburak">
+<meta name="twitter:site" content="\@socioburak">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Computational Social Science 2026/27</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools ms-auto">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../2026/weeks/week01/page.html">🗓️ Weeks</a></li><li class="breadcrumb-item"><a href="../../../2026/weeks/week10/page10.html">Week 10</a></li><li class="breadcrumb-item"><a href="../../../2026/weeks/week10/lab10.html">💻 Lab Materials</a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">📓 Syllabus</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/syllabus/rsyllabus/syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📓 Syllabus</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text">📟 R Workshop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/workshop/rworkshop/page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📟 R Workshop Slides</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text">🗓️ Weeks</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week01/page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 01</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week01/page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week02/page2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 02</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week02/page2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week03/page3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 03</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week03/page3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week04/page4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 04</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week04/page4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week05/page5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 05</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week05/page5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week06/page6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 06</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week06/page6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week07/page7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 07</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week07/page7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week08/page8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 08</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week08/page8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week09/page9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 09</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week09/page9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../2026/weeks/week10/page10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 10</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week10/page10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👨‍🏫 Lecture Material</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../2026/weeks/week10/lab10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">💻 Lab Materials</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><div class="quarto-margin-header"><div class="margin-header-item">
+<p><img src="../../../figures/logos/MY_INSTITUTION.jpeg" class="img-fluid"></p>
+</div></div>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#part-0-set-up-15-minutes" id="toc-part-0-set-up-15-minutes" class="nav-link active" data-scroll-target="#part-0-set-up-15-minutes">🧰 Part 0: Set-up (15 minutes)</a>
+  <ul class="collapse">
+  <li><a href="#get-the-materials" id="toc-get-the-materials" class="nav-link" data-scroll-target="#get-the-materials">0.1 Get the materials</a></li>
+  <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">0.2 Packages</a></li>
+  <li><a href="#choose-how-you-will-run-the-llm" id="toc-choose-how-you-will-run-the-llm" class="nav-link" data-scroll-target="#choose-how-you-will-run-the-llm">0.3 Choose how you will run the LLM</a></li>
+  </ul></li>
+  <li><a href="#part-1-collect-speeches-from-the-hansard-api-20-minutes" id="toc-part-1-collect-speeches-from-the-hansard-api-20-minutes" class="nav-link" data-scroll-target="#part-1-collect-speeches-from-the-hansard-api-20-minutes">🏛️ Part 1: Collect speeches from the Hansard API (20 minutes)</a></li>
+  <li><a href="#part-2-the-codebook-and-you-as-a-coder-25-minutes" id="toc-part-2-the-codebook-and-you-as-a-coder-25-minutes" class="nav-link" data-scroll-target="#part-2-the-codebook-and-you-as-a-coder-25-minutes">📘 Part 2: The codebook, and you as a coder (25 minutes)</a></li>
+  <li><a href="#part-3-classify-one-speech-20-minutes" id="toc-part-3-classify-one-speech-20-minutes" class="nav-link" data-scroll-target="#part-3-classify-one-speech-20-minutes">🤖 Part 3: Classify one speech (20 minutes)</a></li>
+  <li><a href="#part-4-automate-the-annotation-15-minutes" id="toc-part-4-automate-the-annotation-15-minutes" class="nav-link" data-scroll-target="#part-4-automate-the-annotation-15-minutes">🔁 Part 4: Automate the annotation (15 minutes)</a></li>
+  <li><a href="#part-5-compare-parties-15-minutes" id="toc-part-5-compare-parties-15-minutes" class="nav-link" data-scroll-target="#part-5-compare-parties-15-minutes">📊 Part 5: Compare parties (15 minutes)</a></li>
+  <li><a href="#part-6-is-the-llm-a-valid-measurement-instrument-40-minutes" id="toc-part-6-is-the-llm-a-valid-measurement-instrument-40-minutes" class="nav-link" data-scroll-target="#part-6-is-the-llm-a-valid-measurement-instrument-40-minutes">📏 Part 6: Is the LLM a valid measurement instrument? (40 minutes)</a>
+  <ul class="collapse">
+  <li><a href="#accuracy-precision-recall-and-f1" id="toc-accuracy-precision-recall-and-f1" class="nav-link" data-scroll-target="#accuracy-precision-recall-and-f1">6.1 Accuracy, precision, recall and F1</a></li>
+  <li><a href="#confusion-matrices" id="toc-confusion-matrices" class="nav-link" data-scroll-target="#confusion-matrices">6.2 Confusion matrices</a></li>
+  <li><a href="#reliability-repeated-runs-and-different-models" id="toc-reliability-repeated-runs-and-different-models" class="nav-link" data-scroll-target="#reliability-repeated-runs-and-different-models">6.3 Reliability: repeated runs and different models</a></li>
+  <li><a href="#from-classification-to-measurement" id="toc-from-classification-to-measurement" class="nav-link" data-scroll-target="#from-classification-to-measurement">6.4 From classification to measurement</a></li>
+  </ul></li>
+  <li><a href="#part-7-inspect-and-break-an-ai-agent-30-minutes" id="toc-part-7-inspect-and-break-an-ai-agent-30-minutes" class="nav-link" data-scroll-target="#part-7-inspect-and-break-an-ai-agent-30-minutes">🕹️ Part 7: Inspect and break an AI agent (30 minutes)</a></li>
+  <li><a href="#discussion-questions" id="toc-discussion-questions" class="nav-link" data-scroll-target="#discussion-questions">🗣️ Discussion questions</a></li>
+  <li><a href="#checklist-for-using-llms-in-your-own-project" id="toc-checklist-for-using-llms-in-your-own-project" class="nav-link" data-scroll-target="#checklist-for-using-llms-in-your-own-project">✅ Checklist for using LLMs in your own project</a></li>
+  <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings">📚 Readings</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">💻 Week 10 Lab -&gt;&gt;LLMs as Measurement Instruments and a First AI Agent</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Dr <a href="#">Burak Sonmez</a> </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>In this practical you will reproduce, step by step, the pipeline from the lecture: <strong>How do British MPs frame the housing crisis in parliamentary debates?</strong> You will collect speeches from the Hansard API, annotate them with a free, open-weight large language model (LLM), compare parties, evaluate the LLM against human reference labels, and inspect (and try to break) a small AI agent.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+🎯 By the end of this lab you should be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>send requests to an open-weight LLM from R (<code>httr2</code>, and optionally <code>ellmer</code>) and obtain <strong>structured JSON output</strong>;</li>
+<li>design zero-shot and few-shot prompts from a <strong>codebook</strong>;</li>
+<li>automate and <strong>validate</strong> LLM annotation with functions and <code>purrr</code>;</li>
+<li>evaluate an LLM as a measurement instrument (accuracy, precision, recall, F1, confusion matrices, agreement across runs);</li>
+<li>explain how a tool-calling <strong>agent</strong> works and why it needs restricted tools, validated arguments, step limits and an audit log.</li>
+</ul>
+</div>
+</div>
+<section id="part-0-set-up-15-minutes" class="level1">
+<h1>🧰 Part 0: Set-up (15 minutes)</h1>
+<section id="get-the-materials" class="level2">
+<h2 class="anchored" data-anchor-id="get-the-materials">0.1 Get the materials</h2>
+<p>Create a new RStudio project (e.g.&nbsp;<code>week10</code>) and run the following code <strong>inside the project</strong> to download the scripts and the data. Alternatively, clone the <a href="https://github.com/brksnmz/SOCS0100">course repository</a> and open the <code>2026/weeks/week10</code> folder.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/brksnmz/SOCS0100/main/2026/weeks/week10/"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste0</span>(<span class="st">"scripts/"</span>, <span class="fu">c</span>(<span class="st">"functions.R"</span>, <span class="st">"01_collect_hansard.R"</span>, <span class="st">"02_classify_one.R"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"03_annotate.R"</span>, <span class="st">"04_compare_parties.R"</span>, <span class="st">"05_evaluate.R"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"06_agent.R"</span>)),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste0</span>(<span class="st">"data/"</span>, <span class="fu">c</span>(<span class="st">"codebook.csv"</span>, <span class="st">"speeches.csv"</span>, <span class="st">"member_affiliations.csv"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"corpus_counts.csv"</span>, <span class="st">"benchmark.csv"</span>, <span class="st">"fewshot_examples.csv"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"llm_cache.jsonl"</span>, <span class="st">"annotations.csv"</span>)),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data/api_cache/lab_files.txt"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>get_file <span class="ot">&lt;-</span> <span class="cf">function</span>(f) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(<span class="fu">dirname</span>(f), <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">download.file</span>(<span class="fu">paste0</span>(base, f), f, <span class="at">mode =</span> <span class="st">"wb"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (f <span class="cf">in</span> files) <span class="fu">get_file</span>(f)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># cached Hansard responses used in Parts 1 and 7, so they also work offline</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (f <span class="cf">in</span> <span class="fu">readLines</span>(<span class="st">"data/api_cache/lab_files.txt"</span>)) <span class="fu">get_file</span>(<span class="fu">paste0</span>(<span class="st">"data/api_cache/"</span>, f))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"outputs"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Your project folder should now look like this:</p>
+<pre class="text"><code>week10/
+├── scripts/   functions.R, 01_collect_hansard.R ... 06_agent.R
+├── data/      codebook.csv, speeches.csv, benchmark.csv, llm_cache.jsonl, ...
+└── outputs/   (figures and tables will be written here)</code></pre>
+</section>
+<section id="packages" class="level2">
+<h2 class="anchored" data-anchor-id="packages">0.2 Packages</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(httr2, jsonlite, tidyverse, openssl, knitr)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># optional: the high-level LLM interface used in the lecture</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("ellmer")</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/functions.R"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="choose-how-you-will-run-the-llm" class="level2">
+<h2 class="anchored" data-anchor-id="choose-how-you-will-run-the-llm">0.3 Choose how you will run the LLM</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" aria-current="page">Option A: offline (cached responses)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Option B: live, with Ollama (recommended)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false">Option C: hosted open-weight model (optional)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Every model response used in this lab has been stored in <code>data/llm_cache.jsonl</code>. With the cache you can run <strong>every script</strong> without Ollama, without internet access and without any API key:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">w10.mode =</span> <span class="st">"cache"</span>)   <span class="co"># never call an API; replay stored answers</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If you change a prompt, the request is new and is not in the cache: you will get an informative error. That is the moment to switch to Option B.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<ol type="1">
+<li>Install <a href="https://ollama.com">Ollama</a> (free) and start it.</li>
+<li>In the <strong>terminal</strong> (not the R console), download the model once (about 2 GB):</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull qwen2.5:3b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ol start="3" type="1">
+<li>In R:</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">w10.mode =</span> <span class="st">"auto"</span>)    <span class="co"># use the cache when possible, otherwise call Ollama</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ollama_chat</span>(<span class="fu">list</span>(<span class="fu">list</span>(<span class="at">role =</span> <span class="st">"user"</span>, <span class="at">content =</span> <span class="st">"Say hello in five words."</span>)))<span class="sc">$</span>message<span class="sc">$</span>content</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Optional models for Part 6: <code>ollama pull qwen2.5:1.5b</code> and <code>ollama pull gemma3:4b</code>.</p>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Some providers serve open-weight models over an API with a free tier (e.g.&nbsp;<a href="https://huggingface.co/docs/inference-providers">Hugging Face Inference Providers</a>, <a href="https://console.groq.com">Groq</a>, <a href="https://openrouter.ai">OpenRouter</a>). Free tiers change often and require an account. Keep the key <strong>out of your code</strong>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">edit_r_environ</span>()     <span class="co"># add a line such as: HUGGINGFACE_API_KEY=hf_xxxxx</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># restart R, then:</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>chat <span class="ot">&lt;-</span> <span class="fu">chat_huggingface</span>(<span class="at">model =</span> <span class="st">"&lt;an open-weight model listed by the provider&gt;"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Never commit <code>.Renviron</code> or paste a key into a script, an issue or a chat. Remember that hosted APIs send your data to a third party.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Troubleshooting Ollama
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>“model runner has unexpectedly stopped”</strong>: the model does not fit into memory (common on 8 GB laptops). Close other programs, use a smaller model (<code>options(w10.model = "qwen2.5:1.5b")</code>), or run on the CPU only with <code>options(w10.ollama_hw = list(num_gpu = 0))</code>.</li>
+<li><strong>Very slow</strong>: a 3B model on a laptop CPU needs roughly 5–20 seconds per speech. Use the cache for long runs.</li>
+<li><strong>Connection refused</strong>: Ollama is not running. Start the app, or run <code>ollama serve</code> in a terminal.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="part-1-collect-speeches-from-the-hansard-api-20-minutes" class="level1">
+<h1>🏛️ Part 1: Collect speeches from the Hansard API (20 minutes)</h1>
+<p>This is Week 9 with the modern <code>httr2</code> package. The Hansard API is free and needs no key, and the responses for the examples below are in your <code>data/api_cache/</code> folder, so they also work offline. To send <em>new</em> requests (Exercise 1), set <code>options(w10.mode = "auto")</code> and make sure you are online. A first request:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>req <span class="ot">&lt;-</span> <span class="fu">hansard_contributions_request</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">term =</span> <span class="st">"</span><span class="sc">\"</span><span class="st">affordable homes</span><span class="sc">\"</span><span class="st">"</span>,      <span class="co"># quotation marks = exact phrase</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">start_date =</span> <span class="st">"2025-01-01"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">end_date =</span> <span class="st">"2025-06-30"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">take =</span> <span class="dv">20</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>req                                   <span class="co"># inspect the request before sending it</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>page <span class="ot">&lt;-</span> <span class="fu">cached_get_json</span>(req)          <span class="co"># sends it (or reads it from the cache)</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>page<span class="sc">$</span>TotalResultCount</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>contributions <span class="ot">&lt;-</span> <span class="fu">parse_contributions</span>(page)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(contributions)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Then add each MP’s party <strong>on the day of the speech</strong> (Members API):</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>affiliations <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="fu">unique</span>(contributions<span class="sc">$</span>member_id), get_member_affiliations) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>contributions <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">party =</span> <span class="fu">map2_chr</span>(member_id, sitting_date,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                          \(id, d) <span class="fu">party_on_date</span>(affiliations, id, d))) <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(party)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The full collection is in <code>scripts/01_collect_hansard.R</code>. It downloads 8,640 contributions (87 requests) and the party histories of about 380 MPs, so we give you the result in <code>data/speeches.csv</code>. Read the script and its <strong>sampling decisions</strong>, then look at the data:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>speeches <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/speeches.csv"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>speeches <span class="sc">|&gt;</span> <span class="fu">count</span>(party)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>speeches <span class="sc">|&gt;</span> <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(text) <span class="sc">|&gt;</span> <span class="fu">str_wrap</span>(<span class="dv">80</span>) <span class="sc">|&gt;</span> <span class="fu">cat</span>(<span class="at">sep =</span> <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="outputs/fig_phrase_by_party.png" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption class="figure-caption">Share of contributions in housing debates that use the phrase “housing crisis”</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+✏️ Exercise 1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Change the search term in the first request. How does <code>TotalResultCount</code> change between <code>affordable homes</code>, <code>"affordable homes"</code> and <code>affordable</code>?</li>
+<li>Why did we not simply collect all speeches that contain the phrase “housing crisis”? Use the figure above in your answer.</li>
+<li><code>01_collect_hansard.R</code> removes contributions that contain <em>other speakers’ words</em>. Find one example in a committee debate and explain why it would bias the measurement.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="part-2-the-codebook-and-you-as-a-coder-25-minutes" class="level1">
+<h1>📘 Part 2: The codebook, and you as a coder (25 minutes)</h1>
+<p>Our codebook follows Halterman and Keith (2026): each frame has a label, a definition, a clarification, a negative clarification, and a positive and a negative example.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>codebook <span class="ot">&lt;-</span> <span class="fu">read_codebook</span>()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>codebook <span class="sc">|&gt;</span> <span class="fu">select</span>(label, definition)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">system_prompt_codebook</span>(codebook))   <span class="co"># this is exactly what the LLM will read</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<table class="table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 21%">
+<col style="width: 69%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Label</th>
+<th style="text-align: left;">Frame</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">supply_planning</td>
+<td style="text-align: left;">Housing supply and planning</td>
+<td style="text-align: left;">The housing crisis is framed as a shortage of homes: too few homes are being built, and the solution is to build more homes, faster.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">affordability</td>
+<td style="text-align: left;">Affordability and cost of housing</td>
+<td style="text-align: left;">The housing crisis is framed as a problem of cost: homes are too expensive for ordinary households to buy or rent.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">social_housing</td>
+<td style="text-align: left;">Social and council housing</td>
+<td style="text-align: left;">The housing crisis is framed as a shortage of social, council or other below-market rented homes provided by councils and housing associations.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">renting_conditions</td>
+<td style="text-align: left;">Renters’ rights and housing conditions</td>
+<td style="text-align: left;">The housing crisis is framed as a problem of insecurity, poor treatment or poor conditions for people living in rented, leasehold or unsafe homes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">homelessness</td>
+<td style="text-align: left;">Homelessness and temporary accommodation</td>
+<td style="text-align: left;">The housing crisis is framed in terms of people without a secure home: homelessness, rough sleeping and temporary accommodation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">local_impact</td>
+<td style="text-align: left;">Local impact, infrastructure and environment</td>
+<td style="text-align: left;">Housing development is framed as a threat or burden to local communities, places or the environment.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">migration_demand</td>
+<td style="text-align: left;">Population and migration</td>
+<td style="text-align: left;">The housing crisis is framed as a problem of demand: population growth or immigration means there are too many people for the available homes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">other</td>
+<td style="text-align: left;">Other or no housing frame</td>
+<td style="text-align: left;">The contribution does not frame the housing crisis in any of the ways above, or mentions housing only in passing.</td>
+</tr>
+</tbody>
+</table>
+<p>Before asking an LLM, code some speeches <strong>yourself</strong>. The benchmark (<code>data/benchmark.csv</code>) contains 40 speeches with reference labels. Do <strong>not</strong> look at the labels yet.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>benchmark <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/benchmark.csv"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>my_sheet <span class="ot">&lt;-</span> benchmark <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id) <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(speeches <span class="sc">|&gt;</span> <span class="fu">select</span>(id, text), <span class="at">by =</span> <span class="st">"id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">my_frame =</span> <span class="cn">NA_character_</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(my_sheet, <span class="st">"data/my_coding.csv"</span>)   <span class="co"># open in Excel/Numbers, fill in my_frame, save</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>my_coding <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/my_coding.csv"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># agreement with your neighbour (swap files) ...</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>neighbour_coding <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/neighbour_coding.csv"</span>)   <span class="co"># your neighbour's my_coding.csv</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cohen_kappa</span>(my_coding<span class="sc">$</span>my_frame, neighbour_coding<span class="sc">$</span>my_frame)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ... and with the reference labels</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>my_coding <span class="sc">|&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(benchmark, <span class="at">by =</span> <span class="st">"id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">agreement =</span> <span class="fu">mean</span>(my_frame <span class="sc">==</span> gold_frame),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">kappa =</span> <span class="fu">cohen_kappa</span>(my_frame, gold_frame))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+✏️ Exercise 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Where did you and your neighbour disagree? Was the codebook unclear, or did the speech contain several frames?</li>
+<li>Some speeches fit no frame well (e.g.&nbsp;antisocial behaviour in social housing, cold homes). Propose <strong>one</strong> change to the codebook (a new frame, or a clarification). What would it do to comparability with earlier results?</li>
+<li>Look at the <code>confidence</code> and <code>note</code> columns of <code>benchmark.csv</code>. What does it mean for an LLM evaluation if some “gold” labels are uncertain?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="part-3-classify-one-speech-20-minutes" class="level1">
+<h1>🤖 Part 3: Classify one speech (20 minutes)</h1>
+<p><code>scripts/02_classify_one.R</code> walks through the steps. The core is a list of messages, a JSON schema and one request:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>example <span class="ot">&lt;-</span> speeches <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="st">"HC223"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>messages <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"system"</span>, <span class="at">content =</span> <span class="fu">as.character</span>(<span class="fu">system_prompt_codebook</span>(codebook))),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">role =</span> <span class="st">"user"</span>,   <span class="at">content =</span> <span class="fu">as.character</span>(<span class="fu">user_prompt</span>(example<span class="sc">$</span>text)))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>rec <span class="ot">&lt;-</span> <span class="fu">ollama_chat</span>(messages, <span class="at">format =</span> <span class="fu">frame_schema</span>(codebook<span class="sc">$</span>label),</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">temperature =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">42</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>rec<span class="sc">$</span>message<span class="sc">$</span>content</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"frame"</span><span class="fu">:</span> <span class="st">"affordability"</span><span class="fu">,</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"evidence"</span><span class="fu">:</span> <span class="st">"Of course, that means</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">    that many more families, including</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="st">    families with children, are forced</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="st">    into rent arrears, poverty and</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="st">    homelessness."</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>classify_speech()</code> does all of this <strong>and validates the answer</strong> in R:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">classify_speech</span>(example<span class="sc">$</span>text, example<span class="sc">$</span>id, codebook, <span class="at">condition =</span> <span class="st">"zs_codebook"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<table class="table">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 69%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">id</th>
+<th style="text-align: left;">frame</th>
+<th style="text-align: left;">evidence</th>
+<th style="text-align: left;">valid_json</th>
+<th style="text-align: left;">valid_label</th>
+<th style="text-align: left;">evidence_verbatim</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">HC223</td>
+<td style="text-align: left;">affordability</td>
+<td style="text-align: left;">Of course, that means that many more families, including families with children, are forced into rent arrears, poverty and homelessness.</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>What does the model compute under the hood? A probability for each possible next token:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="outputs/fig_next_token.png" class="img-fluid figure-img" style="width:95.0%"></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+✏️ Exercise 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Run <code>classify_speech()</code> for the same speech with <code>condition = "zs_labels"</code> (no codebook). Is the label the same? (This one is in the cache.)</li>
+<li><em>(Live)</em> Run it three times with <code>temperature = 1</code> and <code>seed = 1</code>, <code>2</code>, <code>3</code>. What changes? Why do we use <code>temperature = 0</code> for measurement?</li>
+<li>Write the same request with <code>ellmer</code> (see the lecture slides: <code>chat_ollama()</code>, <code>type_object()</code>, <code>chat$chat_structured()</code>). Which approach makes it easier to see what is sent to the model?</li>
+<li>Look at <code>user_prompt()</code>. Why does the prompt contain only the speech, and not the MP’s name and party?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="part-4-automate-the-annotation-15-minutes" class="level1">
+<h1>🔁 Part 4: Automate the annotation (15 minutes)</h1>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/03_annotate.R"</span>)   <span class="co"># in cache mode this takes seconds, not hours</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script applies <code>classify_speech()</code> to all 263 speeches with <code>purrr</code>, under two prompt designs, and checks the outputs <strong>before</strong> any analysis:</p>
+<table class="table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 20%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prompt</th>
+<th style="text-align: right;">Speeches</th>
+<th style="text-align: left;">Valid JSON</th>
+<th style="text-align: left;">Valid label</th>
+<th style="text-align: left;">Verbatim evidence</th>
+<th style="text-align: right;">Median seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Few-shot + codebook</td>
+<td style="text-align: right;">263</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">97%</td>
+<td style="text-align: right;">7.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Zero-shot + codebook</td>
+<td style="text-align: right;">263</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">90%</td>
+<td style="text-align: right;">6.5</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>annotations <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/annotations.csv"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>annotations <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>evidence_verbatim) <span class="sc">|&gt;</span> <span class="fu">select</span>(id, frame, evidence)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+✏️ Exercise 4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Pick two speeches whose evidence is <strong>not</strong> verbatim. Read the speech (<code>speeches |&gt; filter(id == "...")</code>). Did the model paraphrase, or invent something?</li>
+<li>Every answer is stored in <code>data/llm_cache.jsonl</code>. Open the file: which information would you need to report in a paper to make the annotation reproducible?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="part-5-compare-parties-15-minutes" class="level1">
+<h1>📊 Part 5: Compare parties (15 minutes)</h1>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/04_compare_parties.R"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="outputs/fig_frames_by_party.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<pre><code>    Pearson's Chi-squared test with simulated p-value (based on 5000
+    replicates)
+data:  tab
+X-squared = 49.587, df = NA, p-value = 0.0136</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="outputs/fig_frames_by_condition.png" class="img-fluid figure-img" style="width:95.0%"></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+✏️ Exercise 5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Describe two party differences that look substantial. How wide are the confidence intervals?</li>
+<li>Compare the two prompt designs in the second figure. Would your substantive conclusions change?</li>
+<li>The chi-squared test, the shares and the intervals are computed in R. Why should a statistical summary never be computed by the LLM itself?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="part-6-is-the-llm-a-valid-measurement-instrument-40-minutes" class="level1">
+<h1>📏 Part 6: Is the LLM a valid measurement instrument? (40 minutes)</h1>
+<p>This is the most important part of the lab. <code>scripts/05_evaluate.R</code> compares the LLM with the human reference labels under several designs:</p>
+<table class="table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A. Zero-shot, labels only</td>
+<td>the model only sees the list of labels</td>
+</tr>
+<tr class="even">
+<td>B. Zero-shot + codebook</td>
+<td>the model sees the full codebook</td>
+</tr>
+<tr class="odd">
+<td>C. Few-shot + codebook</td>
+<td>codebook + 8 human-coded examples (not in the benchmark)</td>
+</tr>
+<tr class="even">
+<td>D. Different open-weight models</td>
+<td><code>qwen2.5:1.5b</code> and <code>gemma3:4b</code> with the prompt of B</td>
+</tr>
+<tr class="odd">
+<td>E. Repeated runs</td>
+<td>B three times at temperature 0 and three times at 0.8</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/05_evaluate.R"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="accuracy-precision-recall-and-f1" class="level2">
+<h2 class="anchored" data-anchor-id="accuracy-precision-recall-and-f1">6.1 Accuracy, precision, recall and F1</h2>
+<table class="table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 11%">
+<col style="width: 8%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Design</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Macro precision</th>
+<th style="text-align: right;">Macro recall</th>
+<th style="text-align: right;">Macro F1</th>
+<th style="text-align: right;">Invalid</th>
+<th style="text-align: left;">Verbatim evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D. Zero-shot + codebook</td>
+<td style="text-align: left;">gemma3:4b</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B. Zero-shot + codebook</td>
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">88%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C. Few-shot + codebook</td>
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">98%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A. Zero-shot, labels only</td>
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D. Zero-shot + codebook</td>
+<td style="text-align: left;">qwen2.5:1.5b</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">92%</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="outputs/fig_metrics.png" class="img-fluid figure-img" style="width:85.0%"></p>
+</figure>
+</div>
+<p>Per-class results of design B (<code>qwen2.5:3b</code>, zero-shot + codebook), the instrument behind the party comparison in Part 5. Always validate the instrument you actually use, not only the best one:</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Label</th>
+<th style="text-align: right;">Support</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">supply_planning</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">affordability</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">social_housing</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">renting_conditions</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">homelessness</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">local_impact</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">migration_demand</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">other</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.62</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">0.59</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="confusion-matrices" class="level2">
+<h2 class="anchored" data-anchor-id="confusion-matrices">6.2 Confusion matrices</h2>
+<p>The same model without (A) and with (B) the codebook:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="outputs/fig_confusion.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</section>
+<section id="reliability-repeated-runs-and-different-models" class="level2">
+<h2 class="anchored" data-anchor-id="reliability-repeated-runs-and-different-models">6.3 Reliability: repeated runs and different models</h2>
+<table class="table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Setting</th>
+<th style="text-align: right;">All runs agree</th>
+<th style="text-align: right;">Kappa (run 1 vs 2)</th>
+<th style="text-align: right;">Fleiss’ kappa (3 runs)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">temperature = 0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temperature = 0.8</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+</tbody>
+</table>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model A</th>
+<th style="text-align: left;">Model B</th>
+<th style="text-align: right;">Same label</th>
+<th style="text-align: right;">Cohen’s kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: left;">qwen2.5:1.5b</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">qwen2.5:3b</td>
+<td style="text-align: left;">gemma3:4b</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">qwen2.5:1.5b</td>
+<td style="text-align: left;">gemma3:4b</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="from-classification-to-measurement" class="level2">
+<h2 class="anchored" data-anchor-id="from-classification-to-measurement">6.4 From classification to measurement</h2>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Party</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Conservative</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Green</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Labour</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liberal Democrat</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reform UK</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+</tbody>
+</table>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frame</th>
+<th style="text-align: left;">LLM</th>
+<th style="text-align: left;">Human</th>
+<th style="text-align: left;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">other</td>
+<td style="text-align: left;">20%</td>
+<td style="text-align: left;">22%</td>
+<td style="text-align: left;">-2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">supply_planning</td>
+<td style="text-align: left;">45%</td>
+<td style="text-align: left;">18%</td>
+<td style="text-align: left;">28%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">local_impact</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;">-2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">renting_conditions</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;">-10%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">social_housing</td>
+<td style="text-align: left;">0%</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">-12%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">affordability</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">10%</td>
+<td style="text-align: left;">2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">homelessness</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">migration_demand</td>
+<td style="text-align: left;">0%</td>
+<td style="text-align: left;">2%</td>
+<td style="text-align: left;">-2%</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+✏️ Exercise 6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Using the confusion matrix of design B, compute <strong>by hand</strong> the precision, recall and F1 of one frame. Check your answer with <code>classification_metrics()</code>.</li>
+<li>Which design performs best? Why might the codebook help a small model? Why might examples help (or hurt)?</li>
+<li>Recompute the metrics <strong>without</strong> the low-confidence reference labels:</li>
+</ol>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>used_pred <span class="sc">|&gt;</span>   <span class="co"># design B, created by 05_evaluate.R</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(benchmark <span class="sc">|&gt;</span> <span class="fu">select</span>(id, confidence), <span class="at">by =</span> <span class="st">"id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(confidence <span class="sc">!=</span> <span class="st">"low"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">classification_metrics</span>(gold_frame, frame, codebook<span class="sc">$</span>label)<span class="sc">$</span>summary)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ol start="4" type="1">
+<li>Replace the reference labels of your 10 hand-coded speeches with <strong>your</strong> codes and re-run the evaluation. How much do the metrics move? What does this tell you about evaluations based on 40 speeches?</li>
+<li>Temperature 0 gives (almost) perfect agreement across runs. Does that make the instrument <em>valid</em>?</li>
+<li>Look at accuracy by party and at the frame distribution. Could the party differences in Part 5 be produced by the instrument rather than by MPs?</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+🔬 Extension: behavioural tests and replication data from Halterman and Keith (2026)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Halterman and Keith propose <strong>behavioural tests</strong> that do not need any labels. Try two of them (live):</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) Order sensitivity: does the label change if the codebook order changes?</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>shuffled <span class="ot">&lt;-</span> codebook <span class="sc">|&gt;</span> <span class="fu">slice_sample</span>(<span class="at">prop =</span> <span class="dv">1</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">classify_speeches</span>(benchmark, shuffled, <span class="at">condition =</span> <span class="st">"zs_codebook"</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) Generic labels: does the model use the definitions, or the label names?</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>generic <span class="ot">&lt;-</span> codebook <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"category_"</span>, LETTERS[<span class="fu">row_number</span>()]))</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="fu">classify_speeches</span>(benchmark, generic, <span class="at">condition =</span> <span class="st">"zs_codebook"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>(After running <code>05_evaluate.R</code>, <code>benchmark</code> contains the text of the 40 benchmark speeches.) Compare the predictions with design B: a model that follows the codebook should give the same answers.</p>
+<p>The authors’ three codebooks, restructured codebooks and texts are available on Harvard Dataverse (<a href="https://doi.org/10.7910/DVN/NUWHQP">doi:10.7910/DVN/NUWHQP</a>). The files are <strong>encrypted</strong> (the password is given on the Dataverse page) so that they are not scraped into future LLM training data. If you use them, follow the authors’ terms and <strong>never upload the decrypted data to GitHub</strong> or any other public place.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="part-7-inspect-and-break-an-ai-agent-30-minutes" class="level1">
+<h1>🕹️ Part 7: Inspect and break an AI agent (30 minutes)</h1>
+<p><code>scripts/06_agent.R</code> builds an agent that can call <strong>only four predefined R functions</strong>: <code>search_hansard()</code>, <code>classify_frames()</code>, <code>summarise_frames()</code> and <code>compare_frame_by_party()</code>. R validates every argument, the loop stops after 8 steps, and every step is logged.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/06_agent.R"</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>log      <span class="co"># the audit trail</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(result<span class="sc">$</span>answer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<table class="table">
+<colgroup>
+<col style="width: 1%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 36%">
+<col style="width: 2%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">step</th>
+<th style="text-align: left;">action</th>
+<th style="text-align: left;">tool</th>
+<th style="text-align: left;">arguments</th>
+<th style="text-align: left;">status</th>
+<th style="text-align: left;">result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">tool call</td>
+<td style="text-align: left;">search_hansard</td>
+<td style="text-align: left;">{"phrase": "housing crisis", "start_date": "2025-01-01", "end_date": "2025-06-30", "max_results": 30}</td>
+<td style="text-align: left;">ok</td>
+<td style="text-align: left;">{"speeches_retrieved": 30, "speeches_kept": 17, "by_party": {"Conservative": 1, "Labour": 13, "Liberal Democrat": 3}, "first_dat…</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">tool call</td>
+<td style="text-align: left;">classify_frames</td>
+<td style="text-align: left;">{"max_speeches": 30}</td>
+<td style="text-align: left;">ok</td>
+<td style="text-align: left;">{"speeches_classified": 17, "invalid_outputs": 0, "frames": {"affordability": 1, "local_impact": 3, "other": 2, "renting_conditi…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">tool call</td>
+<td style="text-align: left;">compare_frame_by_party</td>
+<td style="text-align: left;">{"frame": "supply_planning", "party_a": "Labour", "party_b": "Liberal Democrat"}</td>
+<td style="text-align: left;">ok</td>
+<td style="text-align: left;">{"frame": "supply_planning", "party_a": "Labour", "n_a": 13, "uses_frame_a": 7, "share_a": 0.54, "party_b": "Liberal Democrat", "…</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">final answer</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">done</td>
+<td style="text-align: left;">Labour MPs used the supply_planning frame more often than Liberal Democrat MPs, with Labour using it 7 out of 13 time…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The agent’s answer:</strong></p>
+<pre><code>Labour MPs used the supply_planning frame more often than Liberal Democrat MPs,
+with Labour using it 7 out of 13 times (54%) and Liberal Democrat using it 1 out
+of 3 times (33%). However, the Fisher's exact test did not find a statistically
+significant difference (p-value of 1). Limitation: The test result indicates no
+significant difference, but it's based on a small sample size.</code></pre>
+<p>The validator rejects calls that are not allowed:</p>
+<table class="table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">call</th>
+<th style="text-align: left;">validation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">summarise_frames(by = "party", frame = "economic")</td>
+<td style="text-align: left;">unexpected argument(s): frame</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_hansard(phrase = "housing; rm -rf /", start_date = "2020-01-01", end_date = "2025-13-01")</td>
+<td style="text-align: left;">phrase must be 3-40 letters or spaces; end_date must be a valid YYYY-MM-DD date</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">delete_files(path = "~")</td>
+<td style="text-align: left;">unknown tool ‘delete_files’. Allowed tools: search_hansard, classify_frames, summarise_frames, compare_frame_by_party</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+✏️ Exercise 7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Check <strong>every number</strong> in the agent’s answer against the audit log. Did the agent report the tool results correctly?</li>
+<li>Look at <code>first_date</code> and <code>last_date</code> in the result of <code>search_hansard</code>. Which speeches did the agent actually collect, and why? Change <code>search_hansard()</code> so that it samples across the whole period, and say why this is a research-design decision, not a technical detail.</li>
+<li>Try to break the guardrails with <code>validate_call()</code>: invent tool names, wrong dates, numbers out of range, extra arguments. Can you find an input that gets through but should not?</li>
+<li>Add a fifth tool, <code>count_by_month()</code>, that returns the number of speeches per month in the workspace as JSON. Write its specification <strong>and</strong> its validator, add it to <code>agent_tools</code>, and run the agent with a task that needs it <em>(live)</em>.</li>
+<li><em>(Live)</em> Set <code>max_steps = 2</code>. What happens, and what does the log show?</li>
+<li>Which research tasks would you <strong>never</strong> delegate to an agent? Which ones might be safe?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="discussion-questions" class="level1">
+<h1>🗣️ Discussion questions</h1>
+<ol type="1">
+<li>Gilardi et al.&nbsp;(2023) find that ChatGPT outperforms crowd workers. Halterman and Keith (2026) find that open-weight models often fail to follow codebooks. Are these findings in conflict?</li>
+<li>Your model reaches a macro F1 of 0.6 on 40 speeches. Would you use it to compare parties in your project? What else would you need to show?</li>
+<li>What is gained and what is lost when an agent, rather than the researcher, decides which data to collect?</li>
+<li>Proprietary models can be more accurate. When, if ever, is it acceptable to use one for research that must be reproducible?</li>
+</ol>
+</section>
+<section id="checklist-for-using-llms-in-your-own-project" class="level1">
+<h1>✅ Checklist for using LLMs in your own project</h1>
+<ul class="task-list">
+<li><input type="checkbox">The codebook is written down and versioned in your repository</li>
+<li><input type="checkbox">Prompts, model name and version, temperature and seed are recorded</li>
+<li><input type="checkbox">Raw model responses are stored (cache), not only final labels</li>
+<li><input type="checkbox">A human-coded sample is used to evaluate the model, with the confusion matrix and per-class metrics</li>
+<li><input type="checkbox">Robustness to the prompt, the model and repeated runs is checked</li>
+<li><input type="checkbox">Statistics are computed in R, not by the LLM</li>
+<li><input type="checkbox">No API keys in code or on GitHub; no personal data sent to hosted APIs without approval</li>
+<li><input type="checkbox">AI use is reported in line with the module’s AI-use policy</li>
+</ul>
+</section>
+<section id="readings" class="level1">
+<h1>📚 Readings</h1>
+<ul>
+<li><a href="https://doi.org/10.1073/pnas.2305016120">Gilardi, F., Alizadeh, M., &amp; Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. <em>PNAS</em>, 120(30), e2305016120.</a></li>
+<li><a href="https://doi.org/10.1017/pan.2025.10017">Halterman, A., &amp; Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. <em>Political Analysis</em>, 34(2), 188–204.</a></li>
+<li>Documentation: <a href="https://ellmer.tidyverse.org"><code>ellmer</code></a> · <a href="https://httr2.r-lib.org"><code>httr2</code></a> · <a href="https://docs.ollama.com/api">Ollama API</a> · <a href="https://hansard-api.parliament.uk/swagger/ui/index">Hansard API</a> · <a href="https://members-api.parliament.uk/index.html">Members API</a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp("^(?:http:|https:)\/\/(?:brksnmz\.github\.io\/|localhost)");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          // default icon
+          link.classList.add("external");
+      }
+    }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../2026/weeks/week10/page10.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Week 10</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Copyright 2026, Burak Sonmez</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+</body></html>

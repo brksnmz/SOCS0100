@@ -148,17 +148,23 @@ Students will set up a developer account to access APIs to pull data from the pl
 
 🗓️ **Week10: Generative AI and AI agents**
 
-This week will introduce students to generative AI and AI agents as emerging tools for computational social science. Students will learn how open-weight large language models can use external tools to support data collection, analysis, and research workflows. Particular attention will be given to reproducibility, reliability, bias, and the ethical use of AI-assisted research. 
+This week will introduce students to generative AI and AI agents as emerging tools for computational social science. Students will learn how open-weight large language models can use external tools to support data collection, analysis, and research workflows. Particular attention will be given to reproducibility, reliability, bias, and the ethical use of AI-assisted research. Building on the APIs from Week 9, the running example asks how British MPs frame the housing crisis in parliamentary debates (UK Parliament Hansard API).
 
 📚 **Required readings:**
 
-Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? Computational Linguistics, 50(1), 237–291. 
+Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120.
 
-Waight, N., et al. (2026). State media control influences large language models. Nature, 655, 685693. 
+Halterman, A., & Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. Political Analysis, 34(2), 188–204.
+
+📚 **Further readings:**
+
+Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? Computational Linguistics, 50(1), 237–291.
+
+Waight, H., et al. (2026). State media control influences large language models. Nature, 655, 685–693.
 
 💻 **Problem set:**
 
-Students will use an open-weight model to create a simple AI-assisted workflow using R tools for data collection, analysis, and visualisation, while critically evaluating the reliability and reproducibility of the agent's outputs. 
+Students will use an open-weight model to create a simple AI-assisted workflow using R tools for data collection, annotation, analysis, and visualisation, evaluate LLM annotations against human-coded benchmark data, and critically evaluate the reliability and reproducibility of a tool-calling agent's outputs.
 
 ## Teams
 

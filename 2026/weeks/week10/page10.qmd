@@ -1,0 +1,37 @@
+---
+title: "🗓️ Week 10 ->>Generative AI and AI Agents"
+---
+
+This week will introduce students to generative AI and AI agents as emerging tools for computational social science. Building directly on the APIs from Week 9, students will learn how open-weight large language models (LLMs) can be accessed from R, used as instruments of social science measurement, and combined with predefined R functions in automated, auditable research workflows. Our running example asks: **How do British MPs frame the housing crisis in parliamentary debates?** Particular attention will be given to reproducibility, reliability, measurement validity, bias, and the ethical use of AI-assisted research.
+
+## 👨‍🏫 Lecture Slides
+
+Either click on the slide area below or click [here](slides10.qmd) to view it in fullscreen. Use your keypad to navigate the slides.
+
+::: {.container style="position: relative;overflow: hidden;width: 100%;min-height:600px;"}
+<iframe src="slides10.html" style="position=absolute;top: 0;left: 0;bottom: 0;right: 0;width: 100%;min-height:600px;">
+
+</iframe>
+:::
+
+🎥 Looking for lecture recordings? You can only find those on Moodle.
+
+## ✍️ Lab Materials
+
+💻 [Week 10 practical: LLMs as measurement instruments and a first AI agent](lab10.qmd)
+
+Students will retrieve House of Commons speeches through the Hansard API, annotate how MPs frame the housing crisis with an open-weight LLM, compare frames across parties, evaluate the LLM against human reference labels, and inspect an AI agent that calls predefined R functions. No paid API access is needed: everything runs with free, open-weight models through [Ollama](https://ollama.com), and cached responses let you complete the practical offline.
+
+## 📚 Required Reading
+
+- [Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120.](https://doi.org/10.1073/pnas.2305016120)
+
+- [Halterman, A., & Keith, K. A. (2026). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. Political Analysis, 34(2), 188–204.](https://doi.org/10.1017/pan.2025.10017) (open access; preprint: [arXiv:2407.10747](https://arxiv.org/abs/2407.10747))
+
+## 📖 Further Reading
+
+- [Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., & Yang, D. (2024). Can large language models transform computational social science? Computational Linguistics, 50(1), 237–291.](https://doi.org/10.1162/coli_a_00502)
+
+- [Waight, H., Yang, E., Yuan, Y., Messing, S., Roberts, M. E., Stewart, B. M., & Tucker, J. A. (2026). State media control influences large language models. Nature, 655, 685–693.](https://doi.org/10.1038/s41586-026-10506-7)
+
+- [Wickham, H., Cheng, J., Jacobs, A., Aden-Buie, G., & Schloerke, B. (2026). ellmer: Chat with large language models. R package version 0.5.2.](https://ellmer.tidyverse.org/)
