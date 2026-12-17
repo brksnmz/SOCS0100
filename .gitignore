@@ -8,3 +8,5 @@
 # API keys and local secrets (never commit credentials)
 .Renviron
 .env
+
+**/*.quarto_ipynb

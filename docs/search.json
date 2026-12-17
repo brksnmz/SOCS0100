@@ -4169,56 +4169,96 @@
     "href": "2026/weeks/week10/lab10.html",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "",
-    "text": "In this practical you will reproduce, step by step, the pipeline from the lecture: How do British MPs frame the housing crisis in parliamentary debates? You will collect speeches from the Hansard API, annotate them with a free, open-weight large language model (LLM), compare parties, evaluate the LLM against human reference labels, and inspect (and try to break) a small AI agent."
+    "text": "In this practical you will reproduce, step by step, the pipeline from the lecture: How do British MPs frame the housing crisis in parliamentary debates? You will collect speeches from the Hansard API, annotate them with a free, open-weight large language model (LLM), compare parties, evaluate the LLM against human reference labels, and inspect (and try to break) a small AI agent.",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/lab10.html#get-the-materials",
     "href": "2026/weeks/week10/lab10.html#get-the-materials",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "0.1 Get the materials",
-    "text": "0.1 Get the materials\nCreate a new RStudio project (e.g. week10) and run the following code inside the project to download the scripts and the data. Alternatively, clone the course repository and open the 2026/weeks/week10 folder.\nbase &lt;- \"https://raw.githubusercontent.com/brksnmz/SOCS0100/main/2026/weeks/week10/\"\nfiles &lt;- c(\n  paste0(\"scripts/\", c(\"functions.R\", \"01_collect_hansard.R\", \"02_classify_one.R\",\n                       \"03_annotate.R\", \"04_compare_parties.R\", \"05_evaluate.R\",\n                       \"06_agent.R\")),\n  paste0(\"data/\", c(\"codebook.csv\", \"speeches.csv\", \"member_affiliations.csv\",\n                    \"corpus_counts.csv\", \"benchmark.csv\", \"fewshot_examples.csv\",\n                    \"llm_cache.jsonl\", \"annotations.csv\")),\n  \"data/api_cache/lab_files.txt\"\n)\nget_file &lt;- function(f) {\n  dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)\n  download.file(paste0(base, f), f, mode = \"wb\", quiet = TRUE)\n}\nfor (f in files) get_file(f)\n\n# cached Hansard responses used in Parts 1 and 7, so they also work offline\nfor (f in readLines(\"data/api_cache/lab_files.txt\")) get_file(paste0(\"data/api_cache/\", f))\n\ndir.create(\"outputs\", showWarnings = FALSE)\nYour project folder should now look like this:\nweek10/\n├── scripts/   functions.R, 01_collect_hansard.R ... 06_agent.R\n├── data/      codebook.csv, speeches.csv, benchmark.csv, llm_cache.jsonl, ...\n└── outputs/   (figures and tables will be written here)"
+    "text": "0.1 Get the materials\nCreate a new RStudio project (e.g. week10) and run the following code inside the project to download the scripts and the data. Alternatively, clone the week 10 repository.\nbase &lt;- \"https://raw.githubusercontent.com/brksnmz/SOCS0100/main/2026/weeks/week10/\"\nfiles &lt;- c(\n  paste0(\"scripts/\", c(\"functions.R\", \"01_collect_hansard.R\", \"02_classify_one.R\",\n                       \"03_annotate.R\", \"04_compare_parties.R\", \"05_evaluate.R\",\n                       \"06_agent.R\")),\n  paste0(\"data/\", c(\"codebook.csv\", \"speeches.csv\", \"member_affiliations.csv\",\n                    \"corpus_counts.csv\", \"benchmark.csv\", \"fewshot_examples.csv\",\n                    \"llm_cache.jsonl\", \"annotations.csv\")),\n  \"data/api_cache/lab_files.txt\"\n)\nget_file &lt;- function(f) {\n  dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)\n  download.file(paste0(base, f), f, mode = \"wb\", quiet = TRUE)\n}\nfor (f in files) get_file(f)\n\n# cached Hansard responses used in Parts 1 and 7, so they also work offline\nfor (f in readLines(\"data/api_cache/lab_files.txt\")) get_file(paste0(\"data/api_cache/\", f))\n\ndir.create(\"outputs\", showWarnings = FALSE)\nYour project folder should now look like this:\nweek10/\n├── scripts/   functions.R, 01_collect_hansard.R ... 06_agent.R\n├── data/      codebook.csv, speeches.csv, benchmark.csv, llm_cache.jsonl, ...\n└── outputs/   (figures and tables will be written here)",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/lab10.html#packages",
     "href": "2026/weeks/week10/lab10.html#packages",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "0.2 Packages",
-    "text": "0.2 Packages\nif (!require(\"pacman\")) install.packages(\"pacman\")\npacman::p_load(httr2, jsonlite, tidyverse, openssl, knitr)\n\n# optional: the high-level LLM interface used in the lecture\n# install.packages(\"ellmer\")\n\nsource(\"scripts/functions.R\")"
+    "text": "0.2 Packages\nif (!require(\"pacman\")) install.packages(\"pacman\")\npacman::p_load(httr2, jsonlite, tidyverse, openssl, knitr)\n\n# optional: the high-level LLM interface used in the lecture\n# install.packages(\"ellmer\")\n\nsource(\"scripts/functions.R\")",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/lab10.html#choose-how-you-will-run-the-llm",
     "href": "2026/weeks/week10/lab10.html#choose-how-you-will-run-the-llm",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "0.3 Choose how you will run the LLM",
-    "text": "0.3 Choose how you will run the LLM\n\nOption A: offline (cached responses)Option B: live, with Ollama (recommended)Option C: hosted open-weight model (optional)\n\n\nEvery model response used in this lab has been stored in data/llm_cache.jsonl. With the cache you can run every script without Ollama, without internet access and without any API key:\noptions(w10.mode = \"cache\")   # never call an API; replay stored answers\nIf you change a prompt, the request is new and is not in the cache: you will get an informative error. That is the moment to switch to Option B.\n\n\n\nInstall Ollama (free) and start it.\nIn the terminal (not the R console), download the model once (about 2 GB):\n\nollama pull qwen2.5:3b\n\nIn R:\n\noptions(w10.mode = \"auto\")    # use the cache when possible, otherwise call Ollama\nollama_chat(list(list(role = \"user\", content = \"Say hello in five words.\")))$message$content\nOptional models for Part 6: ollama pull qwen2.5:1.5b and ollama pull gemma3:4b.\n\n\nSome providers serve open-weight models over an API with a free tier (e.g. Hugging Face Inference Providers, Groq, OpenRouter). Free tiers change often and require an account. Keep the key out of your code:\nusethis::edit_r_environ()     # add a line such as: HUGGINGFACE_API_KEY=hf_xxxxx\n# restart R, then:\nlibrary(ellmer)\nchat &lt;- chat_huggingface(model = \"&lt;an open-weight model listed by the provider&gt;\")\nNever commit .Renviron or paste a key into a script, an issue or a chat. Remember that hosted APIs send your data to a third party.\n\n\n\n\n\n\n\n\n\nTroubleshooting Ollama\n\n\n\n\n\n\n“model runner has unexpectedly stopped”: the model does not fit into memory (common on 8 GB laptops). Close other programs, use a smaller model (options(w10.model = \"qwen2.5:1.5b\")), or run on the CPU only with options(w10.ollama_hw = list(num_gpu = 0)).\nVery slow: a 3B model on a laptop CPU needs roughly 5–20 seconds per speech. Use the cache for long runs.\nConnection refused: Ollama is not running. Start the app, or run ollama serve in a terminal."
+    "text": "0.3 Choose how you will run the LLM\n\nOption A: offline (cached responses)Option B: live, with Ollama (recommended)Option C: hosted open-weight model (optional)\n\n\nEvery model response used in this lab has been stored in data/llm_cache.jsonl. With the cache you can run every script without Ollama, without internet access and without any API key:\noptions(w10.mode = \"cache\")   # never call an API; replay stored answers\nIf you change a prompt, the request is new and is not in the cache: you will get an informative error. That is the moment to switch to Option B.\n\n\n\nInstall Ollama (free) and start it.\nIn the terminal (not the R console), download the model once (about 2 GB):\n\nollama pull qwen2.5:3b\n\nIn R:\n\noptions(w10.mode = \"auto\")    # use the cache when possible, otherwise call Ollama\nollama_chat(list(list(role = \"user\", content = \"Say hello in five words.\")))$message$content\nOptional models for Part 6: ollama pull qwen2.5:1.5b and ollama pull gemma3:4b.\n\n\nSome providers serve open-weight models over an API with a free tier (e.g. Hugging Face Inference Providers, Groq, OpenRouter). Free tiers change often and require an account. Keep the key out of your code:\nusethis::edit_r_environ()     # add a line such as: HUGGINGFACE_API_KEY=hf_xxxxx\n# restart R, then:\nlibrary(ellmer)\nchat &lt;- chat_huggingface(model = \"&lt;an open-weight model listed by the provider&gt;\")\nNever commit .Renviron or paste a key into a script, an issue or a chat. Remember that hosted APIs send your data to a third party.\n\n\n\n\n\n\n\n\n\nWarningTroubleshooting Ollama\n\n\n\n\n\n\n“model runner has unexpectedly stopped”: the model does not fit into memory (common on 8 GB laptops). Close other programs, use a smaller model (options(w10.model = \"qwen2.5:1.5b\")), or run on the CPU only with options(w10.ollama_hw = list(num_gpu = 0)).\nVery slow: a 3B model on a laptop CPU needs roughly 5–20 seconds per speech. Use the cache for long runs.\nConnection refused: Ollama is not running. Start the app, or run ollama serve in a terminal.",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/lab10.html#accuracy-precision-recall-and-f1",
     "href": "2026/weeks/week10/lab10.html#accuracy-precision-recall-and-f1",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "6.1 Accuracy, precision, recall and F1",
-    "text": "6.1 Accuracy, precision, recall and F1\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesign\nModel\nAccuracy\nMacro precision\nMacro recall\nMacro F1\nInvalid\nVerbatim evidence\n\n\n\n\nD. Zero-shot + codebook\ngemma3:4b\n0.60\n0.67\n0.58\n0.57\n0\n80%\n\n\nB. Zero-shot + codebook\nqwen2.5:3b\n0.50\n0.59\n0.48\n0.43\n0\n88%\n\n\nC. Few-shot + codebook\nqwen2.5:3b\n0.40\n0.48\n0.36\n0.34\n0\n98%\n\n\nA. Zero-shot, labels only\nqwen2.5:3b\n0.30\n0.35\n0.28\n0.22\n0\n90%\n\n\nD. Zero-shot + codebook\nqwen2.5:1.5b\n0.28\n0.31\n0.23\n0.16\n0\n92%\n\n\n\n\n\n\n\n\nPer-class results of design B (qwen2.5:3b, zero-shot + codebook), the instrument behind the party comparison in Part 5. Always validate the instrument you actually use, not only the best one:\n\n\n\nLabel\nSupport\nPrecision\nRecall\nF1\n\n\n\n\nsupply_planning\n7\n0.39\n1.00\n0.56\n\n\naffordability\n4\n0.60\n0.75\n0.67\n\n\nsocial_housing\n5\nNA\n0.00\n0.00\n\n\nrenting_conditions\n6\n0.50\n0.17\n0.25\n\n\nhomelessness\n2\n1.00\n1.00\n1.00\n\n\nlocal_impact\n6\n0.40\n0.33\n0.36\n\n\nmigration_demand\n1\nNA\n0.00\n0.00\n\n\nother\n9\n0.62\n0.56\n0.59"
+    "text": "6.1 Accuracy, precision, recall and F1\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesign\nModel\nAccuracy\nMacro precision\nMacro recall\nMacro F1\nInvalid\nVerbatim evidence\n\n\n\n\nD. Zero-shot + codebook\ngemma3:4b\n0.60\n0.67\n0.58\n0.57\n0\n80%\n\n\nB. Zero-shot + codebook\nqwen2.5:3b\n0.50\n0.59\n0.48\n0.43\n0\n88%\n\n\nC. Few-shot + codebook\nqwen2.5:3b\n0.40\n0.48\n0.36\n0.34\n0\n98%\n\n\nA. Zero-shot, labels only\nqwen2.5:3b\n0.30\n0.35\n0.28\n0.22\n0\n90%\n\n\nD. Zero-shot + codebook\nqwen2.5:1.5b\n0.28\n0.31\n0.23\n0.16\n0\n92%\n\n\n\n\n\n\n\n\nPer-class results of design B (qwen2.5:3b, zero-shot + codebook), the instrument behind the party comparison in Part 5. Always validate the instrument you actually use, not only the best one:\n\n\n\nLabel\nSupport\nPrecision\nRecall\nF1\n\n\n\n\nsupply_planning\n7\n0.39\n1.00\n0.56\n\n\naffordability\n4\n0.60\n0.75\n0.67\n\n\nsocial_housing\n5\nNA\n0.00\n0.00\n\n\nrenting_conditions\n6\n0.50\n0.17\n0.25\n\n\nhomelessness\n2\n1.00\n1.00\n1.00\n\n\nlocal_impact\n6\n0.40\n0.33\n0.36\n\n\nmigration_demand\n1\nNA\n0.00\n0.00\n\n\nother\n9\n0.62\n0.56\n0.59",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/lab10.html#confusion-matrices",
     "href": "2026/weeks/week10/lab10.html#confusion-matrices",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "6.2 Confusion matrices",
-    "text": "6.2 Confusion matrices\nThe same model without (A) and with (B) the codebook:"
+    "text": "6.2 Confusion matrices\nThe same model without (A) and with (B) the codebook:",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/lab10.html#reliability-repeated-runs-and-different-models",
     "href": "2026/weeks/week10/lab10.html#reliability-repeated-runs-and-different-models",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "6.3 Reliability: repeated runs and different models",
-    "text": "6.3 Reliability: repeated runs and different models\n\n\n\n\n\n\n\n\n\nSetting\nAll runs agree\nKappa (run 1 vs 2)\nFleiss’ kappa (3 runs)\n\n\n\n\ntemperature = 0\n1.00\n1.00\n1.00\n\n\ntemperature = 0.8\n0.65\n0.57\n0.69\n\n\n\n\n\n\nModel A\nModel B\nSame label\nCohen’s kappa\n\n\n\n\nqwen2.5:3b\nqwen2.5:1.5b\n0.60\n0.37\n\n\nqwen2.5:3b\ngemma3:4b\n0.55\n0.45\n\n\nqwen2.5:1.5b\ngemma3:4b\n0.40\n0.25"
+    "text": "6.3 Reliability: repeated runs and different models\n\n\n\n\n\n\n\n\n\nSetting\nAll runs agree\nKappa (run 1 vs 2)\nFleiss’ kappa (3 runs)\n\n\n\n\ntemperature = 0\n1.00\n1.00\n1.00\n\n\ntemperature = 0.8\n0.65\n0.57\n0.69\n\n\n\n\n\n\nModel A\nModel B\nSame label\nCohen’s kappa\n\n\n\n\nqwen2.5:3b\nqwen2.5:1.5b\n0.60\n0.37\n\n\nqwen2.5:3b\ngemma3:4b\n0.55\n0.45\n\n\nqwen2.5:1.5b\ngemma3:4b\n0.40\n0.25",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/lab10.html#from-classification-to-measurement",
     "href": "2026/weeks/week10/lab10.html#from-classification-to-measurement",
     "title": "💻 Week 10 Lab ->>LLMs as Measurement Instruments and a First AI Agent",
     "section": "6.4 From classification to measurement",
-    "text": "6.4 From classification to measurement\n\n\n\nParty\nn\nAccuracy\n\n\n\n\nConservative\n7\n0.71\n\n\nGreen\n7\n0.29\n\n\nLabour\n7\n0.71\n\n\nLiberal Democrat\n7\n0.29\n\n\nOther\n7\n0.71\n\n\nReform UK\n5\n0.20\n\n\n\n\n\n\nFrame\nLLM\nHuman\nDifference\n\n\n\n\nother\n20%\n22%\n-2%\n\n\nsupply_planning\n45%\n18%\n28%\n\n\nlocal_impact\n12%\n15%\n-2%\n\n\nrenting_conditions\n5%\n15%\n-10%\n\n\nsocial_housing\n0%\n12%\n-12%\n\n\naffordability\n12%\n10%\n2%\n\n\nhomelessness\n5%\n5%\n0%\n\n\nmigration_demand\n0%\n2%\n-2%\n\n\n\n\n\n\n\n\n\n✏️ Exercise 6\n\n\n\n\nUsing the confusion matrix of design B, compute by hand the precision, recall and F1 of one frame. Check your answer with classification_metrics().\nWhich design performs best? Why might the codebook help a small model? Why might examples help (or hurt)?\nRecompute the metrics without the low-confidence reference labels:\n\nused_pred |&gt;   # design B, created by 05_evaluate.R\n  left_join(benchmark |&gt; select(id, confidence), by = \"id\") |&gt;\n  filter(confidence != \"low\") |&gt;\n  with(classification_metrics(gold_frame, frame, codebook$label)$summary)\n\nReplace the reference labels of your 10 hand-coded speeches with your codes and re-run the evaluation. How much do the metrics move? What does this tell you about evaluations based on 40 speeches?\nTemperature 0 gives (almost) perfect agreement across runs. Does that make the instrument valid?\nLook at accuracy by party and at the frame distribution. Could the party differences in Part 5 be produced by the instrument rather than by MPs?\n\n\n\n\n\n\n\n\n\n🔬 Extension: behavioural tests and replication data from Halterman and Keith (2026)\n\n\n\n\n\nHalterman and Keith propose behavioural tests that do not need any labels. Try two of them (live):\n# (a) Order sensitivity: does the label change if the codebook order changes?\nset.seed(1)\nshuffled &lt;- codebook |&gt; slice_sample(prop = 1)\nclassify_speeches(benchmark, shuffled, condition = \"zs_codebook\")\n\n# (b) Generic labels: does the model use the definitions, or the label names?\ngeneric &lt;- codebook |&gt; mutate(label = paste0(\"category_\", LETTERS[row_number()]))\nclassify_speeches(benchmark, generic, condition = \"zs_codebook\")\n(After running 05_evaluate.R, benchmark contains the text of the 40 benchmark speeches.) Compare the predictions with design B: a model that follows the codebook should give the same answers.\nThe authors’ three codebooks, restructured codebooks and texts are available on Harvard Dataverse (doi:10.7910/DVN/NUWHQP). The files are encrypted (the password is given on the Dataverse page) so that they are not scraped into future LLM training data. If you use them, follow the authors’ terms and never upload the decrypted data to GitHub or any other public place."
+    "text": "6.4 From classification to measurement\n\n\n\nParty\nn\nAccuracy\n\n\n\n\nConservative\n7\n0.71\n\n\nGreen\n7\n0.29\n\n\nLabour\n7\n0.71\n\n\nLiberal Democrat\n7\n0.29\n\n\nOther\n7\n0.71\n\n\nReform UK\n5\n0.20\n\n\n\n\n\n\nFrame\nLLM\nHuman\nDifference\n\n\n\n\nother\n20%\n22%\n-2%\n\n\nsupply_planning\n45%\n18%\n28%\n\n\nlocal_impact\n12%\n15%\n-2%\n\n\nrenting_conditions\n5%\n15%\n-10%\n\n\nsocial_housing\n0%\n12%\n-12%\n\n\naffordability\n12%\n10%\n2%\n\n\nhomelessness\n5%\n5%\n0%\n\n\nmigration_demand\n0%\n2%\n-2%\n\n\n\n\n\n\n\n\n\nTip✏️ Exercise 6\n\n\n\n\nUsing the confusion matrix of design B, compute by hand the precision, recall and F1 of one frame. Check your answer with classification_metrics().\nWhich design performs best? Why might the codebook help a small model? Why might examples help (or hurt)?\nRecompute the metrics without the low-confidence reference labels:\n\nused_pred |&gt;   # design B, created by 05_evaluate.R\n  left_join(benchmark |&gt; select(id, confidence), by = \"id\") |&gt;\n  filter(confidence != \"low\") |&gt;\n  with(classification_metrics(gold_frame, frame, codebook$label)$summary)\n\nReplace the reference labels of your 10 hand-coded speeches with your codes and re-run the evaluation. How much do the metrics move? What does this tell you about evaluations based on 40 speeches?\nTemperature 0 gives (almost) perfect agreement across runs. Does that make the instrument valid?\nLook at accuracy by party and at the frame distribution. Could the party differences in Part 5 be produced by the instrument rather than by MPs?\n\n\n\n\n\n\n\n\n\nNote🔬 Extension: behavioural tests and replication data from Halterman and Keith (2026)\n\n\n\n\n\nHalterman and Keith propose behavioural tests that do not need any labels. Try two of them (live):\n# (a) Order sensitivity: does the label change if the codebook order changes?\nset.seed(1)\nshuffled &lt;- codebook |&gt; slice_sample(prop = 1)\nclassify_speeches(benchmark, shuffled, condition = \"zs_codebook\")\n\n# (b) Generic labels: does the model use the definitions, or the label names?\ngeneric &lt;- codebook |&gt; mutate(label = paste0(\"category_\", LETTERS[row_number()]))\nclassify_speeches(benchmark, generic, condition = \"zs_codebook\")\n(After running 05_evaluate.R, benchmark contains the text of the 40 benchmark speeches.) Compare the predictions with design B: a model that follows the codebook should give the same answers.\nThe authors’ three codebooks, restructured codebooks and texts are available on Harvard Dataverse (doi:10.7910/DVN/NUWHQP). The files are encrypted (the password is given on the Dataverse page) so that they are not scraped into future LLM training data. If you use them, follow the authors’ terms and never upload the decrypted data to GitHub or any other public place.",
+    "crumbs": [
+      "🗓️ Weeks",
+      "Week 10",
+      "💻 Lab Materials"
+    ]
   },
   {
     "objectID": "2026/weeks/week10/slides10.html#where-we-are",

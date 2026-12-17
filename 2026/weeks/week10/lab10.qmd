@@ -25,7 +25,7 @@ In this practical you will reproduce, step by step, the pipeline from the lectur
 
 ## 0.1 Get the materials
 
-Create a new RStudio project (e.g. `week10`) and run the following code **inside the project** to download the scripts and the data. Alternatively, clone the [course repository](https://github.com/brksnmz/SOCS0100) and open the `2026/weeks/week10` folder.
+Create a new RStudio project (e.g. `week10`) and run the following code **inside the project** to download the scripts and the data. Alternatively, clone the [week 10 repository](https://github.com/brksnmz/SOCS0100/tree/main/2026/weeks/week10).
 
 ``` r
 base <- "https://raw.githubusercontent.com/brksnmz/SOCS0100/main/2026/weeks/week10/"
